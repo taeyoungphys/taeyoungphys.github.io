@@ -36,4 +36,29 @@ author_profile: true
 
 ---
 
+## 1학년을 위한 선형대수 노트 (Linear Algebra for Freshmen)
+
+선형대수를 아직 수강하지 않은 상태로 양자정보 여름학교에 가는 1학년을 위해 쓴 노트입니다.
+Part I 은 $\mathbb{R}^2$ 에서 그림으로 감각을 잡고, Part II 는 $\mathbb{C}^n$ 으로 무대를 옮겨 손으로 계산합니다.
+**[Notes 페이지](/notes/)** 에 장별 목차가 있습니다.
+
+| 챕터 | 제목 | 링크 |
+|------|------|------|
+| Ch.0 | 이 노트를 읽는 법과 복소수 워밍업 | [보기](/notes/linear-algebra-notes-ch0/) |
+| Ch.1 | 벡터공간 | [보기](/notes/linear-algebra-notes-ch1/) |
+| Ch.2 | 행렬은 변환이다 | [보기](/notes/linear-algebra-notes-ch2/) |
+| Ch.3 | Determinant | [보기](/notes/linear-algebra-notes-ch3/) |
+| Ch.4 | Eigenvalue와 eigenvector | [보기](/notes/linear-algebra-notes-ch4/) |
+| Bridge | 왜 복소수인가 | [보기](/notes/linear-algebra-notes-bridge/) |
+| Ch.5 | 복소벡터공간과 ket | [보기](/notes/linear-algebra-notes-ch5/) |
+| Ch.6 | Inner product와 bra | [보기](/notes/linear-algebra-notes-ch6/) |
+| Ch.7 | Outer product와 completeness | [보기](/notes/linear-algebra-notes-ch7/) |
+| Ch.8 | Hermitian과 unitary | [보기](/notes/linear-algebra-notes-ch8/) |
+| Ch.9 | Pauli matrices | [보기](/notes/linear-algebra-notes-ch9/) |
+| Ch.10 | Tensor product | [보기](/notes/linear-algebra-notes-ch10/) |
+| Ch.11 | Operator function | [보기](/notes/linear-algebra-notes-ch11/) |
+| 부록 | 연습문제 해답 · 기호 대조표 · 다음 단계 | [보기](/notes/linear-algebra-notes-appendix/) |
+
+---
+
 *새로운 시리즈가 추가되면 이 페이지에서 확인할 수 있습니다.*
