@@ -29,4 +29,9 @@ noindex: true
     <span class="ugrad-pick__sub">Griffiths 1 ~ 3장</span>
     <span class="ugrad-pick__count">{% if qm.size > 0 %}{{ qm.size }}편{% else %}준비 중{% endif %}</span>
   </a>
+  <a class="ugrad-pick__item ugrad-pick__item--guide" href="{{ '/u/q1tedws01c/order/' | relative_url }}">
+    <span class="ugrad-pick__title">공부 순서</span>
+    <span class="ugrad-pick__sub">어떤 순서로 읽으면 좋은지</span>
+    <span class="ugrad-pick__count">두 과목을 같이 본다면 먼저 읽기</span>
+  </a>
 </div>

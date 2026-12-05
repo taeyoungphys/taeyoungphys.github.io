@@ -637,3 +637,9 @@ details.lang-switcher[open] .lang-switcher__caret {
 mjx-container[display="true"] {
   padding: 0.15em 0.2em;
 }
+
+/* 공부 순서 카드는 과목 카드와 구분 */
+.ugrad-pick__item--guide {
+  flex-basis: 100%;
+  border-style: dashed;
+}
