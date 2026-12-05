@@ -553,3 +553,87 @@ details.lang-switcher[open] .lang-switcher__caret {
     opacity: 0.68;
   }
 }
+
+/* ============================================================
+   학부생용 링크 전용 노트 (_ugrad)
+   ============================================================ */
+
+/* 과목 선택 카드 */
+.ugrad-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em;
+  margin: 1.5em 0 2.5em;
+}
+
+.ugrad-pick__item {
+  flex: 1 1 14em;
+  display: block;
+  padding: 1.1em 1.2em;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  text-decoration: none !important;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.45);
+    background-color: rgba(255, 255, 255, 0.04);
+  }
+
+  .ugrad-pick__title {
+    display: block;
+    font-size: 1.15em;
+    font-weight: 700;
+    margin-bottom: 0.25em;
+  }
+
+  .ugrad-pick__sub {
+    display: block;
+    font-size: 0.85em;
+    opacity: 0.72;
+  }
+
+  .ugrad-pick__count {
+    display: block;
+    margin-top: 0.6em;
+    font-size: 0.78em;
+    opacity: 0.55;
+  }
+}
+
+/* 과목별 글 목록 */
+.ugrad-list {
+  margin-left: 1.2em;
+
+  li { margin-bottom: 0.45em; }
+
+  .ugrad-list__excerpt {
+    display: block;
+    font-size: 0.84em;
+    opacity: 0.68;
+  }
+}
+
+/* 중요 / 참고 박스 — dark skin 에서 대비 확보 */
+.notice--danger {
+  background-color: rgba(255, 107, 107, 0.1) !important;
+  border-left: 4px solid #ff6b6b !important;
+  color: inherit !important;
+}
+
+.notice--info {
+  background-color: rgba(77, 163, 255, 0.1) !important;
+  border-left: 4px solid #4da3ff !important;
+  color: inherit !important;
+}
+
+.notice--warning {
+  background-color: rgba(255, 193, 87, 0.1) !important;
+  border-left: 4px solid #ffc157 !important;
+  color: inherit !important;
+}
+
+/* 강조 박스를 친 수식이 모바일에서 잘리지 않도록 좌우 여백 확보 */
+mjx-container[display="true"] {
+  padding: 0.15em 0.2em;
+}

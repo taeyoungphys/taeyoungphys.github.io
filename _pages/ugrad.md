@@ -10,38 +10,23 @@ noindex: true
 
 주소를 아는 사람만 들어올 수 있는 페이지입니다. 검색엔진에는 올라가지 않습니다.
 
+읽을 과목을 고르세요.
+
 ---
 
-{% assign docs = site.ugrad | sort: "order" %}
+{% assign docs = site.ugrad %}
+{% assign ed = docs | where: "subject", "전자기학 2" %}
+{% assign qm = docs | where: "subject", "양자역학 1" %}
 
-{%- comment -%}
-  subject 를 적어 두면 과목별로 묶어서 보여 주고, 없으면 order 순으로 한 줄씩.
-{%- endcomment -%}
-
-{% assign subjects = docs | map: "subject" | compact | uniq %}
-
-{% for subject in subjects %}
-{% assign chapters = docs | where: "subject", subject %}
-<div class="series-index">
-  <h2>{{ subject }}</h2>
-  <ol>
-  {%- for doc in chapters %}
-    <li>
-      <a href="{{ doc.url | relative_url }}">{{ doc.title | split: "— " | last }}</a>
-      <span class="series-index__excerpt">{{ doc.excerpt | strip_html | strip }}</span>
-    </li>
-  {%- endfor %}
-  </ol>
+<div class="ugrad-pick">
+  <a class="ugrad-pick__item" href="{{ '/u/q1tedws01c/ed/' | relative_url }}">
+    <span class="ugrad-pick__title">전자기학 2</span>
+    <span class="ugrad-pick__sub">Griffiths 5 ~ 9장 (8장은 8.1절)</span>
+    <span class="ugrad-pick__count">{% if ed.size > 0 %}{{ ed.size }}편{% else %}준비 중{% endif %}</span>
+  </a>
+  <a class="ugrad-pick__item" href="{{ '/u/q1tedws01c/qm/' | relative_url }}">
+    <span class="ugrad-pick__title">양자역학 1</span>
+    <span class="ugrad-pick__sub">Griffiths 1 ~ 3장</span>
+    <span class="ugrad-pick__count">{% if qm.size > 0 %}{{ qm.size }}편{% else %}준비 중{% endif %}</span>
+  </a>
 </div>
-{% endfor %}
-
-{% assign loose = docs | where_exp: "doc", "doc.subject == nil" %}
-{% if loose.size > 0 %}
-{% for doc in loose %}
-- [{{ doc.title }}]({{ doc.url | relative_url }})
-{% endfor %}
-{% endif %}
-
-{% if docs.size == 0 %}
-*아직 올라온 글이 없습니다.*
-{% endif %}
