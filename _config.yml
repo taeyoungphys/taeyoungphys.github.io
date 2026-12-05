@@ -51,6 +51,16 @@ exclude:
   - vendor
 
 # ============================================================
+# 컬렉션 — 링크 전용(학부생용) 글
+#   주소를 아는 사람만 들어올 수 있게 하려고 permalink 중간에
+#   추측하기 어려운 문자열을 넣었다. 목록·메뉴·검색·사이트맵에서 모두 제외.
+# ============================================================
+collections:
+  ugrad:
+    output: true
+    permalink: /u/q1tedws01c/:name/
+
+# ============================================================
 # 플러그인
 # ============================================================
 plugins:
@@ -111,6 +121,22 @@ defaults:
     values:
       layout: single
       author_profile: true
+  # _ugrad (링크 전용)
+  - scope:
+      path: ""
+      type: ugrad
+    values:
+      layout: single
+      toc: true
+      toc_sticky: true
+      author_profile: true
+      read_time: true
+      share: false        # 공유 버튼 끔
+      related: false      # 관련 글 끔
+      comments: false
+      search: false       # 블로그 내부 검색에서 제외
+      sitemap: false      # sitemap.xml 에서 제외
+      noindex: true       # head/custom.html 의 robots 태그를 켠다
 
 # ============================================================
 # 아카이브
