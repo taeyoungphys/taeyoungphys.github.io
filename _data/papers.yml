@@ -1,0 +1,18 @@
+# ============================================================
+# 논문 목록 — /papers/ 페이지(_pages/papers.md)가 이 파일을 읽는다.
+#
+# 새 논문은 아무 곳에나 추가하면 된다 (페이지에서 date 기준 최신순으로 정렬된다).
+#   date     : 따옴표로 감싼 "YYYY-MM-DD" (arXiv 제출일, 또는 게재일)
+#   authors  : 저자 순서 그대로. _pages/papers.md 의 me 와 같은 이름은 굵게 표시된다
+#   venue    : 아직 게재 전이면 "arXiv preprint", 게재되면 "Phys. Rev. B 115, 012345 (2027)" 처럼
+#   arxiv    : arXiv 번호 (있으면 arXiv · PDF 링크가 생긴다)
+#   doi      : 저널 DOI (게재 후에만. 있으면 DOI 링크가 생긴다)
+#   note     : 한 줄 메모 (선택)
+# ============================================================
+
+- title: "Fork Tensor Network Solver for Cluster Dynamical Mean-Field Theory"
+  authors: ["Tae-Young Lee", "Jeong-Hyeok Cha", "Heung-Sik Kim", "Hyun-Yong Lee"]
+  date: "2026-11-30"
+  venue: "arXiv preprint"
+  arxiv: "2611.40656"
+  category: "cond-mat.str-el"

@@ -5,6 +5,8 @@ main:
     url: /posts/
   - title: "Notes"
     url: /notes/
+  - title: "Papers"
+    url: /papers/
   - title: "About"
     url: /about/
   - title: "More"

@@ -7,7 +7,6 @@ description: "전산다체물리 연구 노트 — 텐서 네트워크, 양자 �
 url: "https://taeyoungphys.github.io"
 repository: "taeyoungphys/taeyoungphys.github.io"
 
-github_username: taeyoungphys
 minimal_mistakes_skin: "dark"
 search: true
 locale: "ko-KR"
@@ -78,9 +77,6 @@ author:
   name   : "이태영의 물리노트"
   bio    : "<a href='/about/' style='font-size:0.85em;'>더보기 →</a>"
   links:
-    - label: "GitHub"
-      icon: "fab fa-fw fa-github"
-      url: "https://github.com/taeyoungphys"
     - label: "Email"
       icon: "fas fa-fw fa-envelope-square"
       url: "mailto:tleephys@gmail.com"
@@ -92,10 +88,7 @@ atom_feed:
 # 푸터
 # ============================================================
 footer:
-  links:
-    - label: "GitHub"
-      icon: "fab fa-fw fa-github"
-      url: "https://github.com/taeyoungphys"
+  links: []
 
 # ============================================================
 # 기본값 (defaults)

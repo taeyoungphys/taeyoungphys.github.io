@@ -567,6 +567,50 @@ details.lang-switcher[open] .lang-switcher__caret {
   }
 }
 
+/* 논문 목록 (Papers 페이지 — _data/papers.yml) */
+.paper-year { margin-bottom: 0.6em; }
+
+.paper-list {
+  list-style: none;
+  margin: 0 0 2em;
+  padding: 0;
+
+  .paper {
+    margin: 0 0 1.2em;
+    padding: 0.2em 0 0.2em 0.9em;
+    border-left: 3px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .paper__title {
+    display: block;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+
+  .paper__authors,
+  .paper__venue,
+  .paper__note {
+    display: block;
+    font-size: 0.9em;
+  }
+
+  .paper__venue,
+  .paper__note { opacity: 0.72; }
+
+  .paper__links {
+    display: block;
+    margin-top: 0.25em;
+    font-size: 0.85em;
+
+    a + a::before {
+      content: "·";
+      display: inline-block;
+      margin: 0 0.45em;
+      opacity: 0.5;
+    }
+  }
+}
+
 /* ============================================================
    학부생용 링크 전용 노트 (_ugrad)
    ============================================================ */
