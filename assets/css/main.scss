@@ -48,6 +48,19 @@ mjx-container[jax="CHTML"][display="true"] {
   max-width: 100%;
 }
 
+/* \tag{n} 이 붙은 수식: MathJax 가 min-width 를 직접 박아 넣어서 위의 가로 스크롤이 먹지 않고,
+   모바일에서 페이지 전체가 옆으로 밀린다. min-width 를 풀어 수식 상자 안에서만 스크롤되게 한다 */
+mjx-container[jax="CHTML"][display="true"][width="full"] {
+  min-width: 0 !important;
+}
+
+/* 화면 낭독기용 숨은 MathML: 줄 끝의 인라인 수식에서 이 보이지 않는 상자가 화면 밖으로 몇 px 삐져나가
+   모바일에서 페이지가 옆으로 흔들린다. 흔히 쓰는 '보이지 않게 숨기기'처럼 1px 상자로 줄인다 (낭독기는 그대로 읽는다) */
+mjx-container mjx-assistive-mml {
+  width: 1px !important;
+  height: 1px !important;
+}
+
 /* 표 스타일 */
 table {
   margin-left: auto !important;
