@@ -21,10 +21,23 @@
     },
     options: {
       skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
-    }
+    }{% if page.collection == "ugrad" %},
+    // 분리 벡터 기호(𝓇·𝓻)는 MathJax 글꼴에 없어서 MathJax 가 글자 폭을 직접 잰다.
+    // GriffithsR 글꼴이 준비되기 전에 재면 간격이 어긋나므로, 글꼴을 먼저 불러 둔다.
+    startup: {
+      ready() {
+        document.fonts.load('20px GriffithsR', '\u{1D4C7}\u{1D4FB}')
+          .catch(() => {})
+          .finally(() => MathJax.startup.defaultReady());
+      }
+    }{% endif %}
   };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+{% if page.collection == "ugrad" %}
+<!-- 학부생 노트: Griffiths 분리 벡터 기호 글꼴 (_tools/ugrad-notes/scriptr_font.py 가 생성, publish.py 가 복사) -->
+<link rel="stylesheet" href="{{ '/assets/css/griffiths-r.css' | relative_url }}">
+{% endif %}
 
 <!-- 링크 전용 글: 검색엔진 등록 금지 (_config.yml 의 ugrad defaults 에서 noindex: true) -->
 {% if page.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}

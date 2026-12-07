@@ -1,0 +1,135 @@
+# -*- coding: utf-8 -*-
+"""원고(documents/*.md) → 블로그 글(_ugrad/*.md).
+
+원고가 원본이다. 블로그 쪽 파일은 이 스크립트가 만들므로 직접 고치지 않는다.
+
+    python publish.py ../../../documents/08_ED_0A_초안.md ed-0a
+
+하는 일
+  0. 홑 $ 수식 속 _ * 를 kramdown 이 강조로 바꿔 버릴 자리가 있으면 줄 번호를 알리고 멈춘다
+     (미리보기 preview.py 에서는 멀쩡해 보여도 블로그에서만 깨지는 자리다)
+  1. 맨 앞의 집필용 HTML 주석을 떼어 front matter 가 파일 첫 줄에 오게 한다
+     (Jekyll 은 첫 줄이 --- 가 아니면 front matter 로 읽지 않는다)
+  2. 본문 안의 HTML 주석(집필 메모, 그림 표식 <!-- fig:ID -->)을 지운다. 그림 SVG 는 남는다
+  3. 주석을 지우고 빈 인용 줄(">")만 남으면 그 줄도 지운다
+  4. griffiths-r.css(분리 벡터 기호 글꼴)를 assets/css/ 로 복사한다
+"""
+import io, os, re, shutil, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SITE = os.path.normpath(os.path.join(HERE, "..", ".."))
+
+NOTICE = "<!-- 원고 {src} 에서 _tools/ugrad-notes/publish.py 로 만든 파일. 여기서 고치지 말 것 -->"
+
+
+def convert(text, src_name):
+    text = text.replace("\r\n", "\n")
+    # 1. front matter 앞의 모든 것(집필용 주석, 빈 줄)을 뗀다
+    m = re.search(r"^---\n.*?\n---\n", text, flags=re.S | re.M)
+    if not m:
+        sys.exit("front matter(--- ... ---)를 찾지 못했다")
+    front, body = m.group(0), text[m.end():]
+
+    # 2. 본문의 HTML 주석 제거 (여러 줄 주석 포함)
+    body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
+
+    # 3. 인용 블록 맨 끝에 남은 빈 ">" 줄 지우기
+    #    (인용 블록 중간의 빈 ">" 는 $$ 수식을 문단으로 떼어 놓는 줄이라 남긴다)
+    lines = [l.rstrip() for l in body.split("\n")]
+    while True:
+        drop = {i for i, s in enumerate(lines)
+                if s.strip() == ">" and not (i + 1 < len(lines) and lines[i + 1].lstrip().startswith(">"))}
+        if not drop:
+            break
+        lines = [s for i, s in enumerate(lines) if i not in drop]
+    body = "\n".join(lines)
+    # 빈 줄이 셋 이상 이어지면 둘로
+    body = re.sub(r"\n{3,}", "\n\n", body).strip("\n") + "\n"
+
+    return front + "\n" + NOTICE.format(src=src_name) + "\n\n" + body
+
+
+def kramdown_traps(text):
+    """홑 $...$ 수식 안의 _ 나 * 를 kramdown 이 강조(<em>)로 바꿔 버릴 자리를 찾는다.
+
+    kramdown 에서 홑 $ 는 수식이 아니라 그냥 글자라서, 그 안의 _ * 도 마크다운으로 읽힌다.
+    (블로그의 MathJax 가 나중에 $ 를 수식으로 읽지만, 그때는 이미 <em> 이 끼어 있다.)
+    kramdown 의 강조 규칙 (parser/kramdown/emphasis.rb):
+      여는 _ : 바로 앞이 글자(알파벳·한글)가 아니고, 바로 뒤가 공백이 아님   예) \\hat{u}_1  의 }_
+      닫는 _ : 바로 앞이 공백이 아니고, 바로 뒤가 글자·숫자가 아님          예) \\rvert_{  의 _{
+      * 는 앞뒤 글자 조건이 없다
+    한 문단 안에서 수식 속 '여는' 기호 뒤에 '닫는' 기호가 오면 걸린다.
+    고치는 법: \\hat{u}_1 → \\hat u_1, \\mathbf{r}_{uv} → \\mathbf r_{uv} 처럼 _ 바로 앞을 글자로 만든다.
+    """
+    # kramdown 은 문단·목록 항목·표 칸마다 따로 강조를 찾는다 → 그 단위로 자른다
+    segs, cur, off = [], None, 0          # segs: (원고에서의 시작 위치, 글)
+    for line in text.split("\n"):
+        body = line.lstrip(" \t>")
+        if not body.strip() or body.startswith("|") or re.match(r"(?:[-*+]|\d+\.)[ \t]", body):
+            if cur:
+                segs.append(cur)
+            cur = None
+        if body.startswith("|"):          # 표: 칸마다 따로
+            c = off
+            for cell in line.split("|"):
+                segs.append((c, cell))
+                c += len(cell) + 1
+        elif body.strip():
+            cur = (cur[0], cur[1] + "\n" + line) if cur else (off, line)
+        off += len(line) + 1
+    if cur:
+        segs.append(cur)
+    hits = []
+    for start, block in segs:
+        if "$" not in block or block.lstrip().startswith("<"):
+            continue
+        b = re.sub(r"\$\$.*?\$\$", lambda m: " " * len(m.group(0)), block, flags=re.S)  # kramdown 수식은 안전
+        spans = [(m.start(), m.end()) for m in re.finditer(r"(?<![\\$])\$[^$\n]+?\$", b)]
+        in_math = lambda i: any(s < i < e for s, e in spans)
+        for i, ch in enumerate(b):
+            if ch not in "_*" or not in_math(i):
+                continue
+            prev, nxt = b[i - 1] if i else " ", b[i + 1] if i + 1 < len(b) else " "
+            if nxt.isspace() or (ch == "_" and prev.isalpha()):
+                continue                      # 여는 기호가 될 수 없다
+            for j in range(i + 1, len(b)):
+                if b[j] != ch or b[j - 1].isspace():
+                    continue
+                after = b[j + 1] if j + 1 < len(b) else " "
+                if ch == "_" and after.isalnum():
+                    continue                  # 닫는 기호가 될 수 없다
+                line = text.count("\n", 0, start + i) + 1
+                hits.append((line, b[max(0, i - 25):j + 15].replace("\n", " ")))
+                break
+    return hits
+
+
+def main():
+    if len(sys.argv) != 3:
+        sys.exit(__doc__)
+    src, name = sys.argv[1], sys.argv[2]
+    if name.startswith("_") or name in ("ed", "qm", "order"):
+        sys.exit(f"글 이름으로 쓸 수 없다: {name}")
+    text = io.open(src, encoding="utf-8").read()
+    src_name = "documents/" + os.path.basename(src)
+    hits = kramdown_traps(text)
+    if hits:
+        print("kramdown 이 홑 $ 수식 속 _ * 를 강조로 바꿀 자리 (원고 줄 번호):")
+        for line, snip in hits:
+            print(f"  {line}: …{snip}…")
+        sys.exit("원고를 고친 뒤 다시 실행할 것 (고치는 법은 kramdown_traps 설명 참고)")
+    out = convert(text, src_name)
+
+    dst = os.path.join(SITE, "_ugrad", name + ".md")
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    io.open(dst, "w", encoding="utf-8", newline="\n").write(out)
+    print("→", os.path.relpath(dst, SITE), f"({len(out.splitlines())}줄)")
+
+    css_src = os.path.join(HERE, "griffiths-r.css")
+    css_dst = os.path.join(SITE, "assets", "css", "griffiths-r.css")
+    shutil.copyfile(css_src, css_dst)
+    print("→", os.path.relpath(css_dst, SITE))
+
+
+if __name__ == "__main__":
+    main()

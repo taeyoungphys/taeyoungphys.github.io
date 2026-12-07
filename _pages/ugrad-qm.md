@@ -13,7 +13,7 @@ noindex: true
 
 Griffiths, *Introduction to Quantum Mechanics* 3판의 1장부터 3장까지입니다.
 
-[← 과목 선택으로]({{ '/u/q1tedws01c/' | relative_url }})
+[← 과목 선택으로]({{ '/u/q1tedws01c/' | relative_url }}) ｜ [공부 순서]({{ '/u/q1tedws01c/order/' | relative_url }})
 
 ---
 
