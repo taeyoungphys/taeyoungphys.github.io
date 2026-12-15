@@ -4,9 +4,11 @@
     python check_answers.py          모두
     python check_answers.py 04 09    편을 골라서
 
-편을 쓸 때 본문에 새로 넣은 식은 그 편의 함수에 더한다. 하나라도 틀리면 끝에 알리고 1 을 돌려준다.
-numpy 와 sympy 가 필요하다. ħ, m, ω 는 따로 적지 않으면 1 이다.
+문제의 답은 이 파일의 함수로, 본문에 새로 넣은 식은 checks/check_NN.py 로 검산한다 (따로 실행해도 된다).
+하나라도 틀리면 끝에 알리고 1 을 돌려준다. numpy, sympy, scipy 가 필요하다. ħ, m, ω 는 따로 적지 않으면 1 이다.
 """
+import os
+import subprocess
 import sys
 
 import numpy as np
@@ -270,7 +272,16 @@ def n10():
         ok(name, good)
 
 
-NOTES = {"02": n02, "03": n03, "04": n04, "05": n05, "06": n06, "07": n07, "08": n08, "09": n09, "10": n10}
+def body(num):
+    """checks/check_NN.py 를 실행한다. 편마다 기호의 뜻이 달라서 따로 둔다."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "checks", "check_%s.py" % num)
+    if os.path.exists(path):
+        sys.stdout.flush()
+        if subprocess.run([sys.executable, path], env=dict(os.environ, PYTHONUTF8="1")).returncode:
+            FAILED.append("checks/check_%s.py" % num)
+
+
+NOTES = {"01": lambda: None, "02": n02, "03": n03, "04": n04, "05": n05, "06": n06, "07": n07, "08": n08, "09": n09, "10": n10}
 
 if __name__ == "__main__":
     for num in [a.zfill(2) for a in sys.argv[1:]] or NOTES:
@@ -278,5 +289,6 @@ if __name__ == "__main__":
             sys.exit("검산할 식이 없는 편: " + num)
         print(num + "편")
         NOTES[num]()
+        body(num)
     print("\n모두 맞다" if not FAILED else "\n틀린 것 %d개: %s" % (len(FAILED), ", ".join(FAILED)))
     sys.exit(bool(FAILED))
