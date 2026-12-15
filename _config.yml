@@ -48,9 +48,12 @@ exclude:
   - Gemfile.lock
   - node_modules
   - vendor
+  # .md 를 고칠 때 같은 자리에 자동으로 생기는 PDF. 빼지 않으면 사이트맵에 실려 검색엔진에 알려진다
+  - _pages/grad*.pdf
+  - _grad/*.pdf
 
 # ============================================================
-# 컬렉션 — 링크 전용(학부생용) 글
+# 컬렉션 — 링크 전용 글 (ugrad: 학부생용, grad: 대학원 노트)
 #   주소를 아는 사람만 들어올 수 있게 하려고 permalink 중간에
 #   추측하기 어려운 문자열을 넣었다. 목록·메뉴·검색·사이트맵에서 모두 제외.
 # ============================================================
@@ -58,6 +61,9 @@ collections:
   ugrad:
     output: true
     permalink: /u/q1tedws01c/:name/
+  grad:
+    output: true
+    permalink: /g/lphr6svo0euh/:name/
 
 # ============================================================
 # 플러그인
@@ -118,6 +124,23 @@ defaults:
   - scope:
       path: ""
       type: ugrad
+    values:
+      layout: single
+      toc: true
+      toc_sticky: true
+      author_profile: true
+      read_time: true
+      share: false        # 공유 버튼 끔
+      related: false      # 관련 글 끔
+      comments: false
+      search: false       # 블로그 내부 검색에서 제외
+      sitemap: false      # sitemap.xml 에서 제외
+      noindex: true       # head/custom.html 의 robots 태그를 켠다
+
+  # _grad (링크 전용, 대학원 노트)
+  - scope:
+      path: ""
+      type: grad
     values:
       layout: single
       toc: true
