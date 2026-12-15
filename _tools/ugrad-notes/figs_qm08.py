@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""양자역학 1 · 08 불확정성 원리 — 파동과 Fourier 짝 — 그림 모듈.
+"""양자역학 1 · 08 Uncertainty principle: 파동과 Fourier 짝 — 그림 모듈.
 
 원고: documents/13_QM_08_초안.md
     python figs_qm08.py ../../../documents/13_QM_08_초안.md   → 이 편 원고에만 그림을 끼워 넣는다
@@ -43,9 +43,9 @@ def fig_waves():
         T(f, 30, y0 - 6, ttl, size=12.5, anchor="start", weight="600", opacity=0.9)
         line(f, pn, [(0, 0), (50, 0)], INK, width=0.9, opacity=0.3)
         line(f, pn, samp(lambda x: (x, fn(x)), 0, 50, 700), BLUE if i != 1 else AQUA, width=2.0)
-    cap = ("<b>그림 1</b> — 줄을 흔들어 만든 세 파동. (가) 길게 이어진 사인파는 파장을 분명히 말할 수 있지만 "
-           "\"어디에 있느냐\"에는 답할 수 없다. (다) 짧은 펄스는 위치는 분명하지만 파장이라 할 만한 것이 없다. "
-           "(나) 는 그 중간이다. 위치가 분명할수록 파장은 불분명해진다.")
+    cap = ("<b>그림 1</b> — 줄을 흔들어 만든 세 파동. (가) 길게 이어진 사인파는 파장이 분명하지만 "
+           "어디에 있는지는 말하기 어렵다. (다) 짧은 펄스는 위치가 분명하지만 파장이라고 부를 만한 것이 없다. "
+           "(나)는 그 중간이다. 위치가 분명할수록 파장은 불분명해진다.")
     FIGS["qm-waves"] = f.render(cap)
 
 
@@ -53,7 +53,7 @@ def fig_waves():
 def fig_wavepacket():
     f = Fig("qm-wavepacket", 700, 330)
     k0 = 3.0
-    rows = [(0.25, "(가) 파수의 폭이 좁으면 → 파속이 넓다"), (1.0, "(나) 파수의 폭이 넓어야 → 파속이 좁다")]
+    rows = [(0.25, "(가) wave number의 폭이 좁으면 → wave packet이 넓다"), (1.0, "(나) wave number의 폭이 넓으면 → wave packet이 좁다")]
     for i, (dk, ttl) in enumerate(rows):
         y0 = 44 + i * 150
         T(f, 20, y0 - 14, ttl, size=13, anchor="start", weight="700", opacity=0.9)
@@ -79,10 +79,10 @@ def fig_wavepacket():
         line(f, px, samp(lambda x: (x, envf(x) * math.cos(k0 * x)), -11.8, 11.8, 900), BLUE, width=1.8)
         if i == 0:
             lab(f, px, -11.8, 1.02, "더한 결과의 실수부", size=11.5, anchor="start", opacity=0.75)
-    cap = ("<b>그림 3</b> — 평면파 e<sup><i>ikx</i></sup> 여러 개를 더해 파속 만들기. 왼쪽은 파수 <i>k</i> 마다 "
-           "얼마나 섞는지, 오른쪽은 더한 결과의 실수부다. 파수를 좁은 범위에서만 섞으면 (가) 파속이 길게 퍼지고, "
-           "좁은 파속을 만들려면 (나) 넓은 범위의 파수를 섞어야 한다. 파수의 폭과 파속의 폭은 반비례한다. "
-           "<i>p</i> = ℏ<i>k</i> 이므로 이것이 곧 위치와 운동량의 맞바꿈이다.")
+    cap = ("<b>그림 3</b> — plane wave e<sup><i>ikx</i></sup> 여러 개를 더해 wave packet 만들기. 왼쪽은 wave number "
+           "<i>k</i> 마다 섞는 비율이고, 오른쪽은 더한 결과의 실수부이다. (가)처럼 wave number를 좁은 범위에서만 섞으면 "
+           "wave packet이 길게 퍼지고, (나)처럼 넓은 범위에서 섞으면 wave packet이 좁아진다. 즉, 두 폭은 반비례한다. "
+           "<i>p</i> = ℏ<i>k</i> 이므로 위치의 폭과 운동량의 폭도 반비례한다.")
     FIGS["qm-wavepacket"] = f.render(cap)
 
 
@@ -93,7 +93,7 @@ def fig_gauss19():
     rho = lambda u: math.exp(-u * u / 2)
     V = lambda u: 0.25 * u * u
     line(f, pn, samp(lambda u: (u, V(u)), -2.15, 2.15, 120), INK, width=1.4, dash="6 4", opacity=0.6)
-    lab(f, pn, 2.2, V(2.15) - 0.02, [("V", "i"), "(", ("x", "i"), ") = 2", ("ma", "i"), "²", ("x", "i"), "²"],
+    lab(f, pn, 2.27, V(2.15) - 0.02, [("V", "i"), "(", ("x", "i"), ") = 2", ("ma", "i"), "²", ("x", "i"), "²"],
         size=12.5, anchor="start", opacity=0.75)
     cv = samp(lambda u: (u, rho(u)), -3.4, 3.4, 300)
     area(f, pn, cv + [(3.4, 0), (-3.4, 0)], BLUE, op=0.10)
@@ -107,9 +107,9 @@ def fig_gauss19():
     lab(f, pn, 0, -0.12, "0", size=12, opacity=0.7)
     lab(f, pn, 0.18, 1.08, ["|Ψ|² = ", ("A", "i"), "² e", ("−2amx²/ℏ", "^")], size=14, color=BLUE, anchor="start",
         weight="600")
-    T(f, 140, 70, rich([("σ", "i"), ("x", "i_"), " = √(ℏ/4", ("am", "i"), ")"], 13), size=13, opacity=0.9)
-    cap = ("<b>그림 6</b> — Problem 1.9 의 확률밀도(파랑)와, 이 파동함수가 Schrödinger 방정식을 만족하게 하는 "
-           "퍼텐셜(점선). 퍼텐셜은 용수철과 같은 2차 함수이고, 확률밀도는 가우스 분포다. 진한 부분이 "
+    T(f, 112, 70, rich([("σ", "i"), ("x", "i_"), " = √(ℏ/4", ("am", "i"), ")"], 13), size=13, opacity=0.9)
+    cap = ("<b>그림 6</b> — Problem 1.9의 확률밀도(파랑)와, 이 wave function이 Schrödinger equation을 만족하게 하는 "
+           "퍼텐셜(점선). 퍼텐셜은 용수철과 같은 2차 함수이고, 확률밀도는 가우스 분포이다. 진한 부분은 "
            "±<i>σ<sub>x</sub></i> 구간이다. 가로축은 <i>σ<sub>x</sub></i> 를 단위로 그렸고, 두 곡선의 세로 눈금은 서로 다르다.")
     FIGS["qm-gauss19"] = f.render(cap)
 
@@ -171,23 +171,23 @@ def fig_xp_ensemble():
         ya = 0.78 if nm == "x" else 0.40      # 막대 꼭대기(약 0.7 / 0.3)보다 위
         arr(f, pn, (0, ya), (s, ya), col, width=1.4)
         arr(f, pn, (0, ya), (-s, ya), col, width=1.4)
-        lab(f, pn, s + 0.15, ya - 0.02, [("σ", "i"), (nm, "i_")], size=12.5, anchor="start",
+        lab(f, pn, s + 0.15, ya - 0.02, ["±", ("σ", "i"), (nm, "i_")], size=12.5, anchor="start",
             color=col, weight="600")
-    T(f, 350, 316, "각 계는 한 번만 잰다. σ 두 개는 서로 다른 계들에서 나온다.", size=12, anchor="start",
+    T(f, 350, 316, "각 계는 한 번만 잰다. 두 σ 는 서로 다른 계들에서 얻는다.", size=12, anchor="start",
       opacity=0.85)
-    cap = ("<b>그림 2</b> — <i>σ<sub>x</sub></i> 와 <i>σ<sub>p</sub></i> 는 어떻게 재는가. 같은 절차로 준비한 계들을 "
-           "두 무리로 나눠, 한 무리에서는 위치를, 다른 무리에서는 운동량을 한 번씩 잰다. 측정값 하나하나는 정확하고, "
-           "흩어짐은 히스토그램의 폭이다. 한 계를 두 번 재지 않으므로 \"위치를 재다가 운동량을 건드렸다\"는 일이 "
-           "끼어들 자리가 없다. 그래도 두 폭의 곱은 ℏ/2 보다 작아지지 않는다. (막대는 가우스 분포에서 뽑은 "
-           "표본 600개씩으로 그린 예시다. 가로축은 ℏ = 1 로 둔 무차원 값이고, σ<sub>x</sub> = 0.6, "
-           "σ<sub>p</sub> = 1.6 이라 곱 0.96 이 1/2 보다 크다.)")
+    cap = ("<b>그림 2</b> — <i>σ<sub>x</sub></i> 와 <i>σ<sub>p</sub></i> 를 재는 방법. 같은 절차로 준비한 계들을 "
+           "두 무리로 나누어, 한 무리에서는 위치를, 다른 무리에서는 운동량을 한 번씩 잰다. 측정값 하나하나는 정확하고, "
+           "흩어진 정도는 히스토그램의 폭으로 나타난다(화살표는 ±<i>σ</i> 구간이다). 한 계를 두 번 재지 않으므로 위치를 재는 일이 운동량의 측정값에 "
+           "영향을 줄 수 없다. 그래도 두 폭의 곱은 ℏ/2보다 작아지지 않는다. (막대는 가우스 분포에서 뽑은 "
+           "표본 600개씩으로 그린 예시이다. 가로축은 ℏ = 1로 둔 무차원 값이고, <i>σ<sub>x</sub></i> = 0.6, "
+           "<i>σ<sub>p</sub></i> = 1.6이므로 곱 0.96은 1/2보다 크다.)")
     FIGS["qm-xp-ensemble"] = f.render(cap)
 
 
 # ---------------------------------------------------------------- qm-fourier-pair: 위치 분포와 운동량 분포는 Fourier 짝 (신규)
 def fig_fourier_pair():
     f = Fig("qm-fourier-pair", 700, 380)
-    rows = [(0.5, "(가) 좁은 파속"), (2.0, "(나) 넓은 파속")]
+    rows = [(0.5, "(가) 좁은 wave packet"), (2.0, "(나) 넓은 wave packet")]
     T(f, 175, 18, rich(["위치 분포 |Ψ(", ("x", "i"), ")|²"], 13), size=13, weight="700", color=BLUE, opacity=0.95)
     T(f, 535, 18, rich(["운동량 분포 |Φ(", ("p", "i"), ")|²"], 13), size=13, weight="700", color=ORANGE,
       opacity=0.95)
@@ -214,6 +214,8 @@ def fig_fourier_pair():
                 txt = ["ℏ/", ("L", "i")] if s == 1.0 else ["ℏ/4", ("L", "i")]
             if s > 1.5:      # 넓은 곡선: 꼭대기보다 위에 둔다
                 ly = gauss(0, 0, s) + 0.17
+            elif s > 0.8:    # 글자가 곡선에 닿지 않게 올린다
+                ly = gauss(0, 0, s) * 0.92
             elif s > 0.4:
                 ly = gauss(0, 0, s) * 0.62
             else:
@@ -227,10 +229,10 @@ def fig_fourier_pair():
         T(f, 355, yc - 8, "Fourier", size=11, opacity=0.75)
     T(f, 350, 372, rich(["두 줄 모두 ", ("σ", "i"), ("x", "i_"), ("σ", "i"), ("p", "i_"), " = ℏ/2 — 한쪽이 좁아지면 다른 쪽이 넓어진다"],
                          12.5), size=12.5, opacity=0.9, weight="600")
-    cap = ("<b>그림 4</b> — 가우스 파속의 위치 분포 |Ψ(<i>x</i>)|² (왼쪽)와 운동량 분포 |Φ(<i>p</i>)|² (오른쪽). "
-           "가로축은 길이 단위 <i>L</i> 과 운동량 단위 ℏ/<i>L</i> 로 그렸고, 각 열의 세로 눈금은 같다 (곡선 아래 넓이가 "
-           "모두 1). 진한 부분이 ±<i>σ</i> 구간이다. 위치 분포를 네 배 넓히면 (가 → 나) 운동량 분포는 네 배 좁아진다. "
-           "|Φ(<i>p</i>)|² 를 운동량의 확률밀도로 읽는 것은 3장(21편)에서 정식으로 세운다.")
+    cap = ("<b>그림 4</b> — 가우스 wave packet의 위치 분포 |Ψ(<i>x</i>)|² (왼쪽)와 운동량 분포 |Φ(<i>p</i>)|² (오른쪽). "
+           "가로축은 길이 단위 <i>L</i> 과 운동량 단위 ℏ/<i>L</i> 로 그렸고, 각 열의 세로 눈금은 같다(곡선 아래 넓이는 "
+           "모두 1이다). 진한 부분은 ±<i>σ</i> 구간이다. (가)에서 (나)로 위치 분포를 네 배 넓히면 운동량 분포는 네 배 좁아진다. "
+           "|Φ(<i>p</i>)|² 이 운동량의 확률밀도라는 것은 3장(21편)에서 보인다.")
     FIGS["qm-fourier-pair"] = f.render(cap)
 
 
@@ -287,12 +289,12 @@ def fig_sigma_map():
     lab(f, pn, 2.4, 1.55, "둘 다 흩어진 상태 (허용)", size=12, anchor="middle", opacity=0.85, dy=-12)
     # 양 끝
     lab(f, pn, 0.32, 2.82, "↑ 뾰족한 펄스", size=11.5, anchor="start", opacity=0.75)
-    lab(f, pn, 3.15, 0.42, "긴 사인파 →", size=11.5, anchor="end", opacity=0.75)
-    cap = ("<b>그림 5</b> — <i>σ<sub>x</sub></i>–<i>σ<sub>p</sub></i> 지도. 모든 상태는 이 평면의 한 점이다. "
-           "쌍곡선 <i>σ<sub>x</sub>σ<sub>p</sub></i> = ℏ/2 아래(주황)는 어떤 파동함수로도 갈 수 없다. 가우스 "
-           "파동함수(파랑, Problem 1.9)는 폭이 얼마든 경계 위에 있고, 포물선 모양(초록, Problem 1.16)은 경계보다 "
-           "조금 위의 점선 위에 있다. 같은 모양의 폭만 바꾸면 점은 자기 쌍곡선을 따라 미끄러진다. 곱을 정하는 것은 "
-           "크기가 아니라 모양이다. <i>L</i> 은 아무 길이 단위나 골라도 된다.")
+    lab(f, pn, 3.15, 0.42, ["긴 사인파 (e", ("ikx", "i^"), " 꼴) →"], size=11.5, anchor="end", opacity=0.75)
+    cap = ("<b>그림 5</b> — <i>σ<sub>x</sub></i>–<i>σ<sub>p</sub></i> 지도. 모든 상태는 이 평면 위의 한 점이다. "
+           "쌍곡선 <i>σ<sub>x</sub>σ<sub>p</sub></i> = ℏ/2 아래(주황)에는 어떤 wave function도 놓일 수 없다. 가우스 "
+           "wave function(파랑, Problem 1.9)은 폭에 관계없이 경계 위에 있고, 포물선 모양(초록, Problem 1.16)은 경계보다 "
+           "조금 위의 점선 위에 있다. 모양을 그대로 두고 폭만 바꾸면 점은 같은 쌍곡선을 따라 움직인다. 즉, 곱은 "
+           "모양에 따라 정해진다. 긴 사인파는 e<sup><i>ikx</i></sup> 꼴의 파동을 말한다. <i>L</i> 은 임의로 고른 길이 단위이다.")
     FIGS["qm-sigma-map"] = f.render(cap)
 
 

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""양자역학 1 · 04 앙상블 — 기댓값은 무엇의 평균인가 — 그림 모듈.
+"""양자역학 1 · 04 Ensemble — expectation value는 무엇의 평균인가 — 그림 모듈.
 
 원고: documents/16_QM_04_초안.md
     python figs_qm04.py ../../../documents/16_QM_04_초안.md   → 이 편 원고에만 그림을 끼워 넣는다
@@ -12,8 +12,8 @@
     qm-ensemble            ← 옛 qm04-ensemble
   신규 (2026-12-09 작성 단계)
     qm-repeat-vs-ensemble      그림 1. 곧바로 거듭 재기 / 잴 때마다 다시 준비 / 같은 상태 병 여러 개
-    qm-pure-mixed              그림 3. 순수와 혼합 — 모든 병에 같은 Ψ vs 병마다 다른 상태가 비율 pₖ 로
-    qm-stat-ensembles          그림 4. 세 앙상블 — 단열벽(N,V,E) / 열저장체(N,V,T) / 열·입자 저장체(μ,V,T)
+    qm-pure-mixed              그림 3. pure 와 mixed — 모든 병에 같은 Ψ vs 병마다 다른 상태가 비율 pₖ 로
+    qm-stat-ensembles          그림 4. 세 ensemble — 단열벽(N,V,E) / heat reservoir(N,V,T) / 열·입자 reservoir(μ,V,T)
     qm-bottle-hist             그림 5. 예제 1.B — 병 n = 10·100·10,000 개의 히스토그램과 평균 (03편 qm-sample-hist 와 색·표본 수를 맞춤)
   원고 안 순서: 1 qm-repeat-vs-ensemble, 2 qm-ensemble, 3 qm-pure-mixed, 4 qm-stat-ensembles,
                5 qm-bottle-hist, 6 qm-sho-classical
@@ -29,7 +29,7 @@ from figs_qm_common import *  # noqa: E402,F401,F403
 MANUSCRIPT = "16_QM_04_초안.md"
 FIGS = {}
 
-# ---------------------------------------------------------------- qm-sho-classical: 고전 조화진동자의 확률밀도 (Problem 1.11) (옛 id qm02-sho)
+# ---------------------------------------------------------------- qm-sho-classical: 고전 harmonic oscillator 의 확률밀도 (Problem 1.11) (옛 id qm02-sho)
 def fig_sho_classical():
     f = Fig("qm-sho-classical", 700, 280)
     Aa = 1.0
@@ -60,13 +60,14 @@ def fig_sho_classical():
     line(f, pn, [(0, 0), (0, 1 / math.pi)], INK, width=1.0, dash="3 3", opacity=0.6)
     lab(f, pn, 0.05, 1 / math.pi + 0.1, ["1/(π", ("A", "i"), ")"], size=12, anchor="start", opacity=0.85)
     lab(f, pn, 0, 1.1, ["가장자리에서 크다"], size=12, opacity=0.85)
-    cap = ("<b>그림 6</b> — 고전 조화진동자. 왼쪽: 에너지 <i>E</i> 인 입자는 되돌이점 ±<i>A</i> 사이를 오간다. "
+    cap = ("<b>그림 6</b> — 고전 harmonic oscillator. 왼쪽: 에너지 <i>E</i> 인 입자는 두 되돌이점 ±<i>A</i> 사이를 오간다. "
            "오른쪽: 무작위 시각에 찍은 위치의 확률밀도 <i>ρ</i>(<i>x</i>) = 1/(π√(<i>A</i>² − <i>x</i>²)). "
-           "입자가 느려지는 되돌이점 근처에서 오래 머물러서 밀도가 크고, 가장 빠른 가운데(<i>x</i> = 0)에서 가장 작다.")
+           "입자는 되돌이점 근처에서 느려져 오래 머무르므로 그곳의 확률밀도가 크고, 가장 빠르게 지나가는 가운데(<i>x</i> = 0)에서 "
+           "확률밀도가 가장 작다.")
     FIGS["qm-sho-classical"] = f.render(cap)
 
 
-# ---------------------------------------------------------------- qm-ensemble: 같은 계를 거듭 재기 vs 앙상블 (옛 id qm04-ensemble)
+# ---------------------------------------------------------------- qm-ensemble: 같은 계를 거듭 재기 vs ensemble (옛 id qm04-ensemble)
 def fig_ensemble():
     f = Fig("qm-ensemble", 700, 280)
     # (가) 한 입자를 거듭 잰다
@@ -83,7 +84,7 @@ def fig_ensemble():
         lab(f, pa, k, -3.0, str(k), size=10.5, opacity=0.55, dy=14)
     lab(f, pa, 1.0, xv + 0.75, "첫 결과는 무작위", size=11.5, color=ORANGE, anchor="start", weight="600")
     lab(f, pa, 4.8, xv - 1.0, "그다음부터는 같은 값", size=11.5, opacity=0.8)
-    lab(f, pa, 4.8, xv - 1.55, "(붕괴한 파동함수를 다시 잴 뿐)", size=11, opacity=0.65)
+    lab(f, pa, 4.8, xv - 1.55, "(collapse한 wave function을 다시 잰 값)", size=11, opacity=0.65)
     # (나) 똑같이 준비한 입자 여러 개를 한 번씩
     pb = Panel(380, 48, 300, 180, xmin=-3.6, xmax=3.9, ymin=-0.07, ymax=0.47)
     T(f, 530, 24, "(나) 똑같이 준비한 입자 여러 개를 한 번씩", size=13.5, weight="700", opacity=0.9)
@@ -109,10 +110,10 @@ def fig_ensemble():
     lab(f, pb, 2.6, 0.30, ["|Ψ|²"], size=13, color=BLUE, anchor="start", weight="600")
     lab(f, pb, -3.5, 0.43, "막대: 측정값", size=11, anchor="start", opacity=0.7)
     lab(f, pb, -3.5, 0.395, "800 개의 분포", size=11, anchor="start", opacity=0.7)
-    cap = ("<b>그림 2</b> — 기댓값은 어떤 평균인가. (가) 한 입자를 곧바로 거듭 재면 첫 결과만 무작위이고, 그 뒤로는 "
-           "붕괴한 파동함수를 다시 재는 것이라 같은 값이 되풀이된다. 이 평균은 ⟨<i>x</i>⟩ 가 아니다. "
-           "(나) 같은 상태 Ψ 로 준비한 입자 여러 개를 한 번씩 재면 결과의 분포(막대)가 |Ψ|² 를 따르고, "
-           "그 평균이 ⟨<i>x</i>⟩ 로 다가간다(주황 점선은 이론값 ⟨<i>x</i>⟩ 다. 800 개의 평균은 이와 거의 같다). "
+    cap = ("<b>그림 2</b> — expectation value는 어떤 평균인가. (가) 한 입자를 곧바로 거듭 재면 첫 결과만 무작위로 나온다. 그 뒤로는 "
+           "collapse한 wave function을 다시 재는 것이므로 같은 값이 되풀이되고, 이 평균은 ⟨<i>x</i>⟩ 가 아니다. "
+           "(나) 같은 상태 Ψ 로 준비한 입자 여러 개를 한 번씩 재면 결과의 분포(막대)가 |Ψ|² 을 따르고, "
+           "그 평균이 ⟨<i>x</i>⟩ 로 다가간다. 주황 점선은 이론값 ⟨<i>x</i>⟩ 이며, 800 개의 평균은 이 값과 거의 같다. "
            "(모의 실험: 측정값 800 개를 |Ψ|² 에서 무작위로 뽑았다.)")
     FIGS["qm-ensemble"] = f.render(cap)
 
@@ -157,6 +158,13 @@ def _harrow(f, x0, x1, y, color=INK):
     arrow(f, "M%.1f,%.1f L%.1f,%.1f" % (x0, y, x1, y), color, width=1.3, opacity=0.7)
 
 
+def _harrow2(f, x0, x1, y, color=INK):
+    """양쪽 머리 화살표 — 드나드는 것을 나타낸다."""
+    m = (x0 + x1) / 2
+    arrow(f, "M%.1f,%.1f L%.1f,%.1f" % (m, y, x0, y), color, width=1.5)
+    arrow(f, "M%.1f,%.1f L%.1f,%.1f" % (m, y, x1, y), color, width=1.5)
+
+
 def _mix_shape(u):      # 두 봉우리 — qm-ensemble 의 |Ψ|² 와 같은 꼴
     return rho_mix(3.0 * u + 0.15) / 0.36
 
@@ -173,7 +181,7 @@ def _wide_shape(u):
     return 0.55 * math.exp(-(u / 0.55) ** 2)
 
 
-# ---------------------------------------------------------------- qm-repeat-vs-ensemble: 곧바로 거듭 재기 / 다시 준비해서 재기 / 앙상블
+# ---------------------------------------------------------------- qm-repeat-vs-ensemble: 곧바로 거듭 재기 / 다시 준비해서 재기 / ensemble
 def fig_repeat_vs_ensemble():
     f = Fig("qm-repeat-vs-ensemble", 700, 360)
     xi = lambda k: [("x", "i"), (str(k), "_")]
@@ -193,7 +201,7 @@ def fig_repeat_vs_ensemble():
     T(f, 462, y + 27, "…", size=14, opacity=0.7)
     T(f, 486, y + 15, rich(["결과 ", ("C", "i"), ", ", ("C", "i"), ", ", ("C", "i"), ", … → 평균 ", ("C", "i")], 12),
       size=12, anchor="start", opacity=0.9)
-    T(f, 486, y + 34, rich(["⟨", ("x", "i"), "⟩ 와 상관없다"], 12), size=12, anchor="start", color=ORANGE,
+    T(f, 486, y + 34, rich(["⟨", ("x", "i"), "⟩ 가 아니다"], 12), size=12, anchor="start", color=ORANGE,
       weight="600")
     # (나)
     y = 144
@@ -208,7 +216,7 @@ def fig_repeat_vs_ensemble():
     T(f, 518, y + 27, "…", size=14, opacity=0.7)
     T(f, 540, y + 15, rich(["결과 ", ("x", "i"), ("1", "_"), ", ", ("x", "i"), ("2", "_"), ", ", ("x", "i"),
                             ("3", "_"), ", …"], 12), size=12, anchor="start", opacity=0.9)
-    T(f, 540, y + 34, rich(["분포가 |Ψ|² 를 따른다"], 12), size=12, anchor="start", color=AQUA, weight="600")
+    T(f, 540, y + 34, rich(["분포가 |Ψ|² 을 따른다"], 12), size=12, anchor="start", color=AQUA, weight="600")
     # (다)
     by = 306
     bx = [40 + 52 * k for k in range(8)]
@@ -217,29 +225,29 @@ def fig_repeat_vs_ensemble():
         T(f, cx, by + 20, rich(xi(k + 1) if k < 7 else [("x", "i"), ("n", "_i")], 12), size=12, opacity=0.9)
     T(f, 540, by - 34, rich(["결과 ", ("x", "i"), ("1", "_"), ", …, ", ("x", "i"), ("n", "_i")], 12), size=12,
       anchor="start", opacity=0.9)
-    T(f, 540, by - 15, rich(["분포가 |Ψ|² 를 따른다"], 12), size=12, anchor="start", color=AQUA, weight="600")
+    T(f, 540, by - 15, rich(["분포가 |Ψ|² 을 따른다"], 12), size=12, anchor="start", color=AQUA, weight="600")
     # (나) = (다)
     arrow(f, "M%.1f,%.1f C%.1f,%.1f %.1f,%.1f %.1f,%.1f" % (668, 166, 688, 200, 688, 250, 668, 284), AQUA,
           width=1.4)
     arrow(f, "M%.1f,%.1f C%.1f,%.1f %.1f,%.1f %.1f,%.1f" % (668, 284, 688, 250, 688, 200, 668, 166), AQUA,
           width=1.4)
     T(f, 622, 230, "같은 통계", size=12, color=AQUA, weight="700")
-    T(f, 622, 246, "(둘 다 앙상블)", size=11, color=AQUA, opacity=0.85)
-    cap = ("<b>그림 1</b> — ⟨<i>x</i>⟩ 를 얻으려고 재는 세 가지 방법. (가) 측정 직후 곧바로 다시 재면 붕괴한 파동함수를 다시 "
-           "잴 뿐이라 첫 결과 <i>C</i> 가 되풀이된다. 이 평균은 ⟨<i>x</i>⟩ 가 아니다. (나) 잴 때마다 계를 같은 "
-           "절차로 상태 Ψ 에 다시 준비하면 결과가 매번 새로 흩어지고, 그 분포가 |Ψ|² 를 따른다. (다) 같은 절차로 "
-           "준비한 계 <i>n</i> 개를 한 번씩 재도 같은 분포를 얻는다. (나)와 (다)는 통계가 같다. 기댓값이 가리키는 "
-           "평균은 이 둘이다.")
+    T(f, 622, 246, "(둘 다 ensemble)", size=11, color=AQUA, opacity=0.85)
+    cap = ("<b>그림 1</b> — ⟨<i>x</i>⟩ 를 얻으려고 위치를 재는 세 가지 방법. (가) 측정한 뒤 곧바로 다시 재면 collapse한 "
+           "wave function을 다시 재는 것이므로 첫 결과 <i>C</i> 가 되풀이된다. 이 평균은 ⟨<i>x</i>⟩ 가 아니다. (나) 잴 때마다 "
+           "계를 같은 절차로 상태 Ψ 에 다시 준비하면 결과가 매번 새로 흩어지고, 그 분포가 |Ψ|² 을 따른다. (다) 같은 절차로 "
+           "준비한 계 <i>n</i> 개를 한 번씩 재도 같은 분포를 얻는다. 따라서 (나)와 (다)는 통계가 같고, expectation value는 "
+           "이 두 방법으로 얻는 평균을 뜻한다.")
     FIGS["qm-repeat-vs-ensemble"] = f.render(cap)
 
 
-# ---------------------------------------------------------------- qm-pure-mixed: 순수 앙상블과 혼합 앙상블
+# ---------------------------------------------------------------- qm-pure-mixed: pure ensemble 과 mixed ensemble
 def fig_pure_mixed():
     f = Fig("qm-pure-mixed", 700, 330)
     f._marker(INK)   # 화살표가 없으면 svglib 가 빈 줄을 남겨 마크다운 HTML 블록이 끊긴다. 쓰지 않는 표식 하나로 막는다
-    T(f, 170, 22, "(가) 순수 앙상블", size=13.5, weight="700", opacity=0.9)
+    T(f, 170, 22, "(가) Pure ensemble", size=13.5, weight="700", opacity=0.9)
     T(f, 170, 40, "모든 병이 같은 상태 Ψ", size=12, opacity=0.75)
-    T(f, 530, 22, "(나) 혼합 앙상블", size=13.5, weight="700", opacity=0.9)
+    T(f, 530, 22, "(나) Mixed ensemble", size=13.5, weight="700", opacity=0.9)
     T(f, 530, 40, rich(["병마다 상태가 다르다 — ", ("ψ", "i"), ("k", "_i"), " 가 비율 ", ("p", "i"), ("k", "_i"),
                         " 로"], 12), size=12, opacity=0.75)
     cols = [62, 116, 170, 224, 278]
@@ -257,7 +265,7 @@ def fig_pure_mixed():
             k += 1
     # 범례·설명
     T(f, 170, 228, rich(["측정값의 분포 = |Ψ|²"], 12.5), size=12.5, opacity=0.9)
-    T(f, 170, 250, "확률이 한 겹 — 양자역학의 비결정성", size=12, opacity=0.75)
+    T(f, 170, 250, "확률은 양자역학의 indeterminacy에서만 생긴다", size=12, opacity=0.75)
     lg = [(BLUE, ["ψ", ("1", "_"), " : ", ("p", "i"), ("1", "_"), " = 1/2"]),
           (ORANGE, ["ψ", ("2", "_"), " : ", ("p", "i"), ("2", "_"), " = 3/10"]),
           (AQUA, ["ψ", ("3", "_"), " : ", ("p", "i"), ("3", "_"), " = 1/5"])]
@@ -265,25 +273,25 @@ def fig_pure_mixed():
         x0, y0 = (430 + 120 * (j % 2), 214 + 18 * (j // 2))
         _poly(f, [(x0, y0), (x0 + 16, y0)], col, width=2.4)
         T(f, x0 + 21, y0 + 4, rich(segs, 12), size=12, anchor="start", color=col, weight="600")
-    T(f, 530, 256, "확률이 두 겹 — 어느 상태인지 모름 × 비결정성", size=12, opacity=0.75)
+    T(f, 530, 256, "어느 상태인지 모르는 확률 × indeterminacy", size=12, opacity=0.75)
     _poly(f, [(350, 14), (350, 262)], INK, width=1.0, opacity=0.25)
-    T(f, 350, 292, rich(["혼합은 겹침이 아니다: 비율 ", ("p", "i"), ("k", "_i"),
-                         " 로 섞은 앙상블은 (ψ", ("1", "_"), " + ψ", ("2", "_"),
-                         ")/√2 같은 한 상태가 아니다"], 12), size=12, opacity=0.85)
-    T(f, 350, 312, "(겹침 상태는 여전히 순수 상태다. 간섭에서 차이가 드러난다)", size=11.5, opacity=0.7)
-    cap = ("<b>그림 3</b> — 순수 앙상블과 혼합 앙상블. 병 안의 곡선은 그 병에 든 입자의 |ψ|² 개형이다. (가) 모든 "
-           "구성원이 같은 상태 Ψ 에 있다. 이 편 앞부분의 앙상블이 이것이다. (나) 구성원 가운데 비율 <i>p</i><sub><i>k</i></sub> "
-           "가 상태 ψ<sub><i>k</i></sub> 에 있다(여기서는 10 개 중 5 개, 3 개, 2 개). 어느 병이 어느 상태인지 모른다는 고전적 "
-           "확률 <i>p</i><sub><i>k</i></sub> 위에, 각 상태 안의 양자역학적 확률 |ψ<sub><i>k</i></sub>|² 가 한 번 더 얹힌다. "
-           "통계역학의 앙상블은 (나)의 꼴이다.")
+    T(f, 350, 292, rich(["비율 ", ("p", "i"), ("k", "_i"), " 로 섞은 mixed ensemble은 (ψ", ("1", "_"), " + ψ", ("2", "_"),
+                         ")/√2 같은 superposition 상태와 다르다"], 12), size=12, opacity=0.85)
+    T(f, 350, 312, "(superposition 상태로 만든 ensemble은 pure ensemble이다. 둘의 차이는 간섭에서 드러난다)", size=11.5,
+      opacity=0.7)
+    cap = ("<b>그림 3</b> — pure ensemble과 mixed ensemble. 병 안의 곡선은 그 병에 든 입자의 |ψ|² 개형이다. (가) 모든 "
+           "구성원이 같은 상태 Ψ 에 있다. 이 편 앞부분에서 다룬 ensemble이다. (나) 구성원 가운데 비율 <i>p</i><sub><i>k</i></sub> "
+           "가 상태 ψ<sub><i>k</i></sub> 에 있다(여기서는 10 개 중 5 개, 3 개, 2 개). 어느 병이 어느 상태인지 모르기 때문에 생기는 "
+           "고전적 확률 <i>p</i><sub><i>k</i></sub> 와, 각 상태 안의 양자역학적 확률 |ψ<sub><i>k</i></sub>|² 이 함께 들어간다. "
+           "통계역학의 ensemble은 (나)의 꼴이다.")
     FIGS["qm-pure-mixed"] = f.render(cap)
 
 
-# ---------------------------------------------------------------- qm-stat-ensembles: 미시정준 · 정준 · 대정준
+# ---------------------------------------------------------------- qm-stat-ensembles: microcanonical · canonical · grand canonical
 def fig_stat_ensembles():
     f = Fig("qm-stat-ensembles", 700, 330)
     kB = [("k", "i"), ("B", "_")]
-    heads = [(117, "(가) 미시정준 앙상블"), (350, "(나) 정준 앙상블"), (583, "(다) 대정준 앙상블")]
+    heads = [(117, "(가) Microcanonical ensemble"), (350, "(나) Canonical ensemble"), (583, "(다) Grand canonical ensemble")]
     for x, t in heads:
         T(f, x, 22, t, size=13.5, weight="700", opacity=0.9)
     rng = random.Random(4)
@@ -296,30 +304,31 @@ def fig_stat_ensembles():
     particles(47, 62, 140, 112, 14)
     T(f, 117, 52, "단열·고정·막힌 벽", size=11.5, opacity=0.75)
     # (나) 열저장체 안의 계
-    _rect(f, 255, 44, 190, 148, ORANGE, fill_op=0.10, width=1.2, rx=10, opacity=0.9)
-    T(f, 350, 186, rich(["열저장체 (온도 ", ("T", "i"), ")"], 11.5), size=11.5, color=ORANGE, weight="600")
+    _rect(f, 255, 44, 190, 162, ORANGE, fill_op=0.10, width=1.2, rx=10, opacity=0.9)
+    T(f, 350, 180, "heat reservoir", size=11.5, color=ORANGE, weight="600")
+    T(f, 350, 197, rich(["(온도 ", ("T", "i"), ")"], 11.5), size=11.5, color=ORANGE, weight="600")
     _rect(f, 300, 76, 100, 84, INK, fill_op=0.10, width=1.6, rx=4)
     particles(300, 76, 100, 84, 9)
     for yy in (96, 140):
-        arrow(f, "M%.1f,%.1f L%.1f,%.1f" % (268, yy, 296, yy), ORANGE, width=1.5)
-        arrow(f, "M%.1f,%.1f L%.1f,%.1f" % (432, yy, 404, yy), ORANGE, width=1.5)
+        _harrow2(f, 264, 297, yy, ORANGE)
+        _harrow2(f, 403, 436, yy, ORANGE)
     T(f, 350, 70, "에너지만 드나든다", size=11.5, color=ORANGE, opacity=0.95)
     # (다) 열·입자 저장체 안의 계 (구멍 뚫린 벽)
-    _rect(f, 488, 44, 190, 148, AQUA, fill_op=0.10, width=1.2, rx=10, opacity=0.9)
-    T(f, 583, 186, rich(["저장체 (온도 ", ("T", "i"), ", 화학 퍼텐셜 μ)"], 11.5), size=11.5, color=AQUA, weight="600")
+    _rect(f, 488, 44, 190, 162, AQUA, fill_op=0.10, width=1.2, rx=10, opacity=0.9)
+    T(f, 583, 180, "heat reservoir", size=11.5, color=AQUA, weight="600")
+    T(f, 583, 197, rich(["(온도 ", ("T", "i"), ", chemical potential μ)"], 11.5), size=11.5, color=AQUA, weight="600")
     _rect(f, 533, 76, 100, 84, INK, fill_op=0.10, width=1.6, rx=4, dash="6 5")
     particles(533, 76, 100, 84, 8)
-    particles(495, 50, 30, 130, 3, AQUA)
-    particles(641, 50, 30, 130, 3, AQUA)
-    arrow(f, "M%.1f,%.1f L%.1f,%.1f" % (501, 100, 529, 100), ORANGE, width=1.5)
-    arrow(f, "M%.1f,%.1f L%.1f,%.1f" % (665, 100, 637, 100), ORANGE, width=1.5)
-    arrow(f, "M%.1f,%.1f L%.1f,%.1f" % (529, 140, 501, 140), AQUA, width=1.5)
-    arrow(f, "M%.1f,%.1f L%.1f,%.1f" % (637, 140, 665, 140), AQUA, width=1.5)
+    for px, py in ((502, 82), (516, 120), (504, 160), (652, 84), (664, 121), (650, 160)):   # 저장체 쪽 입자 (화살표·글자를 피한 자리)
+        _circ(f, px, py, 2.6, AQUA, 0.75)
+    for yy, col in ((100, ORANGE), (140, AQUA)):   # 주황 = 에너지, 초록 = 입자
+        _harrow2(f, 497, 530, yy, col)
+        _harrow2(f, 636, 669, yy, col)
     T(f, 583, 70, "에너지와 입자가 드나든다", size=11.5, color=AQUA, opacity=0.95)
     # 아래 표
     rows = [
         (117, ["고정: ", ("N", "i"), ", ", ("V", "i"), ", ", ("E", "i")],
-         ["허용된 미시상태는 모두"], ["같은 확률 1/Ω"]),
+         ["허용된 microstate는 모두"], ["같은 확률 1/Ω"]),
         (350, ["고정: ", ("N", "i"), ", ", ("V", "i"), ", ", ("T", "i")],
          ["에너지 ", ("E", "i"), ("s", "_i"), " 인 상태의 확률"],
          ["∝ exp(−", ("E", "i"), ("s", "_i"), "/", ("k", "i"), ("B", "_"), ("T", "i"), ")"]),
@@ -332,20 +341,20 @@ def fig_stat_ensembles():
         T(f, x, 228, rich(a, 13), size=13, weight="600", opacity=0.95)
         T(f, x, 254, rich(b, 12), size=12, opacity=0.8)
         T(f, x, 278, rich(c, 13), size=13, weight="600", opacity=0.95)
-    T(f, 350, 316, "세 경우 모두 구성원들의 미시상태가 서로 다른 혼합 앙상블이다. 확률은 '모름'에서 온다.",
+    T(f, 350, 316, "세 경우 모두 구성원들의 microstate가 서로 다른 mixed ensemble이다. 어느 microstate인지 모르므로 확률을 매긴다.",
       size=12, opacity=0.8)
-    cap = ("<b>그림 4</b> — 통계역학의 세 앙상블. (가) 미시정준: 바깥과 아무것도 주고받지 않는 고립계. 입자 수 "
-           "<i>N</i>, 부피 <i>V</i>, 에너지 <i>E</i> 가 정해져 있고, 그 조건을 만족하는 미시상태 Ω 개가 모두 같은 확률을 "
-           "갖는다. (나) 정준: 온도 <i>T</i> 인 큰 열저장체와 에너지만 주고받는다. <i>N</i>, <i>V</i>, <i>T</i> 가 정해져 있고 "
-           "상태의 확률은 Boltzmann 인자를 따른다. (다) 대정준: 벽에 구멍이 뚫려 에너지와 입자를 모두 주고받는다. "
-           "μ, <i>V</i>, <i>T</i> 가 정해져 있다.")
+    cap = ("<b>그림 4</b> — 통계역학의 세 ensemble. (가) microcanonical ensemble: 바깥과 아무것도 주고받지 않는 고립계이다. 입자 수 "
+           "<i>N</i>, 부피 <i>V</i>, 에너지 <i>E</i> 가 정해져 있고, 그 조건을 만족하는 microstate Ω 개가 모두 같은 확률을 "
+           "갖는다. (나) canonical ensemble: 온도 <i>T</i> 인 큰 heat reservoir와 에너지만 주고받는다. <i>N</i>, <i>V</i>, "
+           "<i>T</i> 가 정해져 있고 상태의 확률은 Boltzmann factor를 따른다. (다) grand canonical ensemble: 벽에 구멍이 뚫려 있어 "
+           "에너지(주황 화살표)와 입자(초록 화살표)를 모두 주고받는다. μ, <i>V</i>, <i>T</i> 가 정해져 있다.")
     FIGS["qm-stat-ensembles"] = f.render(cap)
 
 
 # ---------------------------------------------------------------- qm-bottle-hist: 예제 1.B 병 N 개의 측정 (03편 qm-sample-hist 와 짝)
 def fig_bottle_hist():
     """03편 qm-sample-hist 와 같은 색 규칙: 파란 막대 = 상대도수, 주황 선 = 확률(밀도),
-    파란 점선 = 표본 평균, 주황 점선 = 기댓값. 표본 수도 같게 n = 10, 100, 10,000."""
+    파란 점선 = 표본 평균, 주황 점선 = expectation value. 표본 수도 같게 n = 10, 100, 10,000."""
     f = Fig("qm-bottle-hist", 700, 260)
     rng = random.Random(25)
     w = 0.5
@@ -380,11 +389,11 @@ def fig_bottle_hist():
     T(f, 175, 252, rich(["막대: 측정값의 상대도수 밀도"], 12.5), size=12.5, color=BLUE, weight="600")
     T(f, 470, 252, rich(["주황 선: |Ψ|², 주황 점선: ⟨", ("x", "i"), "⟩ = ", ("a", "i")], 12.5), size=12.5,
       color=ORANGE, weight="600")
-    cap = ("<b>그림 5</b> — 예제 1.B 의 모의 실험. 위치의 기댓값이 <i>a</i>, 표준편차가 σ 인 가우스 상태로 준비한 병 "
-           "<i>n</i> = 10, 100, 10,000 개를 한 번씩 잰 결과의 히스토그램(파란 막대)과 확률밀도 |Ψ|²(주황 선). "
-           "파란 점선은 측정값의 표본 평균, 주황 점선은 기댓값 ⟨<i>x</i>⟩ = <i>a</i> 다. 병이 많을수록 막대가 주황 선에 "
-           "붙고, 표본 평균이 <i>a</i> 로 다가간다. 03편 그림 3 과 같은 색 규칙이다. "
-           "(난수로 뽑은 한 번의 결과다. 다시 뽑으면 막대와 표본 평균은 조금씩 달라진다.)")
+    cap = ("<b>그림 5</b> — 예제 1.B의 모의 실험. 위치의 expectation value가 <i>a</i>, 표준편차가 σ 인 가우스 상태로 준비한 병 "
+           "<i>n</i> = 10, 100, 10,000 개를 한 번씩 잰 결과의 히스토그램(파란 막대)과 확률밀도 |Ψ|²(주황 선)이다. "
+           "파란 점선은 측정값의 표본 평균, 주황 점선은 expectation value ⟨<i>x</i>⟩ = <i>a</i> 이다. 병이 많을수록 막대가 주황 선에 "
+           "가까워지고, 표본 평균이 <i>a</i> 로 다가간다. 색 규칙은 03편 그림 3과 같다. "
+           "(난수로 뽑은 한 번의 결과이다. 다시 뽑으면 막대와 표본 평균은 조금씩 달라진다.)")
     FIGS["qm-bottle-hist"] = f.render(cap)
     return means
 

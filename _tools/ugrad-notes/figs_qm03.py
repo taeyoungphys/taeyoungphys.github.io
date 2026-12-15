@@ -51,10 +51,10 @@ def fig_ages():
         if "⟨" in nm:
             segs = ["평균 ⟨", ("j", "i"), "⟩ = 21"]
         lab(f, pn, xv, yl, segs, size=12.5, color=col, weight="600")
-    lab(f, pn, 18.5, 2.2, ["나이가 21 인 사람은 없다"], size=12, color=ORANGE, opacity=0.9)
+    lab(f, pn, 18.5, 2.2, ["나이가 21인 사람은 없다"], size=12, color=ORANGE, opacity=0.9)
     arr(f, pn, (19.6, 2.0), (20.85, 0.25), ORANGE, width=1.4)
-    cap = ("<b>그림 1</b> — 방에 있는 14명의 나이 분포. 가장 흔한 값(최빈값)은 25, 순서대로 세웠을 때 가운데 값(중앙값)은 23, "
-           "평균은 21 이다. 세 값이 모두 다르다. 평균 21 에 해당하는 사람은 한 명도 없다는 것도 눈여겨보자.")
+    cap = ("<b>그림 1</b> — 방에 있는 14명의 나이 분포. 가장 흔한 값인 최빈값은 25, 나이순으로 세웠을 때 가운데 값인 중앙값은 23, "
+           "평균은 21로 세 값이 모두 다르다. 또한 나이가 평균과 같은 21인 사람은 한 명도 없다.")
     FIGS["qm-ages"] = f.render(cap)
 
 
@@ -69,7 +69,7 @@ def fig_spread():
         bars(f, pn, data, col, width=0.8, op=0.5)
         axis(f, pn, 3.0, 17.2, name="j")
         line(f, pn, [(10, 0), (10, 6.4)], INK, width=1.4, dash="5 4", opacity=0.8)
-        lab(f, pn, 10.25, 6.0, ["⟨", ("j", "i"), "⟩"], size=12.5, anchor="start", opacity=0.9)
+        lab(f, pn, 10.6, 6.1, ["⟨", ("j", "i"), "⟩"], size=12.5, anchor="start", opacity=0.9)
         n = sum(data.values())
         mu = sum(j * c for j, c in data.items()) / n
         sg = math.sqrt(sum((j - mu) ** 2 * c for j, c in data.items()) / n)
@@ -77,8 +77,8 @@ def fig_spread():
         for xx in (mu - sg, mu + sg):
             line(f, pn, [(xx, -0.25), (xx, -0.65)], col, width=1.6)
         lab(f, pn, mu + sg + 0.3, -0.75, ["±σ"], size=12, color=col, anchor="start", weight="600")
-    cap = ("<b>그림 2</b> — 두 분포는 평균이 10 으로 같다. 그러나 왼쪽은 평균 가까이 몰려 있고 오른쪽은 넓게 흩어져 있다. "
-           "이 차이를 하나의 숫자로 나타낸 것이 표준편차 <i>σ</i> 다. 아래 막대는 ⟨<i>j</i>⟩ ± <i>σ</i> 구간이다.")
+    cap = ("<b>그림 2</b> — 두 분포는 평균이 10으로 같다. 하지만 왼쪽은 평균 가까이에 몰려 있고 오른쪽은 넓게 흩어져 있다. "
+           "표준편차 <i>σ</i> 는 이 차이를 숫자 하나로 나타낸 것이다. 아래의 굵은 가로 막대는 ⟨<i>j</i>⟩ ± <i>σ</i> 구간을 나타낸다.")
     FIGS["qm-spread"] = f.render(cap)
 
 
@@ -120,9 +120,9 @@ def fig_rock():
         weight="600")
     lab(f, pn, 0.55, 1.45, ["위쪽(", ("x", "i"), " 작음)에서 오래 머문다"], size=12, anchor="start", opacity=0.85)
     lab(f, pn, 0.55, 1.15, ["→ 확률밀도가 크다"], size=12, anchor="start", opacity=0.85)
-    cap = ("<b>그림 5</b> — 절벽에서 떨어지는 돌. 왼쪽: 같은 시간 간격으로 찍은 위치. 돌은 처음에 느려서 위쪽에 점이 촘촘하다. "
+    cap = ("<b>그림 5</b> — 절벽에서 떨어지는 돌. 왼쪽: 같은 시간 간격으로 찍은 위치. 돌이 처음에는 느리게 움직이므로 위쪽에 점이 촘촘하다. "
            "오른쪽: 무작위 시각에 찍은 사진에서 돌이 <i>x</i> 근처에 있을 확률밀도 <i>ρ</i>(<i>x</i>). "
-           "<i>x</i> → 0 에서 무한히 커지지만 넓이는 유한하다(전체 넓이 1). 평균 거리는 <i>h</i>/2 가 아니라 <i>h</i>/3 이다.")
+           "<i>x</i> → 0 에서 무한히 커지지만 그래프 아래의 전체 넓이는 1로 유한하다. 평균 거리는 <i>h</i>/3 로, 절벽 높이의 절반인 <i>h</i>/2 보다 작다.")
     FIGS["qm-rock"] = f.render(cap)
 
 
@@ -146,7 +146,7 @@ def fig_polar():
     area(f, pn, patch, ORANGE, op=0.45)
     line(f, pn, patch + [patch[0]], ORANGE, width=1.6)
     line(f, pn, [(0, 0), (r0 * math.cos(t0), r0 * math.sin(t0))], BLUE, width=2.0)
-    lab(f, pn, 0.62 * math.cos(t0) + 0.05, 0.62 * math.sin(t0) - 0.2, [("r", "i")], size=14, color=BLUE, weight="600")
+    lab(f, pn, 0.60, 0.42, [("r", "i")], size=14, color=BLUE, weight="600")
     line(f, pn, samp(lambda t: (0.45 * math.cos(t), 0.45 * math.sin(t)), 0, t0, 20), INK, width=1.2, opacity=0.8)
     lab(f, pn, 0.58, 0.1, [("θ", "i")], size=13, opacity=0.9)
     rm = r0 + dr / 2
@@ -164,8 +164,8 @@ def fig_polar():
       opacity=0.8)
     T(f, 530, 235, rich(["호의 길이가 ", ("r", "i"), " ", ("dθ", "i"), " 이다"], 12.5), size=12.5, opacity=0.8)
     cap = ("<b>그림 4</b> — 극좌표의 넓이 요소. 반지름을 <i>dr</i>, 각도를 <i>dθ</i> 만큼 늘려서 생기는 작은 조각은 "
-           "거의 직사각형이고, 두 변이 <i>dr</i> 과 <i>r</i> <i>dθ</i> 다. 그래서 <i>dx</i> <i>dy</i> 대신 "
-           "<i>r</i> <i>dr</i> <i>dθ</i> 를 쓴다. 앞에 붙는 <i>r</i> 이 가우스 적분을 풀 수 있게 해 주는 열쇠다.")
+           "거의 직사각형이고, 두 변의 길이는 <i>dr</i> 과 <i>r</i> <i>dθ</i> 이다. 따라서 <i>dx</i> <i>dy</i> 대신 "
+           "<i>r</i> <i>dr</i> <i>dθ</i> 를 쓴다. 이때 앞에 붙는 <i>r</i> 덕분에 치환적분으로 가우스 적분을 구할 수 있다.")
     FIGS["qm-polar"] = f.render(cap)
 
 
@@ -183,9 +183,10 @@ def fig_gauss():
     area(f, pn, inside + [(a + sg, 0), (a - sg, 0)], BLUE, op=0.25)
     line(f, pn, cv, BLUE, width=2.2)
     axis(f, pn, -3.5, 4.5)
-    line(f, pn, [(a, 0), (a, 1.0)], ORANGE, width=1.5, dash="5 4")
+    for y0, y1 in ((0, 0.28), (0.45, 1.0)):                # "넓이 ≈ 0.68" 글자 자리는 비운다
+        line(f, pn, [(a, y0), (a, y1)], ORANGE, width=1.5, dash="5 4")
     lab(f, pn, a, -0.1, [("a", "i"), " = ⟨", ("x", "i"), "⟩"], size=13, color=ORANGE, weight="600")
-    for xx, nm in ((a - sg, ["−σ"]), (a + sg, ["+σ"])):
+    for xx, nm in ((a - sg, [("a", "i"), " − σ"]), (a + sg, [("a", "i"), " + σ"])):
         line(f, pn, [(xx, 0), (xx, rho(xx))], INK, width=1.2, dash="4 3", opacity=0.8)
         lab(f, pn, xx, -0.1, nm, size=12.5, opacity=0.85)
     line(f, pn, [(a - 1.4, 1.0), (a + 0.05, 1.0)], INK, width=1.0, dash="3 3", opacity=0.6)
@@ -194,8 +195,8 @@ def fig_gauss():
     lab(f, pn, 2.4, 0.3, ["λ 가 클수록 좁고 높다"], size=12, anchor="start", opacity=0.8)
     lab(f, pn, a, 0.33, "넓이 ≈ 0.68", size=12, opacity=0.85)
     cap = ("<b>그림 6</b> — 가우스 분포 <i>ρ</i>(<i>x</i>) = <i>A</i> e<sup>−λ(<i>x</i>−<i>a</i>)²</sup>. "
-           "중심 <i>a</i> 가 평균이고, 폭은 표준편차 <i>σ</i> = 1/√(2λ) 로 정해진다. "
-           "평균에서 <i>σ</i> 이내에 들어갈 확률(진하게 칠한 넓이)은 약 0.68 이다.")
+           "평균은 중심의 위치 <i>a</i> 와 같고, 폭은 표준편차 <i>σ</i> = 1/√(2λ) 로 정해진다. "
+           "진하게 칠한 넓이는 평균에서 <i>σ</i> 이내에 있을 확률이며, 약 0.68이다.")
     FIGS["qm-gauss"] = f.render(cap)
 
 
@@ -241,7 +242,7 @@ def fig_sample_hist():
         line(f, pn, [(mean_n, 0), (mean_n, 0.5)], BLUE, width=1.6, dash="4 3")
         lab(f, pn, 13.0, 0.56, ["표본 평균 " + ("{:.1f}" if n == 10 else "{:.2f}").format(mean_n)], size=12, color=BLUE, anchor="start", weight="600")
     # 위 칸 범례
-    T(f, 175, 238, rich(["막대: 상대도수 ", ("n", "i"), ("j", "_i"), "/", ("n", "i")], 12.5), size=12.5, color=BLUE,
+    T(f, 175, 238, rich(["막대: 상대도수 ", ("n", "i"), ("j", "_i"), " / ", ("n", "i")], 12.5), size=12.5, color=BLUE,
       weight="600")
     T(f, 420, 238, rich(["주황 선: 확률 ", ("P", "i"), "(", ("j", "i"), ") = ", ("N", "i"), "(", ("j", "i"), ")/14"], 12.5),
       size=12.5, color=ORANGE, weight="600")
@@ -269,15 +270,15 @@ def fig_sample_hist():
     for n in (10, 100, 10000):
         m = sum(s[:n]) / n
         f.dot(pn, math.log10(n), m, BLUE, r=4.2)
-    lab(f, pn, 1.25, 25.4, ["표본 평균이 시행 횟수 ", ("n", "i"), " 에 따라 변하는 모습"], size=12.5, anchor="start",
+    lab(f, pn, 1.25, 24.75, ["표본 평균이 시행 횟수 ", ("n", "i"), " 에 따라 변하는 모습"], size=12.5, anchor="start",
         opacity=0.9)
     lab(f, pn, 2.55, 18.3, ["회색 띠: ⟨", ("j", "i"), "⟩ ± σ/√", ("n", "i"), "   (σ ≈ 4.31, Problem 1.1)"], size=12, anchor="start",
         opacity=0.8)
     cap = ("<b>그림 3</b> — 방의 14명 가운데 한 사람을 무작위로 뽑아 나이를 적고 다시 돌려보내는 시행을 되풀이했다. "
            "위: 시행을 <i>n</i> = 10, 100, 10,000 번 했을 때 나이별 상대도수(파란 막대)와 확률 <i>P</i>(<i>j</i>)(주황 선). "
-           "<i>n</i> 이 커질수록 막대가 주황 선에 맞는다. 파란 점선은 표본 평균, 주황 점선은 기댓값 21 이다. "
+           "<i>n</i> 이 커질수록 막대의 높이가 주황 선에 가까워진다. 파란 점선은 표본 평균, 주황 점선은 expectation value 21이다. "
            "아래: 같은 시행에서 표본 평균이 <i>n</i> 에 따라 변하는 모습(가로축은 10배마다 같은 간격). "
-           "회색 띠는 ⟨<i>j</i>⟩ ± <i>σ</i>/√<i>n</i> 이다. 표본 평균은 띠 안팎에서 흔들리면서 21 로 다가간다.")
+           "회색 띠는 ⟨<i>j</i>⟩ ± <i>σ</i>/√<i>n</i> 이다. 표본 평균은 띠 안팎에서 흔들리면서 21에 다가간다.")
     FIGS["qm-sample-hist"] = f.render(cap)
 
 

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""양자역학 1 · 07 운동량과 Ehrenfest 정리 — 그림 모듈.
+"""양자역학 1 · 07 운동량과 Ehrenfest theorem — 그림 모듈.
 
 원고: documents/12_QM_07_초안.md
     python figs_qm07.py ../../../documents/12_QM_07_초안.md   → 이 편 원고에만 그림을 끼워 넣는다
@@ -24,12 +24,12 @@ from figs_qm_common import *  # noqa: E402,F401,F403
 MANUSCRIPT = "12_QM_07_초안.md"
 FIGS = {}
 
-# ---------------------------------------------------------------- qm-phase-momentum: 위상이 운동량을 나른다 (예제 1.C) (옛 id qm04-phase)
+# ---------------------------------------------------------------- qm-phase-momentum: phase가 운동량을 나른다 (예제 1.C) (옛 id qm04-phase)
 def fig_phase_momentum():
     f = Fig("qm-phase-momentum", 700, 255)
     env = lambda x: (2 / math.pi) ** 0.25 * math.exp(-x * x)
     for x0, k, ttl, pv in ((20, 0.0, ["(가) ", ("k", "i"), " = 0 — 실수 함수"], ["⟨", ("p", "i"), "⟩ = 0"]),
-                           (370, 7.0, ["(나) ", ("k", "i"), " > 0 — 위상이 돈다"],
+                           (370, 7.0, ["(나) ", ("k", "i"), " > 0 — phase가 돈다"],
                             ["⟨", ("p", "i"), "⟩ = ℏ", ("k", "i")])):
         pn = Panel(x0, 40, 310, 170, xmin=-2.7, xmax=2.7, ymin=-1.1, ymax=1.2)
         T(f, x0 + 155, 24, rich(ttl, 13.5), size=13.5, weight="700", opacity=0.9)
@@ -39,10 +39,10 @@ def fig_phase_momentum():
         axis(f, pn, -2.6, 2.6)
         lab(f, pn, 0.95, 0.8, ["±|Ψ|"], size=12, anchor="start", opacity=0.7)
         lab(f, pn, -2.55, 0.95, ["Re Ψ"], size=12.5, color=BLUE, anchor="start", weight="600")
-        lab(f, pn, 0, -1.05, pv, size=13, color=ORANGE, weight="600")
-    cap = ("<b>그림 4</b> — 예제 1.C 의 파동함수 Ψ = <i>A</i> e<sup>−<i>ax</i>²</sup> e<sup><i>ikx</i></sup> 의 실수부(파랑)와 "
-           "크기 |Ψ|(점선). 두 경우 모두 |Ψ|² 가 같아서 위치를 재는 것만으로는 구별할 수 없다. 그러나 (나) 처럼 "
-           "위상이 <i>x</i> 를 따라 돌면 운동량의 기댓값이 ℏ<i>k</i> 가 된다. 운동량의 정보는 위상에 들어 있다.")
+        lab(f, pn, 0, -1.17, pv, size=13, color=ORANGE, weight="600")
+    cap = ("<b>그림 4</b> — 예제 1.C의 wave function Ψ = <i>A</i> e<sup>−<i>ax</i>²</sup> e<sup><i>ikx</i></sup> 의 실수부(파랑)와 "
+           "크기 |Ψ|(점선). 두 경우 모두 |Ψ|² 이 같으므로 위치를 재는 것만으로는 구별할 수 없다. 하지만 (나)처럼 "
+           "phase가 <i>x</i> 를 따라 돌면 운동량의 expectation value가 ℏ<i>k</i> 가 된다.")
     FIGS["qm-phase-momentum"] = f.render(cap)
 
 
@@ -60,7 +60,7 @@ def fig_force():
         anchor="start", weight="600")
     line(f, pt, [(x0, 0.0), (x0, F(x0))], ORANGE, width=1.3, dash="4 3")
     f.dot(pt, x0, F(x0), ORANGE, r=5)
-    lab(f, pt, x0 - 0.06, F(x0) + 0.05, [("F", "i"), "(⟨", ("x", "i"), "⟩) ≈ −0.73"], size=12.5, color=ORANGE,
+    lab(f, pt, x0 - 0.04, -1.07, [("F", "i"), "(⟨", ("x", "i"), "⟩) ≈ −0.73"], size=12.5, color=ORANGE,
         anchor="end", weight="600")
     line(f, pt, [(-0.5, Fm), (2.0, Fm)], AQUA, width=1.6, dash="6 4")
     lab(f, pt, -0.48, Fm - 0.45, ["⟨", ("F", "i"), "⟩ ≈ −1.16 — ρ 로 가중한 평균"], size=12.5, color=AQUA,
@@ -76,9 +76,9 @@ def fig_force():
     lab(f, pb, x0 + 0.04, 1.14, ["⟨", ("x", "i"), "⟩"], size=12.5, color=ORANGE, anchor="start", weight="600")
     lab(f, pb, 1.55, 0.55, ["ρ(", ("x", "i"), ") = |Ψ|²"], size=12.5, color=BLUE, anchor="start", weight="600")
     cap = ("<b>그림 2</b> — 퍼텐셜 <i>V</i> = <i>x</i>⁴/4, 즉 힘 <i>F</i>(<i>x</i>) = −<i>x</i>³ 속의 입자(단위는 생략). "
-           "아래는 확률밀도다. Ehrenfest 정리에서 ⟨<i>p</i>⟩ 를 바꾸는 것은 확률밀도로 가중한 평균 힘 "
-           "⟨<i>F</i>⟩ 이고, 힘이 직선이 아니면 이것은 평균 위치에서의 힘 <i>F</i>(⟨<i>x</i>⟩) 와 다르다. "
-           "여기서는 ⟨<i>x</i>⟩ = 0.9, <i>σ</i> = 0.4 인 가우스 분포로 잡았다.")
+           "아래쪽 곡선은 확률밀도이며, ⟨<i>x</i>⟩ = 0.9, <i>σ</i> = 0.4 인 가우스 분포로 잡았다. Ehrenfest theorem에서 "
+           "⟨<i>p</i>⟩ 를 바꾸는 것은 확률밀도로 가중한 평균 힘 ⟨<i>F</i>⟩ 이다. <i>F</i>(<i>x</i>) 의 그래프가 "
+           "직선이 아니면 이 값은 일반적으로 평균 위치에서의 힘 <i>F</i>(⟨<i>x</i>⟩) 와 다르다.")
     FIGS["qm-force"] = f.render(cap)
 
 
@@ -86,7 +86,8 @@ def fig_force():
 def fig_momentum_logic():
     f = Fig("qm-momentum-logic", 700, 236)
     from figs import box
-    ph = [("p̂", "i")]                       # 모자는 결합 문자(U+0302) — figs_qm01.py 와 같은 방식
+    phat = '<tspan font-family="Georgia, serif">p̂</tspan>'   # 명조로 쓰는 까닭은 figs_qm01.py 의 hat 설명 참고
+    ph = [(phat, "i")]                       # 모자는 결합 문자(U+0302) — figs_qm01.py 와 같은 방식
 
     def row(y, ttl, b1, s1, c1, b3, s3):
         T(f, 20, y - 10, rich(ttl, 13.5), size=13.5, anchor="start", weight="700", opacity=0.9)
@@ -95,7 +96,7 @@ def fig_momentum_logic():
         T(f, 122.5, y + 48, rich(s1, 11.5), size=11.5, opacity=0.85)
         T(f, 241, y + 37, "+", size=18, weight="700", opacity=0.8)
         box(f, 257, y, 150, 62, INK, fill_op=0.04, width=1.2)
-        T(f, 332, y + 27, "Schrödinger 방정식", size=13.5, weight="600")
+        T(f, 332, y + 27, "Schrödinger equation", size=13.5, weight="600")
         T(f, 332, y + 48, rich(s3[0], 11.5), size=11.5, opacity=0.85)
         arrow(f, "M %.1f %.1f L %.1f %.1f" % (413, y + 31, 447, y + 31), INK, width=1.6, opacity=0.8)
         T(f, 430, y + 22, "계산", size=11, opacity=0.7)
@@ -103,22 +104,23 @@ def fig_momentum_logic():
         T(f, 566.5, y + 27, rich(b3, 14), size=14, color=AQUA, weight="600")
         T(f, 566.5, y + 48, rich(s3[1], 11.5), size=11.5, opacity=0.85)
 
-    row(36, ["(가) Griffiths §1.5 의 길"],
+    row(36, ["(가) Griffiths §1.5의 방법"],
         ["⟨", ("p", "i"), "⟩ = ", ("m", "i"), " d⟨", ("x", "i"), "⟩/d", ("t", "i")],
         ["받아들인다 — 가정 (식 1.32~1.33)"], ORANGE,
         ["⟨", ("p", "i"), "⟩ = ∫Ψ", ("*", "^"), "(−", ("i", "i"), "ℏ ∂/∂", ("x", "i"), ")Ψ d", ("x", "i")],
-        (["공준"], ["얻는다 — 운동량 연산자의 꼴을 읽어 낸다"]))
-    row(150, ["(나) 이 노트의 길 (01편 → 07편)"],
+        (["postulate"], ["얻는다 — 운동량 operator의 꼴을 읽어 낸다"]))
+    row(150, ["(나) 이 노트의 방법 (01편 → 07편)"],
         ["⟨", ("p", "i"), "⟩ = ∫Ψ", ("*", "^")] + ph + ["Ψ d", ("x", "i")],
-        ["받아들인다 — 01편 ", ("p̂", "i"), " 와 끼워 넣기"], BLUE,
+        ["받아들인다 — 01편 ", (phat, "i"), " 와 끼워 넣기"], BLUE,
         ["⟨", ("p", "i"), "⟩ = ", ("m", "i"), " d⟨", ("x", "i"), "⟩/d", ("t", "i")],
-        (["01편 ② + ③ (정의 + 공준)"], ["얻는다 — 정리 (이 절에서 증명)"]))
-    cap = ("<b>그림 1</b> — 운동량의 기댓값을 둘러싼 두 가지 길. 두 길 모두 Schrödinger 방정식을 쓰고, 끝에 놓이는 식도 "
-           "같다. 다른 것은 무엇을 받아들이고 무엇을 결과로 얻느냐다. Griffiths 는 ⟨<i>p</i>⟩ = <i>m</i> d⟨<i>x</i>⟩/d<i>t</i> "
-           "를 가정하고 운동량 연산자의 꼴을 읽어 낸다. 이 노트는 01편에서 정의한 운동량 연산자를 Ψ<sup>*</sup> 와 Ψ 사이에 "
-           "끼워 ⟨<i>p</i>⟩ 를 계산한다는 공준(다음 절의 처방)을 받아들인다. 그러면 Griffiths 가 가정한 식이 증명할 수 있는 "
-           "결과가 된다. (가)의 왼쪽 상자와 (나)의 오른쪽 상자, (가)의 오른쪽 상자와 (나)의 왼쪽 상자가 같은 식이다. "
-           "(나)의 Schrödinger 방정식은 01편의 정의 ②(Hamiltonian 연산자)를 공준 ③에 넣은 것이다.")
+        (["01편 ② + postulate ③"], ["얻는다 — 정리 (이 절에서 증명)"]))
+    cap = ("<b>그림 1</b> — 운동량의 expectation value를 다루는 두 가지 방법. 두 방법 모두 Schrödinger equation을 쓰고 같은 "
+           "식 두 개가 나오지만, 무엇을 받아들이고 무엇을 결과로 얻는지가 서로 반대이다. Griffiths는 "
+           "⟨<i>p</i>⟩ = <i>m</i> d⟨<i>x</i>⟩/d<i>t</i> 를 가정하고 운동량 operator의 꼴을 읽어 낸다. 이 노트는 01편에서 "
+           "정의한 운동량 operator를 Ψ<sup>*</sup> 와 Ψ 사이에 끼워 ⟨<i>p</i>⟩ 를 계산한다는 postulate를 받아들인다. "
+           "그러면 Griffiths가 가정한 식을 증명할 수 있다. (가)의 왼쪽 상자와 (나)의 오른쪽 상자, "
+           "(가)의 오른쪽 상자와 (나)의 왼쪽 상자가 같은 식이다. (나)의 Schrödinger equation은 01편의 정의 "
+           "②(Hamiltonian operator)를 postulate ③에 넣은 것이다.")
     FIGS["qm-momentum-logic"] = f.render(cap)
 
 
@@ -216,7 +218,7 @@ def fig_ehrenfest_exact():
     qc = _classical(lambda x: -4 * _QX_LAM * x ** 3, _QX_X0, 3 * per, n)
     panels = (
         (52, ["(가) ", ("V", "i"), " = ", ("x", "i"), "²/2 (2차) — ⟨", ("x", "i"), "⟩ 가 고전 궤적과 정확히 겹친다"],
-         hm, hs, hc, ["파속의 폭은 숨 쉬듯 변하지만 ⟨", ("x", "i"), "⟩ 는 고전 궤적 그대로"]),
+         hm, hs, hc, ["폭이 변해도 ⟨", ("x", "i"), "⟩ 는 고전 궤적을 따른다"]),
         (250, ["(나) ", ("V", "i"), " = λ", ("x", "i"), "⁴ (4차) — ⟨", ("x", "i"), "⟩ 가 고전 궤적에서 점점 어긋난다"],
          _QX_MEAN, _QX_SIG, qc, ["⟨", ("F", "i"), "⟩ ≠ ", ("F", "i"), "(⟨", ("x", "i"), "⟩) 라서 진폭이 줄어든다"]),
     )
@@ -243,16 +245,16 @@ def fig_ehrenfest_exact():
             lab(f, pn, -0.045, yv, [ys], size=11, anchor="end", opacity=0.7, dy=4)
         line(f, pn, list(zip(u, mean)), BLUE, width=2.4)
         line(f, pn, list(zip(u, cl)), ORANGE, width=1.8, dash="5 4")     # 고전 궤적을 위에 — (가) 에서 겹친 것이 보이게
-        lab(f, pn, 3.05, -7.0, note, size=11.5, anchor="end", opacity=0.8)
+        lab(f, pn, 2.97, -7.0, note, size=11.5, anchor="end", opacity=0.8)
     pb = Panel(52, 250, 620, 140, xmin=-0.04, xmax=3.12, ymin=-7.4, ymax=6.0)
     for j, s in ((0, "0"), (1, "T"), (2, "2T"), (3, "3T")):
         lab(f, pb, j, -9.0, [(s, "i") if s != "0" else s], size=12, opacity=0.7)
-    cap = ("<b>그림 3</b> — 같은 실수 가우스 파속(처음 위치 4, 폭 σ = 0.5, ⟨<i>p</i>⟩ = 0)을 두 퍼텐셜에 놓고 "
-           "Schrödinger 방정식을 수치로 풀었다(단위 ℏ = <i>m</i> = 1). 주황 점선은 같은 곳에서 정지 상태로 출발한 "
-           "고전 입자, 파랑 실선은 ⟨<i>x</i>⟩, 옅은 띠는 ⟨<i>x</i>⟩ ± σ 다. 가로축은 고전 운동의 주기 <i>T</i> 를 "
+    cap = ("<b>그림 3</b> — 같은 실수 가우스 wave packet(처음 위치 4, 폭 σ = 0.5, ⟨<i>p</i>⟩ = 0)을 두 퍼텐셜에 놓고 "
+           "Schrödinger equation을 수치로 풀었다(단위 ℏ = <i>m</i> = 1). 주황 점선은 같은 곳에서 정지 상태로 출발한 "
+           "고전 입자, 파랑 실선은 ⟨<i>x</i>⟩, 옅은 띠는 ⟨<i>x</i>⟩ ± σ 이다. 가로축은 고전 운동의 주기 <i>T</i> 를 "
            "단위로 잰 시간이다(두 퍼텐셜 모두 <i>T</i> = 2π 가 되게 세기를 골랐다). (가) 2차 퍼텐셜에서는 "
-           "⟨<i>F</i>⟩ = <i>F</i>(⟨<i>x</i>⟩) 가 정확히 성립해서 ⟨<i>x</i>⟩ 가 고전 궤적과 겹친다. 파속의 폭은 변하는데도 그렇다. "
-           "(나) 4차 퍼텐셜에서는 처음 반 주기 동안은 거의 겹치지만, 갈수록 ⟨<i>x</i>⟩ 가 고전 궤적보다 조금씩 앞서고 "
+           "⟨<i>F</i>⟩ = <i>F</i>(⟨<i>x</i>⟩) 가 정확히 성립하므로, wave packet의 폭이 변하는데도 ⟨<i>x</i>⟩ 가 고전 궤적과 겹친다. "
+           "(나) 4차 퍼텐셜에서는 처음 반 주기 동안은 거의 겹치지만, 시간이 갈수록 ⟨<i>x</i>⟩ 가 고전 궤적보다 조금씩 앞서고 "
            "진폭이 줄어든다.")
     FIGS["qm-ehrenfest-exact"] = f.render(cap)
 

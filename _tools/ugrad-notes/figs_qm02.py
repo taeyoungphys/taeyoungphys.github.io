@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""양자역학 1 · 02 통계적 해석과 측정, 그리고 세 가지 해석 — 그림 모듈.
+"""양자역학 1 · 02 Statistical interpretation과 측정, 그리고 세 가지 해석 — 그림 모듈.
 
 원고: documents/15_QM_02_초안.md
     python figs_qm02.py ../../../documents/15_QM_02_초안.md   → 이 편 원고에만 그림을 끼워 넣는다
@@ -12,7 +12,7 @@
     qm-collapse            ← 옛 qm01-collapse
     qm-buildup             ← 옛 qm01-buildup
   신규 (2026-12-09 작성)
-    qm-three-interpretations   세 해석의 이중 슬릿 — Copenhagen 붕괴 / Bohm 안내 파동과 궤적 / 다세계 가지
+    qm-three-interpretations   세 해석의 이중 슬릿 — Copenhagen collapse / Bohm pilot wave와 궤적 / many-worlds branch
 
 공통 도우미(gauss, axis, rho_mix, bars, Fig, Panel, line, area …)는 figs_qm_common.py 에 있다. 그쪽은 고치지 않는다.
 한 편에서만 쓰는 도우미는 이 파일 안에 둔다. 새 그림 함수는 FIGS["id"] = f.render(cap) 로 이 파일의 FIGS 에 담는다.
@@ -59,9 +59,9 @@ def fig_born():
         anchor="start", weight="600")
     lab(f, pn, -0.95, 0.355, ["|Ψ(", ("x", "i"), ", ", ("t", "i"), ")|²"], size=14, color=BLUE, weight="600")
     lab(f, pn, -0.72, 0.1, "전체 넓이 = 1", size=12, opacity=0.8)
-    cap = ("<b>그림 1</b> — 통계적 해석. 세로축 |Ψ|² 는 확률이 아니라 <b>확률밀도</b>다. 폭 <i>dx</i> 인 가는 띠의 넓이 "
-           "|Ψ|² <i>dx</i> 가 그 띠 안에서 입자를 발견할 확률이고, 띠를 이어 붙인 넓이 ∫<sub><i>a</i></sub><sup><i>b</i></sup> "
-           "|Ψ|² <i>dx</i> 가 <i>a</i> 와 <i>b</i> 사이에서 발견할 확률이다. 곡선이 높은 곳일수록 입자가 자주 발견된다.")
+    cap = ("<b>그림 1</b> — Statistical interpretation. 세로축 |Ψ|² 은 확률이 아니라 <b>확률밀도</b>이다. 폭 <i>dx</i> 인 가는 띠의 넓이 "
+           "|Ψ|² <i>dx</i> 가 그 띠 안에서 입자를 발견할 확률이다. 이 띠를 이어 붙인 넓이 ∫<sub><i>a</i></sub><sup><i>b</i></sup> "
+           "|Ψ|² <i>dx</i> 는 <i>a</i> 와 <i>b</i> 사이에서 발견할 확률이 된다. 곡선이 높은 곳일수록 입자가 자주 발견된다.")
     FIGS["qm-born"] = _render(f, cap)
 
 
@@ -94,11 +94,11 @@ def fig_collapse():
     T(f, 225, 148, rich(["결과 ", ("C", "i")], 11.5), size=11.5, opacity=0.8)
     arrow(f, "M446,128 L504,128", INK, width=1.8)
     T(f, 475, 112, "Schrödinger", size=11, weight="600")
-    T(f, 475, 148, "방정식", size=11, weight="600")
-    cap = ("<b>그림 2</b> — 측정과 붕괴. ① 측정 직전의 |Ψ|² 는 넓게 퍼져 있다. 측정해서 입자를 <i>C</i> 에서 "
-           "발견했다고 하자. ② 곧바로 한 번 더 재면 반드시 <i>C</i> 가 나온다. 그러려면 측정 직후의 파동함수는 "
-           "<i>C</i> 에 뾰족하게 몰려 있어야 한다. 이것이 <b>붕괴</b>다. ③ 그 뒤로는 다시 Schrödinger 방정식을 따라 "
-           "퍼져 나간다. (①과 ③은 넓이가 같게 그렸다. ②만 높이를 줄였다. 실제로는 넓이가 1 이 되도록 훨씬 높고 뾰족하다.)")
+    T(f, 475, 148, "equation", size=11, weight="600")
+    cap = ("<b>그림 2</b> — 측정과 collapse. ① 측정 직전의 |Ψ|² 은 넓게 퍼져 있다. 이때 위치를 재서 입자를 <i>C</i> 에서 "
+           "발견했다고 하자. ② 곧바로 한 번 더 재면 반드시 <i>C</i> 가 나온다. 그러려면 측정 직후의 wave function은 "
+           "<i>C</i> 에 뾰족하게 몰려 있어야 한다. 이것이 <b>collapse</b>이다. ③ 그 뒤로는 다시 Schrödinger equation을 따라 "
+           "퍼져 나간다. (①과 ③은 넓이가 같게 그렸고, ②만 높이를 줄였다. 실제로는 넓이가 1 이 되도록 훨씬 높고 뾰족하다.)")
     FIGS["qm-collapse"] = _render(f, cap)
 
 
@@ -142,7 +142,7 @@ def fig_buildup():
           color=BLUE if k == 3 else INK, opacity=0.9)
     T(f, 350, 18, "화면을 정면에서 본 모습 — 가로 방향이 간섭무늬 방향", size=12, opacity=0.7)
     cap = ("<b>그림 4</b> — 전자를 한 번에 하나씩 보내 화면에 쌓은 점(모의 실험). 전자 하나는 화면의 한 점에만 "
-           "흔적을 남기고, 그 자리는 미리 알 수 없다. 그러나 점이 쌓일수록 (라)의 확률밀도 |Ψ|² 를 따라 줄무늬가 "
+           "흔적을 남기고, 그 자리는 미리 알 수 없다. 하지만 점이 쌓일수록 (라)의 확률밀도 |Ψ|² 을 따라 줄무늬가 "
            "드러난다. 점의 가로 위치는 (라)의 분포에서 무작위로 뽑았다.")
     FIGS["qm-buildup"] = _render(f, cap)
 
@@ -190,7 +190,7 @@ def fig_three_interpretations():
     pmax = max(prof(k * 0.05) for k in range(0, 260))
     W, top, H = 205, 52, 200
     xs0 = (12, 247, 482)
-    ttl = ["① Copenhagen (정통 해석)", "② de Broglie–Bohm", "③ 다세계"]
+    ttl = ["① Copenhagen (정통 해석)", "② de Broglie–Bohm", "③ Many-worlds"]
     for k in range(3):
         T(f, xs0[k] + W / 2, 24, ttl[k], size=13.5, weight="700", opacity=0.9)
         f.raw('<rect x="%.1f" y="%.1f" width="%d" height="%d" rx="6" fill="currentColor" fill-opacity="0.04" '
@@ -204,7 +204,7 @@ def fig_three_interpretations():
 
     def screen(pn, op=0.55):
         line(f, pn, [(T2, -XM), (T2, XM)], INK, width=2.0, opacity=0.6)
-        sc = 0.32 * T2 / pmax  # 화면 오른쪽으로 |Ψ|² 를 눕혀 그린다
+        sc = 0.32 * T2 / pmax  # 화면 오른쪽으로 |Ψ|² 을 눕혀 그린다
         cv = samp(lambda y: (T2 + 0.02 + sc * prof(y), y), -XM, XM, 260)
         area(f, pn, cv + [(T2 + 0.02, XM), (T2 + 0.02, -XM)], BLUE, op=0.18 * op / 0.55)
         line(f, pn, cv, BLUE, width=1.4, opacity=op + 0.3)
@@ -231,7 +231,7 @@ def fig_three_interpretations():
     lab(f, pn, 0, -XM - 1.5, ["두 슬릿"], size=10, opacity=0.7)
     lab(f, pn, T2, -XM - 1.5, ["화면"], size=10, opacity=0.7)
     T(f, xs0[0] + W / 2, top + H + 32, "화면에서 측정하는 순간", size=11.5, opacity=0.85)
-    T(f, xs0[0] + W / 2, top + H + 48, rich(["Ψ 가 한 점으로 ", ("붕괴", "b")], 11.5), size=11.5, color=ORANGE)
+    T(f, xs0[0] + W / 2, top + H + 48, rich(["Ψ 가 한 점으로 ", ("collapse", "b")], 11.5), size=11.5, color=ORANGE)
 
     # ② Bohm — 입자는 한 슬릿만 지난다. 두 슬릿을 다 지난 안내 파동이 궤적을 무늬 쪽으로 모은다
     pn = panel(1)
@@ -251,7 +251,7 @@ def fig_three_interpretations():
     lab(f, pn, 0, -XM - 1.5, ["두 슬릿"], size=10, opacity=0.7)
     lab(f, pn, T2, -XM - 1.5, ["화면"], size=10, opacity=0.7)
     T(f, xs0[1] + W / 2, top + H + 32, "입자는 한 슬릿만 지나고,", size=11.5, opacity=0.85)
-    T(f, xs0[1] + W / 2, top + H + 48, "파동이 그 궤적을 안내한다", size=11.5, color=ORANGE)
+    T(f, xs0[1] + W / 2, top + H + 48, "pilot wave가 궤적을 안내한다", size=11.5, color=ORANGE)
 
     # ③ 다세계 — 화면에 닿는 순간 결과마다 가지가 갈린다. 굵기는 |Ψ|² 가중치
     x0, y0 = xs0[2], top
@@ -276,17 +276,17 @@ def fig_three_interpretations():
         f.raw('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="currentColor" stroke-width="1.6" opacity="0.6"/>'
               % (sx0, ey - 15, sx0, ey + 15))
         f.raw('<circle cx="%.1f" cy="%.1f" r="3.6" fill="%s"/>' % (sx0, ey - yo / XM * 15, ORANGE))
-    T(f, xs0[2] + W / 2, top + H + 32, "결과마다 가지가 갈린다", size=11.5, opacity=0.85)
+    T(f, xs0[2] + W / 2, top + H + 32, "결과마다 branch가 갈린다", size=11.5, opacity=0.85)
     T(f, xs0[2] + W / 2, top + H + 48, "(굵기 = |Ψ|² 가중치)", size=11.5, color=ORANGE)
 
     cap = ("<b>그림 3</b> — 전자 이중 슬릿 실험을 세 해석으로 읽은 것이다. "
-           "①②에서 화면 오른쪽의 파란 곡선은 같은 확률밀도 |Ψ|² 다. ① Copenhagen: 화면에 닿기 전 전자의 위치는 "
-           "정해져 있지 않다. 측정하는 순간 파동함수가 한 점(주황)으로 붕괴한다. ② de Broglie–Bohm: 전자는 늘 정해진 "
-           "위치를 갖고 한 슬릿만 지난다. 두 슬릿을 다 지난 파동이 속도를 정해 궤적(선)이 밝은 줄무늬로 모인다. "
+           "①②에서 화면 오른쪽의 파란 곡선은 같은 확률밀도 |Ψ|² 이다. ① Copenhagen: 화면에 닿기 전 전자의 위치는 "
+           "정해져 있지 않다. 측정하는 순간 wave function이 한 점(주황)으로 collapse한다. ② de Broglie–Bohm: 전자는 늘 정해진 "
+           "위치를 갖고 한 슬릿만 지난다. 두 슬릿을 다 지난 pilot wave가 전자의 속도를 정하므로 궤적(선)이 밝은 줄무늬로 모인다. "
            "궤적은 두 슬릿을 종 모양으로 퍼진 파동 두 개로 둔 단순한 모형에서, 처음 위치를 |Ψ|² 분포대로 골라 실제로 계산한 것이다. "
-           "①②의 가로 방향은 슬릿에서 화면까지 간 거리다. "
-           "③ 다세계: 붕괴가 없다. 화면과 전자가 얽히면서 결과마다 가지가 생기고, 각 가지의 관측자는 점 하나만 본다. "
-           "가지의 굵기는 그 결과의 |Ψ|² 가중치다. 세 해석이 내놓는 예측(화면 점들의 분포)은 같다.")
+           "①②의 가로 방향은 슬릿에서 화면까지 간 거리이다. "
+           "③ Many-worlds: collapse가 없다. 화면과 전자의 상태가 짝지어지면서(entanglement) 결과마다 branch가 갈라지고, 각 branch의 관측자는 점 하나만 본다. "
+           "branch의 굵기는 그 결과의 |Ψ|² 가중치이다. 세 해석이 내놓는 예측(화면 점들의 분포)은 같다.")
     FIGS["qm-three-interpretations"] = _render(f, cap)
 
 

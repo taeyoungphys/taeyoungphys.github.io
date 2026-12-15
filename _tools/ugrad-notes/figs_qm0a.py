@@ -11,8 +11,8 @@
     qm-euler               ← 옛 qm03-euler (「Euler 공식」, 그림 2)
   2026-12-09 작성 단계에서 더한 것 (안내서 표에는 "(없음)" — 0A 작성 worker 가 더함)
     qm-complex-plane       「복소수의 켤레와 크기」 그림 1 — 복소평면, 켤레(거울상), 크기(원점까지 거리)
-    qm-complex-polar       「위상(phase)」 그림 3 — (가) z = |z|e^{iφ} (나) 곱하면 크기는 곱, 위상은 합
-    qm-relative-phase      「위상(phase)」 그림 4 — (가) 전체 위상: 합의 길이 그대로 (나) 상대 위상: 합의 길이가 바뀜
+    qm-complex-polar       「Phase」 그림 3 — (가) z = |z|e^{iφ} (나) 곱하면 크기는 곱, phase는 합
+    qm-relative-phase      「Phase」 그림 4 — (가) global phase: 합의 길이 그대로 (나) relative phase: 합의 길이가 바뀜
     qm-times-i             「복소 지수의 미분」 그림 5 — (가) i 를 곱하면 90° 회전 (나) d/dθ e^{iθ} = ie^{iθ} 는 접선 방향
 
 공통 도우미(gauss, axis, rho_mix, bars, Fig, Panel, line, area …)는 figs_qm_common.py 에 있다. 그쪽은 고치지 않는다.
@@ -70,7 +70,7 @@ def fig_complex_plane():
         weight="700")
     lab(f, pn, a + 0.08, -b - 0.2, ["z", ("*", "^"), " = ", ("a", "i"), " − ", ("ib", "i")], size=14, color=ORANGE,
         anchor="start", weight="600")
-    lab(f, pn, a, -0.2, [("a", "i")], size=13, color=AQUA, weight="700")
+    lab(f, pn, a - 0.07, -0.2, [("a", "i")], size=13, color=AQUA, anchor="end", weight="700")
     lab(f, pn, -0.08, b - 0.05, [("b", "i")], size=13, color=AQUA, anchor="end", weight="700")
     lab(f, pn, a / 2 - 0.12, b / 2 + 0.13, ["|z|"], size=13.5, color=BLUE, anchor="end", weight="700")
     # 설명
@@ -82,19 +82,19 @@ def fig_complex_plane():
     T(f, 535, 205, rich(["z", ("*", "^"), "z = ", ("a", "i"), "² + ", ("b", "i"), "² = |z|²"], 16), size=16,
       weight="700")
     T(f, 535, 235, rich(["언제나 0 이상인 실수"], 12.5), size=12.5, opacity=0.8)
-    cap = ("<b>그림 1</b> — 복소평면. 복소수 <i>z</i> = <i>a</i> + <i>ib</i> 는 가로가 실수부 <i>a</i>, "
-           "세로가 허수부 <i>b</i> 인 점이다. 켤레 <i>z</i>* = <i>a</i> − <i>ib</i> 는 실수축에 대한 거울상이다. "
-           "크기 |<i>z</i>| 는 원점까지의 거리이고, 그 제곱은 <i>z</i>*<i>z</i> 와 같다.")
+    cap = ("<b>그림 1</b> — 복소평면. 복소수 <i>z</i> = <i>a</i> + <i>ib</i> 는 가로 좌표가 실수부 <i>a</i>, "
+           "세로 좌표가 허수부 <i>b</i> 인 점으로 나타낸다. 이때 켤레 <i>z</i>* = <i>a</i> − <i>ib</i> 는 실수축에 대한 "
+           "거울상이 된다. 크기 |<i>z</i>| 는 원점까지의 거리이고, 그 제곱은 <i>z</i>*<i>z</i> 와 같다.")
     FIGS["qm-complex-plane"] = f.render(cap)
 
 
-# ---------------------------------------------------------------- qm-complex-polar: 크기와 위상, 곱하면 위상이 더해진다
+# ---------------------------------------------------------------- qm-complex-polar: 크기와 phase, 곱하면 phase가 더해진다
 def fig_complex_polar():
     f = Fig("qm-complex-polar", 700, 300)
     # (가) 극형식
     pa = Panel(15, 30, 330, 262, xmin=-0.45, xmax=2.2, ymin=-0.45, ymax=1.75)
     f.frame(pa)
-    T(f, 180, 22, rich(["(가) 크기와 위상"], 13.5), size=13.5, weight="700", opacity=0.9)
+    T(f, 180, 22, rich(["(가) 크기와 phase"], 13.5), size=13.5, weight="700", opacity=0.9)
     _axes(f, pa, (-0.35, 2.1), (-0.35, 1.65))
     r, ph = 1.75, 0.68
     c, s = r * math.cos(ph), r * math.sin(ph)
@@ -111,7 +111,7 @@ def fig_complex_polar():
     # (나) 곱셈
     pb = Panel(355, 30, 330, 262, xmin=-0.45, xmax=2.2, ymin=-0.45, ymax=1.75)
     f.frame(pb)
-    T(f, 520, 22, rich(["(나) 곱하면 크기는 곱해지고 위상은 더해진다"], 13.5), size=13.5, weight="700", opacity=0.9)
+    T(f, 520, 22, rich(["(나) 곱하면 크기는 곱해지고 phase는 더해진다"], 13.5), size=13.5, weight="700", opacity=0.9)
     _axes(f, pb, (-0.35, 2.1), (-0.35, 1.65), names=None)
     r1, p1 = 1.2, 0.3
     r2, p2 = 1.15, 0.62
@@ -126,18 +126,18 @@ def fig_complex_polar():
     _arc(f, pb, 0.95, 0, p1 + p2, AQUA, width=1.3)
     lab(f, pb, z1[0] + 0.06, z1[1] - 0.12, ["z", ("1", "_")], size=14, color=BLUE, anchor="start", weight="700")
     lab(f, pb, z2[0] + 0.06, z2[1] + 0.02, ["z", ("2", "_")], size=14, color=ORANGE, anchor="start", weight="700")
-    lab(f, pb, zz[0] + 0.05, zz[1] + 0.08, ["z", ("1", "_"), "z", ("2", "_")], size=14, color=AQUA, anchor="start",
+    lab(f, pb, zz[0] + 0.06, zz[1] + 0.0, ["z", ("1", "_"), "z", ("2", "_")], size=14, color=AQUA, anchor="start",
         weight="700")
-    lab(f, pb, 1.02, 1.45, ["크기 |z", ("1", "_"), "||z", ("2", "_"), "|"], size=12.5, color=AQUA, anchor="start")
-    lab(f, pb, 1.02, 1.27, ["위상 ", ("φ", "i"), ("1", "_"), " + ", ("φ", "i"), ("2", "_")], size=12.5, color=AQUA,
+    lab(f, pb, 1.2, 1.53, ["크기 |z", ("1", "_"), "||z", ("2", "_"), "|"], size=12.5, color=AQUA, anchor="start")
+    lab(f, pb, 1.2, 1.35, ["phase ", ("φ", "i"), ("1", "_"), " + ", ("φ", "i"), ("2", "_")], size=12.5, color=AQUA,
         anchor="start")
-    cap = ("<b>그림 3</b> — (가) 복소수는 크기 |<i>z</i>| 와 각도 <i>φ</i> 로도 정해진다. 이 각도가 위상이고, "
-           "<i>z</i> = |<i>z</i>| e<sup><i>iφ</i></sup> 로 쓴다. (나) 두 복소수를 곱하면 크기는 곱해지고 위상은 더해진다. "
-           "그래서 크기가 1 인 e<sup><i>iα</i></sup> 를 곱하는 것은 화살표를 <i>α</i> 만큼 돌리는 것과 같다.")
+    cap = ("<b>그림 3</b> — (가) 복소수는 크기 |<i>z</i>| 와 각 <i>φ</i> 로도 정할 수 있다. 이 각을 phase라 하고, "
+           "<i>z</i> = |<i>z</i>| e<sup><i>iφ</i></sup> 로 쓴다. (나) 두 복소수를 곱하면 크기는 곱해지고 phase는 더해진다. "
+           "따라서 크기가 1 인 e<sup><i>iα</i></sup> 를 곱하는 것은 화살표를 <i>α</i> 만큼 돌리는 것과 같다.")
     FIGS["qm-complex-polar"] = f.render(cap)
 
 
-# ---------------------------------------------------------------- qm-relative-phase: 전체 위상과 상대 위상
+# ---------------------------------------------------------------- qm-relative-phase: global phase와 relative phase
 def fig_relative_phase():
     f = Fig("qm-relative-phase", 700, 310)
     z1 = (1.1, 0.2)
@@ -167,29 +167,29 @@ def fig_relative_phase():
                 anchor=o3[2], weight="700")
         return s
 
-    # (가) 전체 위상
+    # (가) global phase
     pa = Panel(15, 30, 330, 240, xmin=-1.1, xmax=2.2, ymin=-0.45, ymax=2.0)
     f.frame(pa)
-    T(f, 180, 22, rich(["(가) 둘 다 α 만큼 돌린다 — 전체 위상"], 13.5), size=13.5, weight="700", opacity=0.9)
+    T(f, 180, 22, rich(["(가) 둘 다 α 만큼 돌린다 — global phase"], 13.5), size=13.5, weight="700", opacity=0.9)
     _axes(f, pa, (-1.0, 2.1), (-0.35, 1.92), names=None)
     al = 0.9  # 두 패널 모두 같은 각 α 로 돌린다
     s0 = chain(pa, 0, 0, 0.3, dash="4 3")
     s1 = chain(pa, al, al, 1.0, labels=((0.15, -0.1, "start"), (0.12, -0.02, "start"), (-0.33, -0.9, "end")))
-    T(f, 180, 292, rich(["|Ψ", ("1", "_"), " + Ψ", ("2", "_"), "| 는 그대로 — 모양 전체가 돌 뿐"], 13), size=13,
+    T(f, 180, 292, rich(["|Ψ", ("1", "_"), " + Ψ", ("2", "_"), "| 는 그대로이다 (전체가 함께 돈다)"], 13), size=13,
       color=AQUA)
-    # (나) 상대 위상
+    # (나) relative phase
     pb = Panel(355, 30, 330, 240, xmin=-1.1, xmax=2.2, ymin=-0.45, ymax=2.0)
     f.frame(pb)
-    T(f, 520, 22, rich(["(나) Ψ", ("2", "_"), " 만 α 만큼 돌린다 — 상대 위상"], 13.5), size=13.5, weight="700",
+    T(f, 520, 22, rich(["(나) Ψ", ("2", "_"), " 만 α 만큼 돌린다 — relative phase"], 13.5), size=13.5, weight="700",
       opacity=0.9)
     _axes(f, pb, (-1.0, 2.1), (-0.35, 1.92), names=None)
     chain(pb, 0, 0, 0.3, dash="4 3")
-    chain(pb, 0, al, 1.0, labels=((0.0, 0.12, "middle"), (0.1, 0.0, "start"), (-0.05, 0.12, "end")))
-    T(f, 520, 292, rich(["|Ψ", ("1", "_"), " + Ψ", ("2", "_"), "| 가 달라진다 — 간섭"], 13), size=13, color=AQUA)
-    cap = ("<b>그림 4</b> — 전체 위상과 상대 위상. 점선은 돌리기 전, 실선은 돌린 뒤다. (가) 두 항에 같은 "
-           "e<sup><i>iα</i></sup> 를 곱하면 화살표 셋이 함께 돌아서 합의 길이 |Ψ<sub>1</sub> + Ψ<sub>2</sub>| 가 바뀌지 않는다. "
+    chain(pb, 0, al, 1.0, labels=((0.25, 0.15, "middle"), (0.02, 0.26, "start"), (-0.05, 0.12, "end")))
+    T(f, 520, 292, rich(["|Ψ", ("1", "_"), " + Ψ", ("2", "_"), "| 가 달라진다 (간섭)"], 13), size=13, color=AQUA)
+    cap = ("<b>그림 4</b> — global phase와 relative phase. 점선은 돌리기 전, 실선은 돌린 뒤의 화살표이다. (가) 두 항에 같은 "
+           "e<sup><i>iα</i></sup> 를 곱하면 화살표 세 개가 함께 돌기 때문에 합의 길이 |Ψ<sub>1</sub> + Ψ<sub>2</sub>| 가 바뀌지 않는다. "
            "(나) 한 항에만 곱하면 두 화살표 사이의 각이 바뀌어 합의 길이가 달라진다. "
-           "파동함수의 위상 가운데 간섭항에 나타나는 것은 상대 위상뿐이다.")
+           "즉, wave function의 phase 가운데 간섭항에 나타나는 것은 relative phase뿐이다.")
     FIGS["qm-relative-phase"] = f.render(cap)
 
 
@@ -212,7 +212,7 @@ def fig_times_i():
         lab(f, pa, zs[k][0] + offs[k][0], zs[k][1] + offs[k][1], names[k], size=14, color=cols[k], anchor=offs[k][2],
             weight="700", opacity=1.0 if k < 2 else 0.7)
     _arc(f, pa, 0.42, ph, ph + math.pi / 2, INK, width=1.2, arrow=True)
-    lab(f, pa, -0.2, 0.62, ["90°"], size=12, opacity=0.85)
+    lab(f, pa, 0.2, 0.62, ["90°"], size=12, opacity=0.85)
     lab(f, pa, -1.6, -1.18, [("i", "i"), " = e", ("iπ/2", "^i")], size=13, anchor="start", opacity=0.85)
     # (나) 단위원 위의 속도
     # 접선 화살표를 반지름과 같은 길이(속력 1)로 그리려고 (가)보다 범위를 조금 넓혔다.
@@ -232,14 +232,14 @@ def fig_times_i():
     _arc(f, pb, 0.3, 0, th, INK, width=1.2)
     lab(f, pb, 0.4, 0.12, [("θ", "i")], size=13)
     lab(f, pb, P[0] + 0.1, P[1] - 0.12, ["e", ("iθ", "^i")], size=14, color=BLUE, anchor="start", weight="700")
-    lab(f, pb, Q[0] + 0.1, Q[1] + 0.0, [("i", "i"), "e", ("iθ", "^i"), " = ", ("d", ""), "e", ("iθ", "^i"), "/",
+    lab(f, pb, Q[0] + 0.17, Q[1] + 0.0, [("i", "i"), "e", ("iθ", "^i"), " = ", ("d", ""), "e", ("iθ", "^i"), "/",
                                           ("d", ""), ("θ", "i")], size=13.5, color=ORANGE, anchor="start",
         weight="700")
-    lab(f, pb, -1.6, -1.0, ["속도가 반지름에 수직"], size=12, anchor="start", opacity=0.85)
-    lab(f, pb, -1.6, -1.2, ["→ 크기 1 을 유지하며 돈다"], size=12, anchor="start", opacity=0.85)
+    lab(f, pb, -1.75, -1.03, ["속도가 반지름에 수직"], size=12, anchor="start", opacity=0.85)
+    lab(f, pb, -1.75, -1.21, ["→ 크기 1 을 유지하며 돈다"], size=12, anchor="start", opacity=0.85)
     cap = ("<b>그림 5</b> — (가) <i>i</i> = e<sup><i>iπ</i>/2</sup> 이므로 <i>i</i> 를 곱하면 크기는 그대로이고 "
-           "위상만 90° 늘어난다. 네 번 곱하면 제자리다. (나) 그래서 e<sup><i>iθ</i></sup> 를 <i>θ</i> 로 미분한 "
-           "<i>i</i>e<sup><i>iθ</i></sup> 는 반지름에 수직, 곧 원의 접선 방향이다. 점은 단위원을 벗어나지 않고 "
+           "phase만 90° 늘어난다. 네 번 곱하면 처음 자리로 돌아온다. (나) 따라서 e<sup><i>iθ</i></sup> 를 <i>θ</i> 로 미분한 "
+           "<i>i</i>e<sup><i>iθ</i></sup> 는 반지름에 수직, 즉 원의 접선 방향을 향한다. 점은 단위원을 벗어나지 않고 "
            "속력 1 로 돈다.")
     FIGS["qm-times-i"] = f.render(cap)
 
@@ -265,7 +265,7 @@ def fig_euler():
     lab(f, pn, c + 0.06, -s - 0.12, ["e", ("−iθ", "^i"), " = (e", ("iθ", "^i"), ")*"], size=14, color=ORANGE,
         anchor="start", weight="600")
     lab(f, pn, c / 2, -0.13, ["cos ", ("θ", "i")], size=12.5, color=AQUA, weight="600")
-    lab(f, pn, c + 0.05, s / 2, ["sin ", ("θ", "i")], size=12.5, color=AQUA, anchor="start", weight="600")
+    lab(f, pn, c - 0.05, s / 2 - 0.08, ["sin ", ("θ", "i")], size=12.5, color=AQUA, anchor="end", weight="600")
     line(f, pn, samp(lambda t: (0.28 * math.cos(t), 0.28 * math.sin(t)), 0, th, 20), INK, width=1.2)
     lab(f, pn, 0.36, 0.12, [("θ", "i")], size=13)
     lab(f, pn, -1.05, 1.05, "반지름 1", size=12, opacity=0.75)
@@ -276,7 +276,7 @@ def fig_euler():
     T(f, 520, 220, rich(["|e", ("iθ", "^i"), "|² = cos²", ("θ", "i"), " + sin²", ("θ", "i"), " = 1"], 14), size=14,
       weight="600")
     cap = ("<b>그림 2</b> — Euler 공식. e<sup><i>iθ</i></sup> 는 복소평면에서 반지름 1 인 원 위, 각도 <i>θ</i> 인 점이다. "
-           "실수부가 cos <i>θ</i>, 허수부가 sin <i>θ</i> 다. 켤레 e<sup>−<i>iθ</i></sup> 는 실수축에 대한 거울상이고, "
+           "이 점의 실수부는 cos <i>θ</i>, 허수부는 sin <i>θ</i> 이다. 켤레 e<sup>−<i>iθ</i></sup> 는 실수축에 대한 거울상이고, "
            "크기는 언제나 1 이다.")
     FIGS["qm-euler"] = f.render(cap)
 

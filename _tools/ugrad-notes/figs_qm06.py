@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""양자역학 1 · 06 확률의 흐름과 연속방정식 — 그림 모듈.
+"""양자역학 1 · 06 확률의 흐름과 continuity equation — 그림 모듈.
 
 원고: documents/17_QM_06_초안.md
     python figs_qm06.py ../../../documents/17_QM_06_초안.md   → 이 편 원고에만 그림을 끼워 넣는다
@@ -11,8 +11,8 @@
     qm-prob-flow           그림 1  ← 옛 qm03-flow
   신규 (2026-12-09 작성 단계, 조정안 14 §5)
     qm-fluid-flow          그림 2  유체의 흐름 — 관 속 구간 [a,b], ρv(a)·A 들어옴, ρv(b)·A 나감
-    qm-charge-flow         그림 3  전하의 흐름 — 부피 V 의 전하와 닫힌 곡면을 뚫는 전류 밀도 (ED 이관 대상)
-    qm-prob-fluid          그림 4  확률 유체 — 움직이는 파속의 |Ψ|², J(x), v = J/ρ; 옆 칸에 실수 정상 파동함수 J = 0
+    qm-charge-flow         그림 3  전하의 흐름 — 부피 V 의 전하와 닫힌 곡면을 뚫는 current density (ED 이관 대상)
+    qm-prob-fluid          그림 4  probability fluid — 움직이는 wave packet의 |Ψ|², J(x), v = J/ρ; 옆 칸에 실수 stationary state J = 0
 
 공통 도우미(gauss, axis, rho_mix, bars, Fig, Panel, line, area …)는 figs_qm_common.py 에 있다. 그쪽은 고치지 않는다.
 한 편에서만 쓰는 도우미는 이 파일 안에 둔다. 새 그림 함수는 FIGS["id"] = f.render(cap) 로 이 파일의 FIGS 에 담는다.
@@ -25,7 +25,7 @@ from figs_qm_common import *  # noqa: E402,F401,F403
 MANUSCRIPT = "17_QM_06_초안.md"
 FIGS = {}
 
-# ---------------------------------------------------------------- qm-prob-flow: 확률 흐름 (옛 id qm03-flow)
+# ---------------------------------------------------------------- qm-prob-flow: probability current (옛 id qm03-flow)
 def fig_prob_flow():
     f = Fig("qm-prob-flow", 700, 270)
     pn = Panel(30, 30, 640, 200, xmin=-3.8, xmax=4.2, ymin=-0.1, ymax=0.62)
@@ -48,12 +48,12 @@ def fig_prob_flow():
         weight="600")
     lab(f, pn, (a + b) / 2, 0.2, [("P", "i"), ("ab", "i_"), "(", ("t", "i"), ")"], size=15, weight="700")
     lab(f, pn, (a + b) / 2 + 0.05, 0.12, "= 색칠한 넓이", size=12, opacity=0.85)
-    lab(f, pn, -3.6, 0.56, ["오른쪽(+", ("x", "i"), ") 으로 흐르면 ", ("J", "i"), " > 0"], size=12, anchor="start",
+    lab(f, pn, -3.6, 0.60, ["오른쪽(+", ("x", "i"), ")으로 흐르면 ", ("J", "i"), " > 0"], size=12, anchor="start",
         opacity=0.8)
-    cap = ("<b>그림 1</b> — 확률의 흐름. 구간 [<i>a</i>, <i>b</i>] 안의 확률 <i>P</i><sub><i>ab</i></sub> 가 변하는 "
-           "것은 양 끝으로 확률이 드나들기 때문이다. 왼쪽 끝으로 들어오는 양 <i>J</i>(<i>a</i>, <i>t</i>) 에서 오른쪽 "
-           "끝으로 나가는 양 <i>J</i>(<i>b</i>, <i>t</i>) 를 빼면 <i>P</i><sub><i>ab</i></sub> 의 증가율이다. "
-           "<i>J</i> 를 확률 흐름이라 한다.")
+    cap = ("<b>그림 1</b> — 확률의 흐름. 구간 [<i>a</i>, <i>b</i>] 안의 확률 <i>P</i><sub><i>ab</i></sub> 는 "
+           "양 끝으로 확률이 드나들기 때문에 변한다. 왼쪽 끝으로 들어오는 양 <i>J</i>(<i>a</i>, <i>t</i>) 에서 오른쪽 "
+           "끝으로 나가는 양 <i>J</i>(<i>b</i>, <i>t</i>) 를 빼면 <i>P</i><sub><i>ab</i></sub> 가 늘어나는 빠르기가 된다. "
+           "이 <i>J</i> 를 probability current라고 한다.")
     FIGS["qm-prob-flow"] = f.render(cap)
 
 
@@ -110,13 +110,13 @@ def fig_fluid_flow():
     lab(f, pn, x1 + 0.02, h + 0.27, ["단면적 ", ("A", "i")], size=12, anchor="end", opacity=0.8)
     # 아래 설명줄
     lab(f, pn, 5.0, -1.55, [("ρ", "i"), " : 질량 밀도 (kg/m³)　　", ("v", "i"), " : 흐르는 속도 (m/s)　　",
-                            ("ρv", "i"), " : 질량 흐름 (kg·m⁻²·s⁻¹)"], size=12.5, opacity=0.85)
+                            ("ρv", "i"), " : mass flux (kg·m⁻²·s⁻¹)"], size=12.5, opacity=0.85)
     lab(f, pn, 5.0, -1.92, "진할수록 밀도가 크다", size=11.5, opacity=0.6)
     cap = ("<b>그림 2</b> — 관 속 기체의 흐름. 단면적 <i>A</i> 가 일정한 관 속에서 구간 [<i>a</i>, <i>b</i>] 의 질량 "
            "<i>M</i><sub><i>ab</i></sub> 는 양 끝 단면으로 드나드는 질량으로만 바뀐다. 1초에 단면 하나를 지나는 질량은 "
-           "<i>ρv</i>·<i>A</i> 다. 질량이 생기거나 없어지지 않으면 "
+           "<i>ρv</i>·<i>A</i> 이다. 따라서 질량이 생기거나 없어지지 않으면 "
            "d<i>M</i><sub><i>ab</i></sub>/d<i>t</i> = <i>A</i>[<i>ρv</i>(<i>a</i>) − <i>ρv</i>(<i>b</i>)] 이다. "
-           "그림 1 과 같은 꼴이다.")
+           "이는 그림 1 과 같은 꼴이다.")
     FIGS["qm-fluid-flow"] = f.render(cap)
 
 
@@ -154,7 +154,7 @@ def fig_charge_flow():
     ts = math.radians(128)
     sx_, sy_ = P(ts)
     lab(f, pn, sx_ - 0.12, sy_ + 0.12, [("S", "i")], size=16, color=AQUA, weight="700", anchor="end")
-    # 곡면을 뚫는 전류 밀도: 대부분 바깥으로, 하나는 안으로
+    # 곡면을 뚫는 current density: 대부분 바깥으로, 하나는 안으로
     for deg, out, ln in ((8, True, 1.0), (52, True, 0.8), (-38, True, 0.9), (-95, True, 0.7), (205, False, 0.8)):
         t = math.radians(deg)
         px, py = P(t)
@@ -191,15 +191,15 @@ def fig_charge_flow():
     lab(f, pn, 3.15, -1.3, [("ρ", "i"), " : C/m³　　", ("J", "b"), " : A/m² = C·m⁻²·s⁻¹"], size=12, opacity=0.8)
     cap = ("<b>그림 3</b> — 전하의 흐름. 부피 <i>V</i> 안의 전하 <i>Q</i> 는 그 부피를 둘러싼 닫힌 곡면 <i>S</i> 를 "
            "뚫고 드나드는 전류로만 바뀐다. 곡면의 작은 조각 <i>d</i><b>a</b> 는 바깥을 향하므로 "
-           "<b>J</b> · <i>d</i><b>a</b> &gt; 0 이면 나가는 전하, &lt; 0 이면 들어오는 전하다. "
-           "발산 정리로 곡면 적분을 부피 적분으로 바꾸면 미분꼴 연속방정식이 된다.")
+           "<b>J</b> · <i>d</i><b>a</b> &gt; 0 이면 전하가 나가고, &lt; 0 이면 들어온다. "
+           "발산 정리로 곡면 적분을 부피 적분으로 바꾸면 미분꼴의 continuity equation이 된다.")
     FIGS["qm-charge-flow"] = f.render(cap)
 
 
-# ---------------------------------------------------------------- qm-prob-fluid: 확률 유체 (2026-12-09 신규)
-# 자유 입자 가우스 파속 (ħ = m = 1). 처음 폭 s0, 처음 속도 v0.
+# ---------------------------------------------------------------- qm-prob-fluid: probability fluid (2026-12-09 신규)
+# free particle의 가우스 wave packet (ħ = m = 1). 처음 폭 s0, 처음 속도 v0.
 #   |Ψ|² = 정규분포(중심 v0 t, 폭 s(t)),  s(t) = s0 √(1 + (t/τ)²),  τ = 2 m s0² / ħ
-#   v(x, t) = S′/m = v0 + (x − v0 t) · t / (t² + τ²)     ← 위상의 기울기에서 바로 나온다
+#   v(x, t) = S′/m = v0 + (x − v0 t) · t / (t² + τ²)     ← phase의 기울기에서 바로 나온다
 def fig_prob_fluid():
     f = Fig("qm-prob-fluid", 700, 400)
     s0, v0, tt = 0.8, 2.0, 1.5
@@ -211,7 +211,7 @@ def fig_prob_fluid():
     X0, X1 = -2.2, 7.6
     # 왼쪽 위: 확률밀도
     pa = Panel(20, 40, 450, 120, xmin=X0 - 0.2, xmax=X1 + 0.3, ymin=-0.06, ymax=0.56)
-    T(f, 245, 24, "움직이며 퍼지는 파속", size=13, weight="700", opacity=0.9)
+    T(f, 245, 24, "움직이며 퍼지는 wave packet", size=13, weight="700", opacity=0.9)
     c0 = samp(lambda x: (x, rho0(x)), X0, X1, 200)
     line(f, pa, c0, INK, width=1.3, dash="4 3", opacity=0.45)
     c1 = samp(lambda x: (x, rho(x)), X0, X1, 200)
@@ -220,7 +220,7 @@ def fig_prob_fluid():
     axis(f, pa, X0, X1 + 0.2)
     lab(f, pa, 0.0, 0.53, "처음", size=11.5, opacity=0.6)
     lab(f, pa, v0 * tt + 1.25, 0.31, [("ρ", "i"), " = |Ψ|²"], size=13, color=BLUE, weight="600", anchor="start")
-    # 왼쪽 가운데: 확률 흐름
+    # 왼쪽 가운데: probability current
     jmax = max(rho(x) * vel(x) for x in samp(lambda x: x, X0, X1, 200))
     pb = Panel(20, 178, 450, 105, xmin=X0 - 0.2, xmax=X1 + 0.3, ymin=-0.12 * jmax, ymax=1.15 * jmax)
     c2 = samp(lambda x: (x, rho(x) * vel(x)), X0, X1, 200)
@@ -229,7 +229,7 @@ def fig_prob_fluid():
     axis(f, pb, X0, X1 + 0.2)
     lab(f, pb, v0 * tt + 1.55, 0.62 * jmax, [("J", "i"), " = ", ("ρv", "i")], size=13, color=ORANGE, weight="600",
         anchor="start")
-    # 왼쪽 아래: 속도장 v = J/ρ
+    # 왼쪽 아래: velocity field v = J/ρ
     pc = Panel(20, 300, 450, 72, xmin=X0 - 0.2, xmax=X1 + 0.3, ymin=-1.0, ymax=1.0)
     rmax = rho(v0 * tt)
     for xk in [0.3 + 0.9 * j for j in range(8)]:      # 간격 0.9, 길이 0.22·v → 서로 겹치지 않는다
@@ -239,10 +239,10 @@ def fig_prob_fluid():
     lab(f, pc, X0 - 0.1, -0.75, [("v", "i"), " = ", ("J", "i"), "/", ("ρ", "i"), " = ", ("S", "i"), "′/",
                                  ("m", "i")], size=13, color=AQUA, weight="600", anchor="start")
     lab(f, pc, X1 + 0.25, -0.75, "앞쪽이 빠르고 뒤쪽이 느리다 → 퍼진다", size=11.5, anchor="end", opacity=0.8)
-    # 오른쪽: 실수 정상 파동함수 (무한 사각 우물 바닥상태 모양)
+    # 오른쪽: 실수 stationary state (infinite square well의 ground state 모양)
     f.raw('<rect x="495" y="30" width="190" height="350" rx="6" fill="none" stroke="currentColor" '
           'stroke-width="1" opacity="0.18"/>')
-    T(f, 590, 24, "실수 정상 파동함수", size=13, weight="700", opacity=0.9)
+    T(f, 590, 24, "실수 stationary state", size=13, weight="700", opacity=0.9)
     pr = Panel(510, 55, 160, 110, xmin=-0.15, xmax=1.2, ymin=-0.15, ymax=2.3)
     cr = samp(lambda x: (x, 2 * math.sin(math.pi * x) ** 2), 0, 1, 80)
     area(f, pr, cr + [(1, 0), (0, 0)], BLUE, op=0.16)
@@ -257,11 +257,12 @@ def fig_prob_fluid():
     T(f, 590, 315, rich(["그래도 ⟨", ("T", "i"), "⟩ > 0"], 12.5), size=12.5, color=ORANGE, weight="600")
     T(f, 590, 340, "운동 에너지가 흐름에", size=11.5, opacity=0.75)
     T(f, 590, 358, "다 담기지 않는다", size=11.5, opacity=0.75)
-    cap = ("<b>그림 4</b> — 확률 유체. 왼쪽: 처음(<i>t</i> = 0)에 가장 좁았던 자유 입자 파속이 오른쪽으로 움직이는 모습(점선은 <i>t</i> = 0 의 모양). 위는 확률밀도 "
-           "<i>ρ</i> = |Ψ|², 가운데는 확률 흐름 <i>J</i>, 아래는 속도장 <i>v</i> = <i>J</i>/<i>ρ</i> 다(화살표가 흐릴수록 "
-           "그 자리의 <i>ρ</i> 가 작고, 점은 화살표가 시작하는 자리다). 파속의 앞쪽은 빠르고 뒤쪽은 느려서 파속이 움직이면서 퍼진다. "
-           "오른쪽: 실수 함수에 시간 위상만 곱한 정상 파동함수는 <i>J</i> = 0 이라 유체가 멈춰 있지만, "
-           "운동 에너지의 기댓값은 0 이 아니다.")
+    cap = ("<b>그림 4</b> — Probability fluid. 왼쪽: 처음(<i>t</i> = 0)에 가장 좁았던 free particle의 wave packet이 오른쪽으로 "
+           "움직이는 모습. 점선은 <i>t</i> = 0 의 모양이다. 위는 확률밀도 <i>ρ</i> = |Ψ|², 가운데는 probability current <i>J</i>, "
+           "아래는 velocity field <i>v</i> = <i>J</i>/<i>ρ</i> 이다. 아래의 점은 화살표가 시작하는 자리이고, 화살표가 흐릴수록 "
+           "그 자리의 <i>ρ</i> 가 작다. 앞쪽은 빠르고 뒤쪽은 느리므로 wave packet은 움직이면서 퍼진다. "
+           "오른쪽: 실수 함수에 시간에만 의존하는 phase 인자를 곱한 stationary state에서는 <i>J</i> = 0 이므로 유체가 멈춰 있다. "
+           "하지만 운동 에너지의 expectation value는 0 이 아니다.")
     FIGS["qm-prob-fluid"] = f.render(cap)
 
 

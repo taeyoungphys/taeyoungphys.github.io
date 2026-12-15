@@ -50,7 +50,9 @@ def convert(text, src_name):
 
 
 def kramdown_traps(text):
-    """홑 $...$ 수식 안의 _ 나 * 를 kramdown 이 강조(<em>)로 바꿔 버릴 자리를 찾는다.
+    """홑 $...$ 수식에서 kramdown 이 글자를 바꿔 버릴 자리 두 가지를 찾는다.
+
+    [1] _ 나 * 가 강조(<em>)로 바뀌는 자리
 
     kramdown 에서 홑 $ 는 수식이 아니라 그냥 글자라서, 그 안의 _ * 도 마크다운으로 읽힌다.
     (블로그의 MathJax 가 나중에 $ 를 수식으로 읽지만, 그때는 이미 <em> 이 끼어 있다.)
@@ -60,6 +62,11 @@ def kramdown_traps(text):
       * 는 앞뒤 글자 조건이 없다
     한 문단 안에서 수식 속 '여는' 기호 뒤에 '닫는' 기호가 오면 걸린다.
     고치는 법: \\hat{u}_1 → \\hat u_1, \\mathbf{r}_{uv} → \\mathbf r_{uv} 처럼 _ 바로 앞을 글자로 만든다.
+
+    [2] 이중 프라임 '' 가 따옴표로 바뀌는 자리
+    kramdown 은 글자 속의 ' 를 둥근 따옴표로 바꾼다. 홑 프라임은 ’ 가 되어 MathJax 가 프라임으로 읽지만,
+    '' 는 뒤의 것이 여는 따옴표 ‘ 가 되는 일이 있어 모양이 깨진다. $$ 안은 안전하다.
+    고치는 법: F'' → F^{\\prime\\prime}
     """
     # kramdown 은 문단·목록 항목·표 칸마다 따로 강조를 찾는다 → 그 단위로 자른다
     segs, cur, off = [], None, 0          # segs: (원고에서의 시작 위치, 글)
@@ -101,7 +108,12 @@ def kramdown_traps(text):
                 line = text.count("\n", 0, start + i) + 1
                 hits.append((line, b[max(0, i - 25):j + 15].replace("\n", " ")))
                 break
-    return hits
+        for s, e in spans:
+            for m in re.finditer(r"''+", b[s:e]):
+                i = s + m.start()
+                line = text.count("\n", 0, start + i) + 1
+                hits.append((line, b[max(0, i - 25):i + 15].replace("\n", " ")))
+    return sorted(hits)
 
 
 def main():
@@ -114,7 +126,7 @@ def main():
     src_name = "documents/" + os.path.basename(src)
     hits = kramdown_traps(text)
     if hits:
-        print("kramdown 이 홑 $ 수식 속 _ * 를 강조로 바꿀 자리 (원고 줄 번호):")
+        print("kramdown 이 홑 $ 수식 속 _ * '' 를 바꿔 버릴 자리 (원고 줄 번호):")
         for line, snip in hits:
             print(f"  {line}: …{snip}…")
         sys.exit("원고를 고친 뒤 다시 실행할 것 (고치는 법은 kramdown_traps 설명 참고)")
