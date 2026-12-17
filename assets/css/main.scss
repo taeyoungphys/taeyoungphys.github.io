@@ -820,3 +820,135 @@ details.qm-ref {
 }
 @media (min-width: 110em) { @include wide-screen(1480px, 17px); }
 @media (min-width: 140em) { @include wide-screen(1720px, 19px); }
+
+/* ============================================================
+   물리 노트 읽기 바탕 (링크 전용 노트와 그 안내 글·전체 목차)
+   - body 에 physics-note 가 있는 페이지에서만 듣는다. _config.yml 의 defaults 가 붙인다.
+     공개 글과 블로그의 다른 페이지에는 영향이 없다.
+   - 항목마다 번호를 붙였다. 빼고 싶은 항목은 그 덩어리만 지우면 된다.
+   - max( ) 는 Sass 가 먼저 계산하려다 멈추므로 따옴표로 감싸 그대로 내보낸다.
+   ============================================================ */
+
+/* ── 1-가. 글씨·줄 간격·폭 ── */
+.physics-note {
+  --note-phone: 16px;              /* 휴대폰 본문 */
+  --note-width: 46em;              /* PC 본문 폭. 1440 에서 782px. 글씨가 커지면 함께 넓어진다 */
+}
+.physics-note .page__content { font-size: 16px; line-height: 1.65; }                     /* 601~1439px */
+@media (max-width: 600px) { .physics-note .page__content { font-size: var(--note-phone); } }
+.physics-note .page__content > p { margin-bottom: 1.15em; }
+.physics-note .page__content > mjx-container[jax="CHTML"][display="true"] { margin: 0.95em 0; }   /* 식의 위와 아래를 같게 */
+.physics-note .page__content .notice,
+.physics-note .page__content [class*="notice--"]:not(.notice--primary) { font-size: 1em !important; }   /* 상자 글씨를 본문과 같게 */
+
+@media (min-width: 601px) and (max-width: 63.99em) {       /* 태블릿·나눈 창: 한 줄이 너무 길어지지 않게 가운데에 모은다 */
+  .physics-note .page__inner-wrap { max-width: 720px; margin-inline: auto; float: none; }
+}
+@media (min-width: 64em) { .physics-note .page__content { max-width: var(--note-width); line-height: 1.7; } }
+@media (min-width: 90em) { .physics-note .page__content { font-size: #{"max(17px, 1rem)"}; } }      /* 아주 큰 화면에서 지금보다 작아지지 않게 */
+
+/* ── 1-나. 낱말 중간에서 줄을 바꾸지 않기 ── */
+.physics-note .page__content,
+.physics-note .page__title { word-break: keep-all; overflow-wrap: break-word; }
+.physics-note .nb { white-space: nowrap; }                 /* 여는 괄호와 짧은 수식을 붙여 둔다 (physics-note.js 가 붙인다) */
+
+/* ── 1-다. 제목의 크기 차이 ── */
+.physics-note .page__title { font-size: 1.7em; line-height: 1.3; }
+.physics-note .page__content h2 { font-size: 1.42em; line-height: 1.35; margin: 2.1em 0 0.75em; padding-bottom: 0.3em; }
+.physics-note .page__content h3 { font-size: 1.2em; line-height: 1.4; margin: 1.9em 0 0.6em; }
+.physics-note .page__content > aside + h2,
+.physics-note .page__content > h2:first-of-type { margin-top: 0.5em; }
+.physics-note .page__content > hr:has(+ h2) { display: none; }      /* 절 사이에 겹친 가로줄 하나를 숨긴다 */
+
+/* ── 1-라. 자료 안내와 정의·문제 원문 나누기 (표시가 없는 블록은 지금 모양 그대로) ──
+   정해진 머리말(참고 자료, 출처, 더 공부하려면, 원문)은 publish.py 가 표시를 붙이고, 정의에는 원고에 {: .note-stmt} 를 적는다 */
+.physics-note blockquote { margin-inline: 0; }
+.physics-note blockquote.note-src { margin: 0.3em 0 1.3em; padding: 0 0 0 0.8em; border-left-width: 2px; font-size: 0.9em; line-height: 1.55; font-style: normal; }
+.physics-note blockquote.note-src p { margin: 0; }
+.physics-note blockquote.note-src ul { margin: 0.25em 0 0; padding-left: 1.1em; }
+.physics-note blockquote.note-src li { margin: 0 0 0.1em; }
+.physics-note blockquote.note-stmt { margin: 1.3em 0; padding: 1em 1.15em; border: 1px solid transparent; border-radius: 6px; font-style: normal; }
+.physics-note blockquote.note-stmt > :last-child { margin-bottom: 0; }
+
+/* ── 1-마. 그림 설명과 풀이 상자 ── */
+.physics-note .lanote-fig figcaption { font-family: inherit; font-size: #{"max(14px, .88em)"}; line-height: 1.6; opacity: 1; }
+.physics-note .page__content details:not([class]) { margin: 0.8em 0 2em; padding: 0.6em 1em; border: 1px solid rgba(128, 128, 128, 0.45); border-radius: 6px; }
+.physics-note .page__content details > summary { cursor: pointer; font-weight: 700; padding: 0.35em 0; }
+
+/* ── 1-바. 표 ── */
+.physics-note .page__content table { font-size: 1em !important; line-height: 1.5; }
+.physics-note .page__content th,
+.physics-note .page__content td { padding: 0.6em 0.9em !important; }
+@media (max-width: 63.99em) {
+  .physics-note .page__content table { font-size: 14px !important; min-width: 0; }
+  .physics-note .page__content th,
+  .physics-note .page__content td { padding: 0.55em 0.6em !important; }
+}
+@media (max-width: 600px) {                                /* 4열 이상인 표: 옆으로 밀되, 첫 칸(행 이름)은 붙잡아 둔다 */
+  /* 문장이 든 4·5열 표는 칸을 억지로 좁히지 않는다. 6열부터는 숫자 표라서 내용만큼만 차지하게 둔다 */
+  .physics-note .page__content tr:has(> :nth-child(4)):not(:has(> :nth-child(6))) > :nth-child(n+2) { min-width: 8.6em; }
+  .physics-note .page__content tr:has(> :nth-child(4)) > :first-child { position: sticky; left: 0; z-index: 1; min-width: 4.6em; }
+}
+
+/* ── 1-사. 목차와 글 끝 이동 ── */
+.physics-note .toc .nav__title { font-size: 13px; }
+.physics-note .toc .toc__menu a { font-size: 13px; line-height: 1.4; padding-block: 0.3em; }
+.physics-note .page__content > p.notice--primary { font-size: 15px !important; line-height: 1.8; }
+
+/* ── 1-아. 떠 있는 버튼이 글을 가리지 않게 ── */
+@media (max-width: 63.99em) {
+  .physics-note details.lang-switcher { position: absolute !important; }            /* 맨 위에만 있고 따라오지 않는다 */
+  .physics-note .page__inner-wrap { padding-top: 22px; }
+  .physics-note .friends-widget { position: static; width: max-content; margin: 1rem auto; }   /* 글 맨 끝으로 */
+}
+
+/* ── 1-차. 태블릿 이하에서 글 위의 블로그 이름·Follow 칸 숨기기 (이름은 맨 위 메뉴에 이미 있다) ── */
+@media (max-width: 63.99em) { .physics-note .sidebar { display: none; } }
+
+/* ── 1-카. 「참고」 상자는 회색. 파랑은 「기억해 두면 좋은 식」의 테두리에만 쓴다 ── */
+.physics-note .notice--info {
+  background-color: rgba(139, 147, 165, 0.13) !important;
+  border-left-color: #8b93a5 !important;
+  box-shadow: none;
+}
+
+/* 화면에서만 쓰는 색. 인쇄에는 걸리지 않게 묶는다 */
+@media screen {
+  .physics-note blockquote.note-src { color: #bcc2cc; border-left-color: #5b6575; }
+  .physics-note blockquote.note-stmt { background: rgba(255, 255, 255, 0.055); }
+  .physics-note .lanote-fig figcaption { color: #c9ced6; }
+  .physics-note .toc .nav__title { background: #313845; color: #eaeaea; }
+  .physics-note .toc .active > a { background: rgba(255, 255, 255, 0.1); color: #fff; box-shadow: inset 3px 0 0 #eaeaea; }
+  .physics-note .page__content > p.notice--primary a,
+  .physics-note .notice--info a { color: #8cd2d5; }
+}
+@media screen and (max-width: 600px) {
+  .physics-note .page__content tr:has(> :nth-child(4)) > :first-child { background: #2b313c; }
+  .physics-note .page__content thead tr:has(> :nth-child(4)) > :first-child { background: #51555d; }
+  /* 오른쪽에 더 있으면 끝이 밝아진다. 끝까지 밀면 사라진다 */
+  .physics-note .page__content table {
+    background: linear-gradient(#252a34, #252a34) right / 28px 100% no-repeat local,
+                linear-gradient(to left, rgba(255, 255, 255, 0.22), transparent) right / 28px 100% no-repeat scroll;
+  }
+}
+
+/* ── 1-자. 인쇄와 PDF ── */
+@media print {
+  .physics-note .lanote-fig figcaption,
+  .physics-note blockquote,
+  .physics-note blockquote * { color: #222; }
+  .physics-note blockquote.note-stmt { border-color: #999; }
+  .physics-note .page__content table,
+  .physics-note .page__content table * { background: none !important; color: #000; }
+  .physics-note .lang-switcher, .physics-note .friends-widget, .physics-note .friends-banner,
+  .physics-note .masthead, .physics-note .sidebar, .physics-note .sidebar__right,
+  .physics-note .pagination { display: none !important; }
+  .physics-note .page,
+  .physics-note .page__content { width: 100%; max-width: none; float: none; }
+  .physics-note .page__content { font-size: 11pt; }
+  .physics-note .lanote-fig,
+  .physics-note mjx-container[display="true"],
+  .physics-note tr { break-inside: avoid; }
+  .physics-note h2,
+  .physics-note h3 { break-after: avoid; }
+}

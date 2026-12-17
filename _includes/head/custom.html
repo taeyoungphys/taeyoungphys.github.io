@@ -23,3 +23,8 @@
 
 <!-- 링크 전용 글: 검색엔진 등록 금지 (_config.yml 의 ugrad defaults 에서 noindex: true) -->
 {% if page.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
+{%- if page.classes contains "physics-note" %}
+
+<!-- 링크 전용 물리 노트: 줄바꿈 도우미. MathJax 보다 먼저 돌아야 하므로 defer 를 붙이지 않는다 -->
+<script src="{{ '/assets/js/physics-note.js' | relative_url }}"></script>
+{%- endif %}

@@ -120,12 +120,29 @@ defaults:
     values:
       layout: single
       author_profile: true
+  # 링크 전용 노트의 안내 글과 전체 목차
+  - scope:
+      path: "_pages/ugrad*.md"
+      type: pages
+    values:
+      classes: physics-note
+  - scope:
+      path: "_pages/grad*.md"
+      type: pages
+    values:
+      classes: physics-note
+  - scope:
+      path: "_pages/all-notes.md"
+      type: pages
+    values:
+      classes: physics-note
   # _ugrad (링크 전용)
   - scope:
       path: ""
       type: ugrad
     values:
       layout: single
+      classes: physics-note   # main.scss 와 physics-note.js 의 노트용 모양
       toc: true
       toc_sticky: true
       author_profile: true
@@ -143,6 +160,7 @@ defaults:
       type: grad
     values:
       layout: single
+      classes: physics-note   # main.scss 와 physics-note.js 의 노트용 모양
       toc: true
       toc_sticky: true
       author_profile: true

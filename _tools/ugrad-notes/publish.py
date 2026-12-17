@@ -12,7 +12,12 @@
      (Jekyll 은 첫 줄이 --- 가 아니면 front matter 로 읽지 않는다)
   2. 본문 안의 HTML 주석(집필 메모, 그림 표식 <!-- fig:ID -->)을 지운다. 그림 SVG 는 남는다
   3. 주석을 지우고 빈 인용 줄(">")만 남으면 그 줄도 지운다
-  4. griffiths-r.css(분리 벡터 기호 글꼴)를 assets/css/ 로 복사한다
+  4. 인용 블록(">")에 모양을 나누는 표시를 붙인다. 정해진 머리말로 시작하는 것만 저절로 붙고, 문장은 바뀌지 않는다
+       참고 자료 · 출처 · 더 공부하려면  →  {: .note-src}    작은 글씨의 안내
+       원문 (…)                          →  {: .note-stmt}   옅은 판
+     정의는 머리말이 없어 알아볼 수 없으므로, 원고에서 그 블록 바로 다음 줄에 {: .note-stmt} 를 직접 적는다.
+     표시가 없는 블록은 테마의 인용 모양 그대로 나온다
+  5. griffiths-r.css(분리 벡터 기호 글꼴)를 assets/css/ 로 복사한다
 """
 import io, os, re, shutil, sys
 
@@ -20,6 +25,33 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.normpath(os.path.join(HERE, "..", ".."))
 
 NOTICE = "<!-- 원고 {src} 에서 _tools/ugrad-notes/publish.py 로 만든 파일. 여기서 고치지 말 것 -->"
+
+
+# 인용 블록의 첫 줄(강조 기호 ** 를 뺀 글)로 알아보는 머리말
+QUOTE_KINDS = [
+    (re.compile(r"이 (?:편|문서)의 (?:참고 자료|출처)|(?:참고 자료|출처|더 공부하려면) —"), "{: .note-src}"),
+    (re.compile(r"원문 \("), "{: .note-stmt}"),
+]
+
+
+def mark_quotes(lines):
+    """머리말이 정해진 인용 블록 바로 다음 줄에 모양 표시를 넣는다. 이미 {: …} 가 있으면 그대로 둔다."""
+    out, i = [], 0
+    while i < len(lines):
+        j = i
+        while j < len(lines) and lines[j].startswith(">"):
+            j += 1
+        if j == i:
+            out.append(lines[i])
+            i += 1
+            continue
+        out += lines[i:j]
+        head = lines[i][1:].strip().replace("**", "")
+        mark = next((m for pat, m in QUOTE_KINDS if pat.match(head)), None)
+        if mark and not (j < len(lines) and lines[j].startswith("{:")):
+            out.append(mark)
+        i = j
+    return out
 
 
 def convert(text, src_name):
@@ -42,7 +74,8 @@ def convert(text, src_name):
         if not drop:
             break
         lines = [s for i, s in enumerate(lines) if i not in drop]
-    body = "\n".join(lines)
+    # 4. 인용 블록에 모양 표시
+    body = "\n".join(mark_quotes(lines))
     # 빈 줄이 셋 이상 이어지면 둘로
     body = re.sub(r"\n{3,}", "\n\n", body).strip("\n") + "\n"
 

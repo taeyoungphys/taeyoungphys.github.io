@@ -5,11 +5,12 @@
      2. \bbox        상자 안에서도 줄을 바꾼다 (MathJax 는 바꾸지 않는다). 색과 여백은 그대로다.
      3. aligned      왼쪽 변이 길면 정렬을 풀고 한 줄로 이어 쓴 뒤 줄을 바꾼다.
      4. \tag         한 줄에 같이 못 들어가면 식 번호를 식 아래 오른쪽에 둔다.
-     5. 나눌 수 없는 식 (행렬 등)   MIN_SCALE 까지만 줄여 보고, 그래도 넘치면 원래 크기로 두어 그 식만 옆으로 밀린다.
+     5. 나눌 수 없는 식 (행렬 등)   MIN_SCALE(링크 전용 노트는 NOTE_SCALE) 까지만 줄여 보고, 그래도 넘치면 원래 크기로 두어 그 식만 옆으로 밀린다.
    MathJax 의 안쪽 코드를 쓰므로 판을 올릴 때는 이 파일이 그대로 되는지 다시 확인할 것 (지금은 4.1.3). */
 (function () {
   'use strict';
   var MIN_SCALE = 0.78;      // 나눌 수 없는 식을 줄이는 한계
+  var NOTE_SCALE = 0.68;     // 링크 전용 노트는 휴대폰 글씨가 14px → 16px 로 커졌다. 줄인 뒤의 크기(약 13px)가 전과 같게 한다
   var INDENT = 1.2;         // 다음 줄로 넘어간 부분의 들여쓰기 (em)
   var NO = 1000000;         // MathJax 의 NOBREAK
   var C = { ORD: 0, OP: 1, BIN: 2, REL: 3, OPEN: 4, CLOSE: 5, PUNCT: 6 };
@@ -328,8 +329,9 @@
   function fit(maths) {
     var nodes = maths.filter(function (m) { return m.display && m.typesetRoot && m.typesetRoot.clientWidth; }).map(function (m) { return m.typesetRoot; });
     var over = function (e) { return e.scrollWidth - e.clientWidth > 1; };
+    var limit = document.body.classList.contains('physics-note') ? NOTE_SCALE : MIN_SCALE;
     nodes = nodes.filter(over).map(function (e) { return { e: e, size: parseFloat(e.style.fontSize) || 100, r: e.clientWidth / e.scrollWidth }; });
-    nodes.forEach(function (x) { if (x.r >= MIN_SCALE) x.e.style.fontSize = (x.size * (x.r * 0.995)).toFixed(1) + '%'; });
+    nodes.forEach(function (x) { if (x.r >= limit) x.e.style.fontSize = (x.size * (x.r * 0.995)).toFixed(1) + '%'; });
     nodes.filter(function (x) { return over(x.e); }).forEach(function (x) { x.e.style.fontSize = x.size + '%'; });
   }
 

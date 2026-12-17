@@ -17,12 +17,14 @@ wave function(파동함수) $\Psi$ 는 복소함수이므로, 양자역학 1장�
 > **이 문서의 참고 자료**
 > - 주교재 Griffiths, *Introduction to Quantum Mechanics* 3판 §1.2 p.4 각주 3 ($\lvert\Psi\rvert^2 = \Psi^\ast\Psi$), §2.1 p.26 각주 3 (Euler 공식)
 > - 수학 Boas 3판 Ch.2 복소수 (p.46~) / 더 깊게 → Arfken 7판 §1.8 (p.53)
+{: .note-src}
 
 ---
 
 ## 복소수의 켤레와 크기 ★★★
 
 > **참고 자료** — Griffiths §1.2 p.4 각주 3 / Boas 3판 Ch.2 §3–5 (p.47~55) / Arfken 7판 §1.8 (p.53~55)
+{: .note-src}
 
 wave function의 값은 복소수인데, 확률밀도 $\lvert\Psi\rvert^2$ 은 어떻게 실수가 될까? 복소수에 그 켤레를 곱하면 언제나 실수가 된다.
 
@@ -31,6 +33,7 @@ wave function의 값은 복소수인데, 확률밀도 $\lvert\Psi\rvert^2$ 은 �
 허수 단위 $i$ 는 $i^2 = -1$ 을 만족하는 수이다.
 
 > 두 실수 $a$, $b$ 를 사용하여 $z = a + ib$ 로 나타내는 수를 **복소수**라고 한다. 이때 $a$ 를 실수부, $b$ 를 허수부라 하고, 각각 $\text{Re}\,z = a$, $\text{Im}\,z = b$ 로 쓴다.
+{: .note-stmt}
 
 여기서 허수부는 $i$ 를 뺀 실수 $b$ 를 뜻한다. 복소수 $z = a + ib$ 는 평면 위의 점 $(a, b)$ 로 나타낼 수 있는데, 가로축을 실수축, 세로축을 허수축으로 잡은 이 평면을 복소평면이라고 한다(그림 1).
 
@@ -73,6 +76,7 @@ $$(a + ib)(c + id) = ac + iad + ibc + i^2bd = (ac - bd) + i(ad + bc)$$
 $\Psi$ 의 값은 점마다 복소수이므로, 여기서 실수 $\lvert\Psi\rvert^2$ 을 얻으려면 켤레와 크기가 필요하다. 두 가지의 정의는 아래와 같다.
 
 > $z = a + ib$ 에서 $i$ 를 $-i$ 로 바꾼 $z^\ast = a - ib$ 를 $z$ 의 **복소켤레**라고 한다. 줄여서 켤레라고도 하고, 별표를 붙여 나타낸다. 그리고 $\lvert z\rvert = \sqrt{a^2 + b^2}$ 을 $z$ 의 **크기** 또는 절댓값이라고 한다.
+{: .note-stmt}
 
 복소평면에서 켤레는 실수축에 대한 거울상이다(그림 1). 따라서 켤레를 두 번 취하면 처음의 $z$ 로 돌아온다. 크기는 원점에서 점 $(a, b)$ 까지의 거리이다. 크기의 제곱은 $z$ 와 켤레의 곱으로 쓸 수 있다.
 
@@ -128,12 +132,14 @@ $$\left(\frac{\partial\Psi}{\partial t}\right)^* = \frac{\partial u}{\partial t}
 *어디서 쓰이나* — $\lvert\Psi\rvert^2$ 을 확률밀도로 보는 statistical interpretation(통계적 해석)은 02편 「Born의 답 — statistical interpretation」에서 살펴본다. 05편 「Normalization은 시간이 지나도 유지된다」 3단계에서는 Schrödinger equation의 켤레를 취한다. 06편 「Probability current」에서는 $\text{Im}$ 식을 써서 probability current(확률 흐름)가 실수임을 확인하고, 07편 「Expectation value를 계산하는 처방」에서는 expectation value(기댓값)를 $\int\Psi^\ast(\cdots)\Psi\,dx$ 로 계산한다.
 
 > **더 공부하려면** — 복소평면과 표기는 Boas 3판 Ch.2 §3–4 (p.47~50), 켤레·절댓값·나눗셈 계산은 §5 (p.51~53)를 보면 된다. 조금 더 엄밀한 설명은 Arfken 7판 §1.8 (p.53~55)에 있다.
+{: .note-src}
 
 ---
 
 ## Euler 공식 ★★
 
 > **참고 자료** — Griffiths §2.1 p.26 각주 3 / Boas 3판 Ch.2 §8 (p.60), §9 (p.61), §11 (p.67) / Arfken 7판 §1.8 (p.55)
+{: .note-src}
 
 01편 「예제 1.A Plane wave로 보는 operator와 postulate ③」에는 plane wave(평면파) $e^{i(kx - \omega t)}$ 가 나오고, 05편 Problem 1.5에는 $e^{-i\omega t}$ 가 나온다. 2장부터는 거의 모든 wave function에 이와 같은 복소 지수함수가 들어 있다. 그렇다면 지수에 $i$ 가 들어 있는 함수는 어떻게 계산할까?
 
@@ -221,12 +227,14 @@ $$\lvert f(x)\,e^{-i\omega t}\rvert^2 = \big(f(x)\,e^{-i\omega t}\big)^*\big(f(x
 *어디서 쓰이나* — 01편 「예제 1.A Plane wave로 보는 operator와 postulate ③」의 plane wave, 05편 Problem 1.5와 06편 Problem 1.14의 시간 인자, 08편 「Plane wave를 더해 wave packet 만들기」에서 사용한다. 2장의 11편에서 stationary state(정상상태)를 다룰 때에도 계속 나온다.
 
 > **더 공부하려면** — 복소 지수함수를 급수로 정의하는 방법과 일반 지수법칙 $e^{z_1}e^{z_2} = e^{z_1 + z_2}$ 는 Boas 3판 Ch.2 §8 (p.60, 식 8.2), Euler 공식은 §9 (p.61), $\cos$·$\sin$ 을 지수함수로 쓰는 방법은 §11 (p.67)에 있다. 급수를 다시 묶어도 되는 이유(절대수렴)는 Arfken 7판 §1.8 (p.55)을 보면 된다.
+{: .note-src}
 
 ---
 
 ## Phase ★★
 
 > **참고 자료** — Griffiths Prob 1.8 (p.18), Prob 2.6 (p.38) / Boas 3판 Ch.2 §4 (p.49~50) / Arfken 7판 §1.8 (p.56~58)
+{: .note-src}
 
 $e^{i\theta}$ 는 반지름이 1 인 원 위의 점이므로, 여기에 크기를 곱하면 0 이 아닌 모든 복소수를 나타낼 수 있다. 이때 각 $\theta$ 에 해당하는 것을 phase(위상)라고 한다. 두 wave function을 더할 때 생기는 간섭은 이 phase의 차이에서 나온다.
 
@@ -235,6 +243,7 @@ $e^{i\theta}$ 는 반지름이 1 인 원 위의 점이므로, 여기에 크기�
 복소평면의 점은 원점까지의 거리 $\lvert z\rvert$ 와 실수축에서 잰 각 $\varphi$ 로도 정할 수 있다(그림 3 (가)). 이때 $a = \lvert z\rvert\cos\varphi$, $b = \lvert z\rvert\sin\varphi$ 이므로, Euler 공식을 사용하면 $z = \lvert z\rvert(\cos\varphi + i\sin\varphi) = \lvert z\rvert e^{i\varphi}$ 로 쓸 수 있다.
 
 > 0 이 아닌 복소수를 $z = \lvert z\rvert\,e^{i\varphi}$ ($\varphi$ 는 실수)로 나타낸 것을 극형식이라 하고, 이때의 각 $\varphi$ 를 $z$ 의 **phase**라고 한다. 편각이라고도 한다.
+{: .note-stmt}
 
 $e^{2\pi i} = 1$ 이므로 $\varphi$ 와 $\varphi + 2\pi$ 는 같은 점을 나타낸다. 한편 $z = 0$ 은 원점이므로 각을 정할 수 없고, 따라서 phase도 없다. 즉, 극형식과 phase는 $z \ne 0$ 일 때만 사용한다.
 
@@ -291,6 +300,7 @@ $$z_1z_2 = \lvert z_1\rvert\lvert z_2\rvert\,e^{i(\varphi_1 + \varphi_2)}$$
 wave function도 $\Psi \ne 0$ 인 점마다 $\Psi(x,t) = \lvert\Psi(x,t)\rvert\,e^{i\varphi(x,t)}$ 로 쓸 수 있다. 그런데 확률밀도 $\lvert\Psi\rvert^2$ 에는 크기만 들어 있다. 그렇다면 phase에는 물리적 의미가 없는 것일까? 이 물음의 답은 다음 두 종류의 phase에서 서로 다르다.
 
 > wave function 전체에 곱한, $x$ 와 상관없는 phase 인자 $e^{i\alpha}$ 를 **global phase(전체 위상)** 라고 한다. 두 wave function을 더할 때 두 항의 phase 차이를 **relative phase(상대 위상)** 라고 한다.
+{: .note-stmt}
 
 global phase를 곱하면 $\lvert e^{i\alpha}\Psi\rvert^2 = e^{-i\alpha}e^{i\alpha}\Psi^\ast\Psi = \lvert\Psi\rvert^2$ 이므로 확률밀도는 변하지 않는다. expectation value $\int\Psi^\ast(\cdots)\Psi\,dx$ 도 변하지 않는다(07편 「Expectation value를 계산하는 처방」). 1장에서 쓰는 operator(연산자) $\hat x$, $\hat p$, $\hat H$ 는 모두 $x$ 의 함수를 곱하거나 $x$ 로 미분하는 것으로 만들어진다. 따라서 상수 $e^{i\alpha}$ 는 operator를 적용해도 그대로 남고, 앞에 있는 $e^{-i\alpha}$ 와 곱해져 지워진다. 즉, 어떤 expectation value를 계산해도 $e^{i\alpha}\Psi$ 와 $\Psi$ 를 구별할 수 없으므로, 둘은 같은 물리적 상태를 나타낸다. 이 내용은 01편 「Global phase는 물리를 바꾸지 않는다」에서도 다루고, 일반적인 증명은 3장의 21편 「Generalized statistical interpretation」에서 살펴본다.
 
@@ -379,12 +389,14 @@ $$\lvert g\rvert^2 = \lvert e^{i\beta}\rvert^2\,\lvert f\rvert^2 = 2 + 2\cos(2kx
 *어디서 쓰이나* — 05편 「Normalization 조건」의 참고 상자에서는 normalization(정규화)으로 정해지지 않는 normalization constant(정규화 상수)의 phase를 다룬다. 06편 문제 1.E에서는 wave function을 크기와 phase로 쓰고, 07편 예제 1.C에서는 phase와 운동량의 관계를 살펴본다. 07편 Problem 1.8에서는 퍼텐셜에 상수를 더하면 $x$ 와 상관없는 phase 인자가 붙는다는 것을, 12편 Problem 2.6에서는 relative phase를 바꾸면 $\langle x\rangle$ 가 달라진다는 것을 확인한다.
 
 > **더 공부하려면** — 극형식과 편각은 Boas 3판 Ch.2 §4 (p.49~50), 극형식의 곱셈은 §5 (p.51~53)를 보면 된다. 더 깊은 내용은 Arfken 7판 §1.8 "Polar Representation" (p.56~58)에 있다.
+{: .note-src}
 
 ---
 
 ## 복소 지수의 미분 ★★
 
 > **참고 자료** — Boas 3판 Ch.2 §8 (p.60~61) / Arfken 7판 §1.8 (p.55, 급수 정의)
+{: .note-src}
 
 $c$ 가 실수일 때 $\frac{d}{du}e^{cu} = c\,e^{cu}$ 라는 것은 이미 알고 있다. 그렇다면 $c$ 가 복소수일 때에도 이 규칙을 그대로 쓸 수 있을까? 복소함수를 실수부와 허수부로 나누어 미분하면 이 규칙이 그대로 성립함을 증명할 수 있다. 여기서 $u$ 는 $x$ 나 $t$ 와 같은 실수 변수이다.
 
@@ -525,6 +537,7 @@ $$\int_{-\pi}^{\pi}e^{inx}\,dx = \begin{cases}2\pi & (n = 0)\\ 0 & (n \ne 0)\end
 *어디서 쓰이나* — 01편 「예제 1.A Plane wave로 보는 operator와 postulate ③」, 05편 Problem 1.5, 06편 문제 1.E, 07편 예제 1.C, 08편 「Plane wave를 더해 wave packet 만들기」에서 사용한다.
 
 > **더 공부하려면** — 급수를 항마다 미분하여 $(d/dz)e^z = e^z$ 를 확인하는 과정은 Boas 3판 Ch.2 §8 (p.60~61)에 있다. 복소 변수 $z$ 로 미분하는 것(해석함수)은 Boas Ch.14에서 다루는데, 이 노트에서는 필요하지 않다.
+{: .note-src}
 
 ---
 

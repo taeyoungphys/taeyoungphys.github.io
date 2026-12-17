@@ -21,12 +21,14 @@ order: 1
 > **이 문서의 참고 자료**
 > - 주교재 Griffiths, *Introduction to Electrodynamics* 4판 Ch.1 (p.1~58), 부록 A (p.575)
 > - 수학 Boas 3판 Ch.6 벡터 해석 (p.276) / 더 깊게 → Arfken 7판 Ch.3
+{: .note-src}
 
 ---
 
 ## 0A.1 벡터 대수와 분리 벡터 ★★
 
 > **참고 자료** — Griffiths §1.1 (p.1), 분리 벡터는 §1.1.4 (p.8) / Boas Ch.6 §2~3 (p.276)
+{: .note-src}
 
 ### 내적과 외적
 
@@ -166,6 +168,7 @@ $$\bbox[6px, border: 2px solid #ff6b6b]{\mathbf{A} \times (\mathbf{B} \times \ma
 > **분리 벡터 (separation vector)** — 원천점에서 장점으로 가는 벡터.
 >
 > $$𝓻 \equiv \mathbf{r} - \mathbf{r}'$$
+{: .note-stmt}
 
 "장점"은 장(場)을 재는 점이라는 뜻이다. 관측점이라고 부르는 책도 있다.
 
@@ -295,6 +298,7 @@ $x, y$ 성분도 문자만 돌려 쓰면 똑같이 0이다. 단, 이 계산은 $
 ## 0A.2 gradient — 가장 가파른 방향 ★★★
 
 > **참고 자료** — Griffiths §1.2.2 (p.13) / Boas Ch.6 §6 (p.290)
+{: .note-src}
 
 스칼라 함수 $T(x,y,z)$ 에 대해
 
@@ -379,6 +383,7 @@ $$\nabla r = \frac{x\hat{x} + y\hat{y} + z\hat{z}}{r} = \frac{\mathbf{r}}{r} = \
 ## 0A.3 divergence — 퍼져 나가는 정도 ★★★
 
 > **참고 자료** — Griffiths §1.2.4 (p.17) / Boas Ch.6 §10 (p.314)
+{: .note-src}
 
 $$\nabla \cdot \mathbf{v} = \frac{\partial v_x}{\partial x} + \frac{\partial v_y}{\partial y} + \frac{\partial v_z}{\partial z}$$
 
@@ -475,6 +480,7 @@ $$\nabla \cdot \mathbf{v} = \frac{\partial x}{\partial x} + \frac{\partial y}{\p
 ## 0A.4 curl — 도는 정도 ★★★
 
 > **참고 자료** — Griffiths §1.2.5 (p.18) / Boas Ch.6 §11 (p.324)
+{: .note-src}
 
 $$\nabla \times \mathbf{v} = \begin{vmatrix} \hat{x} & \hat{y} & \hat{z} \\ \partial_x & \partial_y & \partial_z \\ v_x & v_y & v_z \end{vmatrix}$$
 
@@ -575,6 +581,7 @@ $$\nabla \times \mathbf{v} = \left(\frac{\partial v_y}{\partial x} - \frac{\part
 ## 0A.5 곱 규칙 ★★★
 
 > **참고 자료** — Griffiths §1.2.6 (p.20)
+{: .note-src}
 
 여섯 개가 있다. 전부 외울 필요는 없다. **실제로 쓰는 것은 셋**이다.
 
@@ -608,6 +615,7 @@ $$\nabla\times(\mathbf{A}\times\mathbf{B}) = (\mathbf{B}\cdot\nabla)\mathbf{A} -
 ## 0A.6 2계 미분 ★★★
 
 > **참고 자료** — Griffiths §1.2.7 (p.22)
+{: .note-src}
 
 $\nabla$ 를 두 번 적용하면 다섯 가지 조합이 나오는데, **그중 둘은 항상 0이고 하나는 다른 둘로 쪼개진다.** 전자기학 2에서 쓰는 것은 정확히 이 세 개다.
 
@@ -713,6 +721,7 @@ $$\nabla\times(\nabla\times\mathbf{E}) = \nabla(\underbrace{\nabla\cdot\mathbf{E
 ## 0A.7 선적분·면적분·부피적분 ★★
 
 > **참고 자료** — Griffiths §1.3.1 (p.24) / Boas Ch.5 (p.241), Ch.6 §8 (p.299)
+{: .note-src}
 
 $$\int_a^b \mathbf{v}\cdot d\mathbf{l}, \qquad \int_S \mathbf{v}\cdot d\mathbf{a}, \qquad \int_V T\,d\tau$$
 
@@ -787,6 +796,7 @@ $$\int_a^b \mathbf{v}\cdot d\mathbf{l}, \qquad \int_S \mathbf{v}\cdot d\mathbf{a
 ## 0A.8 세 가지 기본 정리 ★★★
 
 > **참고 자료** — Griffiths §1.3.2~1.3.5 (p.29~34) / Boas Ch.6 §9 Green 정리 (p.309), §10 (p.314), §11 (p.324) / 더 깊게 → Arfken 7판 §3.8 (p.164)
+{: .note-src}
 
 gradient 정리, 발산 정리, Stokes 정리는 따로 외울 세 개가 아니다. **전부 미적분학의 기본정리 하나에서 나온다.** 이 절에서는 그 길을 실제로 따라간다. 길은 이렇다.
 
@@ -1238,6 +1248,7 @@ $$\int_V f(\nabla\cdot\mathbf{A})\,d\tau = -\int_V \mathbf{A}\cdot(\nabla f)\,d\
 ## 0A.9 곡선좌표 — 원통좌표와 구면좌표 ★★★
 
 > **참고 자료** — Griffiths §1.4 (p.38), 부록 A 곡선좌표의 벡터 미적분 (p.575) / Boas Ch.5 §4 Jacobian (p.258), Ch.10 §8~9 곡선좌표 (p.521, 525) / 더 깊게 → Arfken 7판 §3.10 (p.182)
+{: .note-src}
 
 대칭성이 있는 문제에서는 직교좌표를 쓰면 손해다. 전자기학 2에서는 구면(쌍극자, 구) 또는 원통(도선, 솔레노이드, 동축 케이블, 도파관)이 거의 전부다.
 
@@ -1356,6 +1367,7 @@ $$J \equiv \frac{\partial(x, y, z)}{\partial(u_1, u_2, u_3)} = \begin{vmatrix} \
 > $$h_i \equiv \left\lvert\frac{\partial\mathbf{r}}{\partial u_i}\right\rvert, \qquad \hat{u}_i \equiv \frac{1}{h_i}\frac{\partial\mathbf{r}}{\partial u_i}$$
 >
 > $h_i$ 를 **scale factor (척도 인자)** 라 한다. $u_i$ 를 $du_i$ 만큼 바꿨을 때 실제로 움직인 거리가 $h_i\,du_i$ 다.
+{: .note-stmt}
 
 $\hat{u}_1, \hat{u}_2, \hat{u}_3$ 는 서로 수직인 단위벡터이고, $\hat{u}_1\times\hat{u}_2 = \hat{u}_3$ 이 되도록 번호를 붙인다(오른손 순서). 그러면 모든 것이 $h_i$ 로 쓰인다.
 
@@ -1701,6 +1713,7 @@ $$V = \int d\tau = \int_0^R\!\!\int_0^\pi\!\!\int_0^{2\pi} r^2\sin\theta\,d\phi\
 ## 0A.10 Dirac 델타 함수 ★★★
 
 > **참고 자료** — Griffiths §1.5 (p.45) / Boas Ch.8 §11 (p.449) / 더 깊게 → Arfken 7판 §1.11 (p.75)
+{: .note-src}
 
 점전하처럼 **한 점에 모두 모여 있는 양**을 밀도로 쓰려면 보통 함수로는 안 된다. 그 자리에서 무한대이고 다른 곳에서는 0인데 적분하면 유한해야 하기 때문이다. 이런 대상을 다루는 규칙을 세우고, 그 규칙으로 §1에서 미뤄 둔 $\nabla\cdot(\hat{𝓻}/𝓇^2)$ 를 계산하는 것이 이 절의 목표다.
 
@@ -1709,6 +1722,7 @@ $$V = \int d\tau = \int_0^R\!\!\int_0^\pi\!\!\int_0^{2\pi} r^2\sin\theta\,d\phi\
 > 다음 두 조건을 만족하는 대상을 **Dirac delta function(디랙 델타 함수)** $\delta(x)$ 라 한다.
 >
 > $$\delta(x) = \begin{cases} 0, & x \ne 0 \\ \infty, & x = 0 \end{cases}, \qquad \int_{-\infty}^{\infty}\delta(x)\,dx = 1$$
+{: .note-stmt}
 
 적분한 값 1에는 단위가 없다. 그래서 $\delta(x)$ 의 단위는 $dx$ 의 단위의 역수다. $x$ 가 길이이면 $\delta(x)$ 의 단위는 $\text{m}^{-1}$ 이다.
 
@@ -1765,6 +1779,7 @@ $s$ 적분은 $t = s^2$ 으로 치환한다. $dt = 2s\,ds$ 이므로 $\frac{1}{2
 </figure></div>
 
 > **더 공부하려면** — 델타 함수를 함수열의 극한으로 보는 방법과 다른 함수열의 예는 Boas 3판 Ch.8 §11 (p.449), 함수열로 세우는 엄밀한 정의는 Arfken 7판 §1.11 (p.75).
+{: .note-src}
 
 ### 골라내기
 
@@ -1803,6 +1818,7 @@ $$\int_{-1}^{4}(x^3 - 2x)\,\delta(x-2)\,dx$$
 > $$\int_{-\infty}^{\infty} f(x)\,D_1(x)\,dx = \int_{-\infty}^{\infty} f(x)\,D_2(x)\,dx$$
 >
 > 를 만족하면 $D_1(x) = D_2(x)$ 라고 쓴다.
+{: .note-stmt}
 
 "모든"이 핵심이다. $D_1$ 과 $D_2$ 가 어떤 점 $x_0$ 근처에서 다르다고 해 보자. $x_0$ 에만 뾰족하게 솟은 $f$ 를 골라 넣으면 두 적분이 달라진다. 그러니 모든 $f$ 에 대해 적분이 같다면 둘을 같은 것으로 보아도 된다. 앞의 $f(x)\delta(x-a) = f(a)\delta(x-a)$ 도 이런 뜻의 등식이다.
 
@@ -1970,6 +1986,7 @@ $$\bbox[6px, border: 2px solid #ff6b6b]{\nabla^2\left(\frac{1}{𝓇}\right) = -4
 ## 0A.11 Helmholtz 정리와 퍼텐셜 ★★
 
 > **참고 자료** — Griffiths §1.6 (p.52), 증명은 부록 B (p.582) / Boas Ch.6 §8 보존장과 퍼텐셜 (p.302) / 더 깊게 → Arfken 7판 §3.9 (p.170)
+{: .note-src}
 
 §6에서 "curl이 0이면 어떤 스칼라의 gradient로, divergence가 0이면 어떤 벡터의 curl로 쓸 수 있다"고 했다. 이 문장의 근거를 끝까지 세우는 것이 이 절의 목표다. 필요한 도구는 이미 다 있다. 핵심은 §10의 $\nabla^2(1/𝓇) = -4\pi\delta^3(𝓻)$ 하나다.
 
@@ -1992,6 +2009,7 @@ $$\nabla\cdot\mathbf{F} = D(\mathbf{r}), \qquad \nabla\times\mathbf{F} = \mathbf
 > $$U(\mathbf{r}) = \frac{1}{4\pi}\int\frac{D(\mathbf{r}')}{𝓇}\,d\tau', \qquad \mathbf{W}(\mathbf{r}) = \frac{1}{4\pi}\int\frac{\mathbf{C}(\mathbf{r}')}{𝓇}\,d\tau'$$
 >
 > 적분은 전 공간에서 하고, $𝓇 = \lvert\mathbf{r}-\mathbf{r}'\rvert$ 이다.
+{: .note-stmt}
 
 $U$ 와 $\mathbf{W}$ 는 원천 $D$, $\mathbf{C}$ 를 거리 $𝓇$ 로 나눠 더한 것이다. 전자기학 1의 Coulomb 퍼텐셜 $V = \frac{1}{4\pi\epsilon_0}\int\rho/𝓇\,d\tau'$ 와 똑같은 꼴이다. 증명은 두 단계다. 이 $\mathbf{F}$ 가 정말 발산 $D$, 회전 $\mathbf{C}$ 를 갖는지(존재), 그리고 다른 답은 없는지(유일성).
 
