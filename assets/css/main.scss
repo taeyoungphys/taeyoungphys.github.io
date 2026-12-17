@@ -61,6 +61,50 @@ mjx-container mjx-assistive-mml {
   height: 1px !important;
 }
 
+/* MathJax 4 의 줄 간격과 위아래 여백을 3판과 같게 둔다 */
+mjx-container[jax="CHTML"] {
+  line-height: 0;
+}
+
+/* 글 폭보다 길어서 줄을 바꿀 수 있게 한 문장 속 수식 (data-wrap 은 mathjax-setup.js 가 붙인다) */
+mjx-container[jax="CHTML"][data-wrap] {
+  line-height: inherit;
+}
+
+/* 좌우 여백 2px 은 MathJax 가 수식 폭을 계산할 때 쓰는 값이다. 늘리면 꽉 찬 식이 몇 px 넘친다 */
+mjx-container[jax="CHTML"][display="true"] {
+  margin: 1em 0;
+  padding: 0.15em 2px;
+}
+
+/* 여러 줄로 나눈 식은 왼쪽을 맞춘 덩어리째 가운데에 둔다 */
+mjx-container[jax="CHTML"][display="true"] > mjx-math > mjx-linestack {
+  width: auto;
+  max-width: 100%;
+}
+
+/* 식 번호가 같은 줄에 못 들어가면 식 아래 오른쪽에 둔다 (data-tag 는 mathjax-setup.js 가 붙인다) */
+mjx-container[jax="CHTML"][data-tag="below"] {
+  mjx-labels {
+    position: static;
+    display: block;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin-top: 0.25em;
+    text-align: right;
+  }
+  mjx-labels > mjx-itable {
+    position: static;
+    display: inline-table;
+  }
+  mjx-labels mjx-mtr {
+    height: auto !important;
+  }
+  mjx-labels mjx-tstrut {
+    display: none;
+  }
+}
+
 /* 표 스타일 */
 table {
   margin-left: auto !important;
@@ -523,6 +567,10 @@ details.lang-switcher[open] .lang-switcher__caret {
     padding: 0;
     background: none;
     border: 0;
+    /* 테마는 그림을 가로로 늘어놓는다(flex). 본문이 넓어지면 설명글이
+       그림 옆으로 올라가므로 언제나 그림 아래에 둔다 */
+    flex-direction: column;
+    flex-wrap: nowrap;
   }
 
   svg {
@@ -630,7 +678,47 @@ details.lang-switcher[open] .lang-switcher__caret {
   color: inherit !important;
 }
 
-/* 강조 박스를 친 수식이 모바일에서 잘리지 않도록 좌우 여백 확보 */
-mjx-container[display="true"] {
-  padding: 0.15em 0.2em;
+/* 안내 상자: 테마 값(0.75em)은 본문보다 너무 작다.
+   글 끝의 "이전 · 다음"에 쓰는 .notice--primary 는 작은 글씨 그대로 둔다 */
+.notice,
+.notice--info,
+.notice--warning,
+.notice--success,
+.notice--danger { font-size: 0.95em !important; }
+
+/* ============================================================
+   큰 모니터 (너비 1440px 이상)
+   - 테마는 전체 폭을 1280px 로 묶어 본문이 652px 에서 멈춘다.
+     화면이 넓어질 때 본문 폭과 글씨를 함께 키운다.
+       화면 1440 → 본문 약 844px, 글씨 16px
+       화면 1920 → 본문 약 922px, 글씨 17px
+       화면 2560 → 본문 약 1158px, 글씨 19px
+   - 왼쪽 칸은 300px → 224px, 오른쪽 목차 칸은 테마의 300px 그대로
+   ============================================================ */
+@mixin wide-screen($width, $font) {
+  html { font-size: $font; }
+
+  #main,
+  .masthead__inner-wrap,
+  .breadcrumbs,
+  .search-content__inner-wrap,
+  .page__hero--overlay .wrapper,
+  .page__footer footer { max-width: $width; }
 }
+
+@media (min-width: 90em) {
+  @include wide-screen(1400px, 16px);
+
+  .sidebar { width: 210px; }
+  .page,
+  .page__related,
+  .archive,
+  .breadcrumbs ol { width: calc(100% - 224px); }
+}
+/* 목차 오른쪽 끝이 화면에 고정된 언어 버튼·친구 배너 밑으로 들어가지 않게
+   겹치는 만큼만 목차를 좁힌다 (1440px 에서 60px, 1560px 부터 0) */
+@media (min-width: 90em) and (max-width: 97.5em) {
+  .sidebar__right { padding-inline-end: calc(780px - 50vw); }
+}
+@media (min-width: 110em) { @include wide-screen(1480px, 17px); }
+@media (min-width: 140em) { @include wide-screen(1720px, 19px); }
