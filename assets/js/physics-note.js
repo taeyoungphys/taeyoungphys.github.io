@@ -69,7 +69,7 @@
      창은 <dialog> 라서 Esc 로 닫히고, 떠 있는 동안 키보드 초점이 창 안에 머문다 */
   function zoomFigures(body) {
     if (!window.HTMLDialogElement || !window.ResizeObserver) return;
-    var box, opener, at;
+    var box, shown, letGo = function () {};                    // shown: 띄운 그림과 그때의 자리
 
     function fullWidth(pic) {
       return parseFloat(pic.style.maxWidth) ||
@@ -106,16 +106,49 @@
       box.addEventListener('close', function () {
         if (box.open) return;                                  // 닫자마자 다시 열었다. 이 알림은 앞의 창의 것이다
         box.lastChild.textContent = '';
-        if (Math.abs(window.scrollY - at) > 1) window.scrollTo({ top: at, behavior: 'instant' });
-        opener.focus({ preventScroll: true });
+        hold(shown);
+        // 화면을 돌려 그림이 원래 크기가 되면 단추가 없다. 그때는 그림에 초점을 준다
+        var r = shown.btn.getBoundingClientRect();
+        if (r.height && r.top >= 0 && r.bottom <= window.innerHeight) shown.btn.focus({ preventScroll: true });
+        else focusFigure(shown.pic);
       });
+    }
+
+    function focusFigure(pic) {
+      pic.parentNode.tabIndex = -1;
+      pic.parentNode.focus({ preventScroll: true });
+    }
+
+    // 그림을 창을 열기 전의 자리에 둔다. 창을 연 동안 화면이 바뀌었으면 그림과 단추가 화면 안에 들어오게 옮긴다.
+    // 스크롤 값은 쓰지 않는다. 폭이 바뀌면 식이 다시 나뉘어 그림 위의 글 길이가 달라진다
+    function place(s) {
+      var r = s.pic.getBoundingClientRect(), b = s.btn.getBoundingClientRect(), to = s.top;
+      if (!r.height) return;
+      if (window.innerWidth !== s.width) to = Math.max(20, Math.min(to, window.innerHeight - 20 - ((b.height ? b.bottom : r.bottom) - r.top)));
+      if (Math.abs(r.top - to) > 1) window.scrollBy({ top: r.top - to, behavior: 'instant' });
+    }
+
+    // 식은 화면이 바뀌고 조금 뒤에 다시 나뉜다. 글의 길이가 변하는 동안 그림을 붙잡아 두고, 독자가 움직이면 놓는다
+    function hold(s) {
+      var ro = new ResizeObserver(function () { place(s); }), input = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+      letGo();
+      letGo = function () {
+        ro.disconnect();
+        clearTimeout(timer);
+        input.forEach(function (n) { window.removeEventListener(n, letGo, true); });
+        letGo = function () {};
+      };
+      var timer = setTimeout(letGo, 5000);
+      input.forEach(function (n) { window.addEventListener(n, letGo, { capture: true, passive: true }); });
+      place(s);
+      ro.observe(body);
     }
 
     function open(pic, btn, e) {
       if (!box) make();
       var view = box.lastChild, r = pic.getBoundingClientRect(), x = e ? (e.clientX - r.left) / r.width : 0, y = e ? (e.clientY - r.top) / r.height : 0;
-      opener = btn;
-      at = window.scrollY;
+      letGo();
+      shown = { pic: pic, btn: btn, top: r.top, width: window.innerWidth };
       var name = pic.closest('figure') && pic.closest('figure').querySelector('figcaption b');
       box.setAttribute('aria-label', (name ? name.textContent + ' ' : '') + '크게 보기');
       view.textContent = '';                                   // 앞의 사본이 아직 남아 있으면 먼저 지운다
@@ -138,7 +171,9 @@
       var check = function () {
         var w = pic.getBoundingClientRect().width;
         if (!w) return;                                          // 접힌 글 안에서는 펼칠 때 다시 잰다
-        btn.hidden = w >= 0.95 * fullWidth(pic);
+        var small = w < 0.95 * fullWidth(pic);
+        if (!small && document.activeElement === btn) focusFigure(pic);      // 초점이 있던 단추가 사라진다
+        btn.hidden = !small;
         pic.classList.toggle('note-zoomable', !btn.hidden);
       };
       check();
