@@ -129,7 +129,7 @@ $$\left(\frac{\partial\Psi}{\partial t}\right)^* = \frac{\partial u}{\partial t}
 
 즉, 미분한 뒤에 켤레를 취한 것과 켤레를 취한 뒤에 미분한 것이 같다. $x$ 에 대한 미분과 적분에서도 마찬가지이다.
 
-*어디서 쓰이나* — $\lvert\Psi\rvert^2$ 을 확률밀도로 보는 statistical interpretation(통계적 해석)은 02편 「Born의 답 — statistical interpretation」에서 살펴본다. 05편 「Normalization은 시간이 지나도 유지된다」 3단계에서는 Schrödinger equation의 켤레를 취한다. 06편 「Probability current」에서는 $\text{Im}$ 식을 써서 probability current(확률 흐름)가 실수임을 확인하고, 07편 「Expectation value를 계산하는 처방」에서는 expectation value(기댓값)를 $\int\Psi^\ast(\cdots)\Psi\,dx$ 로 계산한다.
+*어디서 쓰이나* — $\lvert\Psi\rvert^2$ 을 확률밀도로 보는 statistical interpretation(통계적 해석)은 02편 「Born의 statistical interpretation」에서 살펴본다. 05편 「Normalization은 시간이 지나도 유지된다」 3단계에서는 Schrödinger equation의 켤레를 취한다. 06편 「Probability current」에서는 $\text{Im}$ 식을 써서 probability current(확률 흐름)가 실수임을 확인하고, 07편 「Expectation value를 계산하는 처방」에서는 expectation value(기댓값)를 $\int\Psi^\ast(\cdots)\Psi\,dx$ 로 계산한다.
 
 > **더 공부하려면** — 복소평면과 표기는 Boas 3판 Ch.2 §3–4 (p.47~50), 켤레·절댓값·나눗셈 계산은 §5 (p.51~53)를 보면 된다. 조금 더 엄밀한 설명은 Arfken 7판 §1.8 (p.53~55)에 있다.
 {: .note-src}
@@ -429,7 +429,7 @@ $\gamma + i\delta = c$ 이므로 증명이 끝난다.
 
 한 번 더 미분하면 $c$ 가 한 번 더 곱해진다. 예를 들어 $c = ik$ 이면 두 번 미분할 때 $c^2 = -k^2$ 이 곱해진다.
 
-### 기하학적 의미 — $i$ 를 곱하면 90° 돈다
+### $i$를 곱하면 90° 돈다
 
 복소평면에서 보면 이 결과의 뜻이 더 분명해진다. $i = e^{i\pi/2}$ 이므로 $i$ 를 곱하면 phase가 $\pi/2$ 늘어나고, 화살표는 90° 돈다(그림 5 (가)). 따라서 $\frac{d}{d\theta}e^{i\theta} = i\,e^{i\theta}$ 는 단위원 위의 점이 반지름에 수직인 방향, 즉 원의 접선 방향으로 움직인다는 뜻이다(그림 5 (나)). 이때 점은 원을 벗어나지 않으므로, $\lvert e^{i\theta}\rvert = 1$ 이라는 성질과도 맞는다.
 

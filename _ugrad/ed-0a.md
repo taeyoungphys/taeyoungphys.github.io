@@ -295,7 +295,7 @@ $x, y$ 성분도 문자만 돌려 쓰면 똑같이 0이다. 단, 이 계산은 $
 
 ---
 
-## 0A.2 gradient — 가장 가파른 방향 ★★★
+## 0A.2 gradient ★★★
 
 > **참고 자료** — Griffiths §1.2.2 (p.13) / Boas Ch.6 §6 (p.290)
 {: .note-src}
@@ -380,7 +380,7 @@ $$\nabla r = \frac{x\hat{x} + y\hat{y} + z\hat{z}}{r} = \frac{\mathbf{r}}{r} = \
 
 ---
 
-## 0A.3 divergence — 퍼져 나가는 정도 ★★★
+## 0A.3 divergence ★★★
 
 > **참고 자료** — Griffiths §1.2.4 (p.17) / Boas Ch.6 §10 (p.314)
 {: .note-src}
@@ -477,7 +477,7 @@ $$\nabla \cdot \mathbf{v} = \frac{\partial x}{\partial x} + \frac{\partial y}{\p
 
 ---
 
-## 0A.4 curl — 도는 정도 ★★★
+## 0A.4 curl ★★★
 
 > **참고 자료** — Griffiths §1.2.5 (p.18) / Boas Ch.6 §11 (p.324)
 {: .note-src}
@@ -899,7 +899,7 @@ $$\int_a^b f(x)\,dx = \int_a^b \frac{dF}{dx}\,dx = F(b) - F(a)$$
 - 좌변은 **영역**(구간 $[a, b]$)에서의 적분이고, 우변은 그 영역의 **경계**(점 $a$ 와 $b$)에서의 값이다.
 - 경계에는 **방향이 붙는다.** 끝점 $b$ 는 $+$, 시작점 $a$ 는 $-$ 로 들어간다.
 
-### Green 정리 — 평면에서의 기본정리
+### Green 정리
 
 $xy$ 평면의 영역 $D$ 와 그 테두리 곡선 $C$ 가 있다. $C$ 는 **반시계 방향**으로, 즉 영역을 늘 왼쪽에 두고 돈다. 두 함수 $P(x,y)$, $Q(x,y)$ 에 대해
 
@@ -2012,7 +2012,7 @@ $$\nabla\cdot\mathbf{F} = D(\mathbf{r}), \qquad \nabla\times\mathbf{F} = \mathbf
 
 $U$ 와 $\mathbf{W}$ 는 원천 $D$, $\mathbf{C}$ 를 거리 $𝓇$ 로 나눠 더한 것이다. 전자기학 1의 Coulomb 퍼텐셜 $V = \frac{1}{4\pi\epsilon_0}\int\rho/𝓇\,d\tau'$ 와 똑같은 꼴이다. 증명은 두 단계다. 이 $\mathbf{F}$ 가 정말 발산 $D$, 회전 $\mathbf{C}$ 를 갖는지(존재), 그리고 다른 답은 없는지(유일성).
 
-### 존재 — 만든 $\mathbf{F}$ 가 정말 맞는가
+### 존재
 
 **발산.** curl의 divergence는 0이므로(§6) $\mathbf{W}$ 항은 사라지고 $\nabla\cdot\mathbf{F} = -\nabla^2 U$ 다. $\nabla$ 는 장점 $\mathbf{r}$ 로 미분하는데, 적분 속에서 $\mathbf{r}$ 은 $𝓇$ 에만 들어 있다. $D(\mathbf{r}')$ 은 적분 변수 $\mathbf{r}'$ 의 함수라서 $\nabla$ 에게는 상수다. 그래서 $\nabla^2$ 를 적분 안으로 넣어 $1/𝓇$ 에만 걸 수 있다.
 
@@ -2048,7 +2048,7 @@ $$4\pi\,\nabla\cdot\mathbf{W} = \int\frac{1}{𝓇}\,(\nabla'\cdot\mathbf{C})\,d\
 **조건** — $D$ 와 $\mathbf{C}$ 가 $1/r^2$ 보다 빨리 줄어야 하는 이유는 $U$, $\mathbf{W}$ 의 적분이 수렴해야 하기 때문이다. 먼 곳에서는 $𝓇 \approx r'$ 이고 부피요소가 $d\tau' = r'^2\,dr'\,d\Omega$ ($d\Omega = \sin\theta'\,d\theta'\,d\phi'$) 이므로, 적분은 $\int^\infty X(r')\,r'\,dr'$ 꼴이 된다. 여기서 $X$ 는 $D$ 나 $\mathbf{C}$ 의 크기다. $X$ 가 $1/r'$ 처럼 줄면 피적분함수가 상수라서 발산하고, $1/r'^2$ 처럼 줄어도 $\int dr'/r' = \ln r'$ 로 발산한다. 무한 직선 도선이나 무한 평면처럼 원천 자체가 무한히 뻗은 문제는 이 조건을 어긴다. 그런 문제는 대칭성으로 따로 푼다.
 {: .notice--warning}
 
-### 유일성 — 다른 답은 없다
+### 유일성
 
 $\mathbf{F}_1$ 과 $\mathbf{F}_2$ 가 둘 다 조건을 만족한다고 하자. 차이 $\mathbf{G} = \mathbf{F}_1 - \mathbf{F}_2$ 는 다음을 만족한다.
 
@@ -2075,7 +2075,7 @@ $\lvert\mathbf{G}\rvert^2$ 은 어디서나 0 이상이다. **음이 아닌 것�
 **참고** — 위 논증은 $\phi$ 가 먼 곳에서 $1/r$ 처럼 줄어든다고 가정했다. 일반적인 경우는 "$\nabla^2\phi = 0$ 을 만족하고 경계에서의 값이 정해진 함수는 하나뿐"이라는 Laplace 방정식의 유일성 정리로 정리된다. Griffiths §3.1.5 (p.119)에서 다룬다.
 {: .notice--info}
 
-### 퍼텐셜 — 정리에서 바로 나오는 것
+### 퍼텐셜
 
 Helmholtz 정리의 식에서 $D$ 나 $\mathbf{C}$ 하나를 0으로 놓으면 퍼텐셜이 나온다.
 
