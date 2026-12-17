@@ -85,6 +85,7 @@ def check_contents(f, body):
 
 
 for f in hidden:
+    if re.match(r"sp(?:-[^/]+)?$", f.split(os.sep)[2]): continue  # 대학원 고체물리(sp, sp-*)는 check_build_sp.py 가 본다
     if not f.endswith("index.html"):
         bad.append("숨은 폴더에 다른 파일이 있다: " + f)
         continue
