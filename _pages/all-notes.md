@@ -13,9 +13,9 @@ noindex: true
 카드를 누르면 그 과목의 목차로, 아래 목록에서 제목을 누르면 바로 그 글로 갑니다.
 
 {% assign docs = site.ugrad | concat: site.grad | sort: "order" %}
-{% assign subjects = "전자기학 2|양자역학 1|대학원 양자역학" | split: "|" %}
-{% assign scopes = "Griffiths 5 ~ 9장 (8장은 8.1절)|Griffiths 1 ~ 3장|Sakurai 1.1절 ~ 3.6절" | split: "|" %}
-{% assign links = "/u/q1tedws01c/ed/|/u/q1tedws01c/qm/|/g/lphr6svo0euh/" | split: "|" %}
+{% assign subjects = "전자기학 2|양자역학 1|대학원 양자역학|대학원 고체물리" | split: "|" %}
+{% assign scopes = "Griffiths 5 ~ 9장 (8장은 8.1절)|Griffiths 1 ~ 3장|Sakurai 1.1절 ~ 3.6절|Kittel 1장 ~ 9장" | split: "|" %}
+{% assign links = "/u/q1tedws01c/ed/|/u/q1tedws01c/qm/|/g/lphr6svo0euh/|/g/lphr6svo0euh/sp/" | split: "|" %}
 
 <div class="ugrad-pick">
 {%- for s in subjects %}
