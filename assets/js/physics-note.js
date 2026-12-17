@@ -9,6 +9,7 @@
     if (!body) return;
     keepStars(body);
     keepBrackets(body);
+    zoomFigures(body);
   }
 
   function textNodes(root, skip) {
@@ -50,6 +51,86 @@
       if (!out) return;
       out.appendChild(document.createTextNode(s.slice(at)));
       n.parentNode.replaceChild(out, n);
+    });
+  }
+
+  /* ── 2-나. 원래보다 작게 보이는 그림을 누르면 원래 크기로 띄운다 ──
+     원래 크기는 그림에 적힌 max-width 이다(없으면 viewBox 나 파일의 폭). 그보다 5% 넘게 줄었을 때만 단추가 나온다.
+     창은 <dialog> 라서 Esc 로 닫히고, 떠 있는 동안 키보드 초점이 창 안에 머문다 */
+  function zoomFigures(body) {
+    if (!window.HTMLDialogElement || !window.ResizeObserver) return;
+    var box, opener, at;
+
+    function fullWidth(pic) {
+      return parseFloat(pic.style.maxWidth) ||
+             (pic.viewBox && pic.viewBox.baseVal ? pic.viewBox.baseVal.width : pic.naturalWidth) || 0;
+    }
+
+    // SVG 의 id 는 글 전체에서 하나뿐이어야 한다. 사본의 id 와 그것을 가리키는 곳을 함께 바꾼다
+    function copy(pic) {
+      var c = pic.cloneNode(true), ids = {};
+      c.removeAttribute('class');
+      [c].concat(Array.from(c.querySelectorAll('*'))).forEach(function (e) {
+        if (e.id) { ids[e.id] = 'zoom-' + e.id; e.id = ids[e.id]; }
+      });
+      [c].concat(Array.from(c.querySelectorAll('*'))).forEach(function (e) {
+        Array.from(e.attributes).forEach(function (a) {
+          var v = a.value.replace(/url\((["']?)#([^"')]+)\1\)/g, function (all, q, id) { return ids[id] ? 'url(#' + ids[id] + ')' : all; });
+          if (/(^|:)href$/.test(a.name) && v.charAt(0) === '#' && ids[v.slice(1)]) v = '#' + ids[v.slice(1)];
+          if (v !== a.value) a.value = v;
+        });
+      });
+      c.style.width = c.style.maxWidth = fullWidth(pic) + 'px';
+      if (c.loading) c.loading = 'eager';
+      return c;
+    }
+
+    function make() {
+      box = document.createElement('dialog');
+      box.className = 'note-zoom';
+      box.innerHTML = '<button type="button" class="note-zoom__close" aria-label="닫기">✕</button><div class="note-zoom__view" tabindex="0"></div>';
+      document.body.appendChild(box);
+      box.addEventListener('click', function (e) {              // 닫기 단추와 그림 바깥
+        if (!e.target.closest('svg, img')) box.close();
+      });
+      box.addEventListener('close', function () {
+        box.lastChild.textContent = '';
+        if (Math.abs(window.scrollY - at) > 1) window.scrollTo({ top: at, behavior: 'instant' });
+        opener.focus({ preventScroll: true });
+      });
+    }
+
+    function open(pic, btn, e) {
+      if (!box) make();
+      var view = box.lastChild, r = pic.getBoundingClientRect(), x = e ? (e.clientX - r.left) / r.width : 0, y = e ? (e.clientY - r.top) / r.height : 0;
+      opener = btn;
+      at = window.scrollY;
+      var name = pic.closest('figure') && pic.closest('figure').querySelector('figcaption b');
+      box.setAttribute('aria-label', (name ? name.textContent + ' ' : '') + '크게 보기');
+      view.appendChild(copy(pic));
+      box.showModal();
+      view.focus({ preventScroll: true });
+      view.scrollLeft = x * view.scrollWidth - view.clientWidth / 2;       // 누른 곳이 가운데에 오게
+      view.scrollTop = y * view.scrollHeight - view.clientHeight / 2;
+    }
+
+    body.querySelectorAll('.lanote-fig figure > svg, .lanote-fig figure > img').forEach(function (pic) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'note-zoom-btn';
+      btn.textContent = '그림 크게 보기';
+      btn.hidden = true;
+      pic.after(btn);
+      btn.addEventListener('click', function () { open(pic, btn); });
+      pic.addEventListener('click', function (e) { if (!btn.hidden) open(pic, btn, e); });
+      var check = function () {
+        var w = pic.getBoundingClientRect().width;
+        if (!w) return;                                          // 접힌 글 안에서는 펼칠 때 다시 잰다
+        btn.hidden = w >= 0.95 * fullWidth(pic);
+        pic.classList.toggle('note-zoomable', !btn.hidden);
+      };
+      check();
+      new ResizeObserver(check).observe(pic);
     });
   }
 
