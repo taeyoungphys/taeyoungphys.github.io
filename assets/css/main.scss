@@ -860,9 +860,8 @@ details.qm-ref {
 .physics-note .page__content > h2:first-of-type { margin-top: 0.5em; }
 .physics-note .page__content > hr:has(+ h2) { display: none; }      /* 절 사이에 겹친 가로줄 하나를 숨긴다 */
 
-/* ── 1-라. 자료 안내와 정의·문제 원문 나누기 (표시가 없는 블록은 지금 모양 그대로) ──
+/* ── 1-라. 자료 안내와 정의·문제 원문 나누기 (표시가 없는 블록은 테마의 모양 그대로 둔다) ──
    정해진 머리말(참고 자료, 출처, 더 공부하려면, 원문)은 publish.py 가 표시를 붙이고, 정의에는 원고에 {: .note-stmt} 를 적는다 */
-.physics-note blockquote { margin-inline: 0; }
 .physics-note blockquote.note-src { margin: 0.3em 0 1.3em; padding: 0 0 0 0.8em; border-left-width: 2px; font-size: 0.9em; line-height: 1.55; font-style: normal; }
 .physics-note blockquote.note-src p { margin: 0; }
 .physics-note blockquote.note-src ul { margin: 0.25em 0 0; padding-left: 1.1em; }
@@ -905,8 +904,11 @@ details.qm-ref {
 /* ── 1-차. 태블릿 이하에서 글 위의 블로그 이름·Follow 칸 숨기기 (이름은 맨 위 메뉴에 이미 있다) ── */
 @media (max-width: 63.99em) { .physics-note .sidebar { display: none; } }
 
-/* ── 1-카. 「참고」 상자는 회색. 파랑은 「기억해 두면 좋은 식」의 테두리에만 쓴다 ── */
-.physics-note .notice--info {
+/* ── 1-카. 「참고」 상자는 회색 ──
+   학부의 .notice--info 는 모두 「참고」이다. 대학원의 상자(.grad-box)에는 「질문」도 있어서 파랑을 그대로 두고,
+   머리말이 「참고」인 것에만 physics-note.js 가 .note-ref 를 붙인다 */
+.physics-note .notice--info:not(.grad-box),
+.physics-note .notice--info.note-ref {
   background-color: rgba(139, 147, 165, 0.13) !important;
   border-left-color: #8b93a5 !important;
   box-shadow: none;
@@ -920,7 +922,8 @@ details.qm-ref {
   .physics-note .toc .nav__title { background: #313845; color: #eaeaea; }
   .physics-note .toc .active > a { background: rgba(255, 255, 255, 0.1); color: #fff; box-shadow: inset 3px 0 0 #eaeaea; }
   .physics-note .page__content > p.notice--primary a,
-  .physics-note .notice--info a { color: #8cd2d5; }
+  .physics-note .notice--info:not(.grad-box) a,
+  .physics-note .notice--info.note-ref a { color: #8cd2d5; }
 }
 @media screen and (max-width: 600px) {
   .physics-note .page__content tr:has(> :nth-child(4)) > :first-child { background: #2b313c; }
@@ -1133,7 +1136,18 @@ body:has(.friends-widget:not(.collapsed)) .note-toc-btn { visibility: hidden; } 
   &[hidden] { display: none; }
   &:hover { color: #fff; border-color: #8b93a5; }
 }
-@media print { .note-toc-btn, .note-toc, .note-fold-btn { display: none !important; } }
+/* 한 화면의 높이를 재는 보이지 않는 자. svh 는 휴대폰의 주소창이 접히고 펴져도 변하지 않는다 (모르는 브라우저는 vh) */
+.note-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100vh;
+  height: 100svh;
+  visibility: hidden;
+  pointer-events: none;
+}
+@media print { .note-toc-btn, .note-toc, .note-fold-btn, .note-screen { display: none !important; } }
 
 /* ── 3-라. 과목 카드의 흐린 편수 글씨 ── */
 .physics-note .ugrad-pick__count { font-size: 13px; opacity: 0.8; }

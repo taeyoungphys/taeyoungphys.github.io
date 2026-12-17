@@ -9,6 +9,7 @@
     if (!body) return;
     keepStars(body);
     keepBrackets(body);
+    markReferences(body);
     zoomFigures(body);
     contentsButton(body);
     foldLongSolutions(body);
@@ -56,6 +57,13 @@
     });
   }
 
+  /* ── 1-카. 대학원의 안내 상자 가운데 머리말이 「참고」인 것을 표시한다 (회색으로 보인다. 「질문」은 파랑 그대로) ── */
+  function markReferences(body) {
+    body.querySelectorAll('.notice--info.grad-box').forEach(function (box) {
+      if (/^\s*참고/.test(box.textContent)) box.classList.add('note-ref');
+    });
+  }
+
   /* ── 2-나. 원래보다 작게 보이는 그림을 누르면 원래 크기로 띄운다 ──
      원래 크기는 그림에 적힌 max-width 이다(없으면 viewBox 나 파일의 폭). 그보다 5% 넘게 줄었을 때만 단추가 나온다.
      창은 <dialog> 라서 Esc 로 닫히고, 떠 있는 동안 키보드 초점이 창 안에 머문다 */
@@ -96,6 +104,7 @@
         if (!e.target.closest('svg, img')) box.close();
       });
       box.addEventListener('close', function () {
+        if (box.open) return;                                  // 닫자마자 다시 열었다. 이 알림은 앞의 창의 것이다
         box.lastChild.textContent = '';
         if (Math.abs(window.scrollY - at) > 1) window.scrollTo({ top: at, behavior: 'instant' });
         opener.focus({ preventScroll: true });
@@ -109,6 +118,7 @@
       at = window.scrollY;
       var name = pic.closest('figure') && pic.closest('figure').querySelector('figcaption b');
       box.setAttribute('aria-label', (name ? name.textContent + ' ' : '') + '크게 보기');
+      view.textContent = '';                                   // 앞의 사본이 아직 남아 있으면 먼저 지운다
       view.appendChild(copy(pic));
       box.showModal();
       view.focus({ preventScroll: true });
@@ -179,6 +189,26 @@
       });
     }
 
+    // 창을 연 채 PC 폭으로 넓어지면 단추가 사라진다. 창을 닫고, 초점은 오른쪽 목차의 같은 줄로 옮긴다.
+    // 목차가 길어서 그 줄이 화면 밖에 있으면 읽던 절의 제목으로 옮긴다
+    window.matchMedia('(min-width: 64em)').addEventListener('change', function (e) {
+      if (!e.matches || !box || !box.open) return;
+      var links = Array.from(box.querySelectorAll('.note-toc__list a')), i = links.indexOf(document.activeElement);
+      var now = links.findIndex(function (a) { return a.hasAttribute('aria-current'); });
+      var row = menu.querySelectorAll('a')[i < 0 ? Math.max(0, now) : i];
+      box.close();
+      row.focus({ preventScroll: true });
+      if (now < 0) return;
+      requestAnimationFrame(function () {                      // 목차의 자리는 화면을 한 번 그린 뒤에 정해진다
+        requestAnimationFrame(function () {
+          var r = row.getBoundingClientRect(), h = target(links[now]);
+          if (document.activeElement !== row || (r.top >= 0 && r.bottom <= window.innerHeight)) return;
+          h.tabIndex = -1;
+          h.focus({ preventScroll: true });
+        });
+      });
+    });
+
     btn.addEventListener('click', function () {
       if (!box) make();
       // 화면 위쪽을 지난 마지막 제목이 지금 절이다. 접힌 글 안의 제목은 자리가 없으므로 건너뛴다
@@ -218,8 +248,14 @@
 
   /* ── 3-다. 펼친 풀이가 한 화면보다 길면 끝에 「접기」를 둔다. 누르면 접고 그 풀이의 제목으로 간다 ── */
   function foldLongSolutions(body) {
-    if (!window.ResizeObserver) return;
-    body.querySelectorAll('details').forEach(function (d) {
+    var all = body.querySelectorAll('details');
+    if (!window.ResizeObserver || !all.length) return;
+    // 한 화면의 높이는 innerHeight 대신 자(.note-screen)로 잰다. innerHeight 는 휴대폰의 주소창이 움직일 때마다 변한다
+    var ruler = document.createElement('div'), checks = [];
+    ruler.className = 'note-screen';
+    document.body.appendChild(ruler);
+    new ResizeObserver(function () { checks.forEach(function (f) { f(); }); }).observe(ruler);
+    all.forEach(function (d) {
       var head = d.querySelector('summary'), btn = document.createElement('button');
       if (!head) return;
       btn.type = 'button';
@@ -232,7 +268,8 @@
         head.focus({ preventScroll: true });
         head.scrollIntoView({ block: 'start', behavior: 'instant' });
       });
-      var check = function () { btn.hidden = !d.open || d.offsetHeight < window.innerHeight; };
+      var check = function () { btn.hidden = !d.open || d.offsetHeight < ruler.offsetHeight; };
+      checks.push(check);
       d.addEventListener('toggle', check);
       new ResizeObserver(check).observe(d);
     });

@@ -2009,7 +2009,6 @@ $$\nabla\cdot\mathbf{F} = D(\mathbf{r}), \qquad \nabla\times\mathbf{F} = \mathbf
 > $$U(\mathbf{r}) = \frac{1}{4\pi}\int\frac{D(\mathbf{r}')}{𝓇}\,d\tau', \qquad \mathbf{W}(\mathbf{r}) = \frac{1}{4\pi}\int\frac{\mathbf{C}(\mathbf{r}')}{𝓇}\,d\tau'$$
 >
 > 적분은 전 공간에서 하고, $𝓇 = \lvert\mathbf{r}-\mathbf{r}'\rvert$ 이다.
-{: .note-stmt}
 
 $U$ 와 $\mathbf{W}$ 는 원천 $D$, $\mathbf{C}$ 를 거리 $𝓇$ 로 나눠 더한 것이다. 전자기학 1의 Coulomb 퍼텐셜 $V = \frac{1}{4\pi\epsilon_0}\int\rho/𝓇\,d\tau'$ 와 똑같은 꼴이다. 증명은 두 단계다. 이 $\mathbf{F}$ 가 정말 발산 $D$, 회전 $\mathbf{C}$ 를 갖는지(존재), 그리고 다른 답은 없는지(유일성).
 
