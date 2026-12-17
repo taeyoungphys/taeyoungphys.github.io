@@ -4,9 +4,6 @@
     gqm-m-bounds   그림 4   b² ≤ a 에 갇힌 계단의 위끝과 아래끝 (a = 6ħ²)
     gqm-j-blocks   그림 8   j 별로 나뉜 vector space
     gqm-d1-prob    그림 12  β 에 따라 달라지는 m 별 확률 (j = 1)
-    gqm-p3-6       그림 13  Problem 3.6, 세 인수가 세 level 을 하나씩 지운다
-    gqm-p3-19      그림 14  Problem 3.19, 한 칸 내려갔다 올라오는 계단
-    gqm-p3-20      그림 15  Problem 3.20, eigenstate 의 세 성분
 (그림 1–3, 5–7, 9–11 은 강의 캡처)
 """
 from gqm_common import *  # noqa: F401,F403
@@ -112,72 +109,9 @@ def d1_prob():
         "<i>m</i> = 0에서 시작하면 <i>m</i>′ = 1과 −1의 확률이 같아 곡선이 겹친다. 어느 <i>β</i>에서나 세 확률의 합은 1이다."))
 
 
-# ---------------------------------------------------------------- 그림 13 (Problem 3.6)
-def p3_6():
-    f = Fig("gqm-p3-6", W, 236)
-    xs, ys = (150, 258, 376), (74, 128, 182)
-    Sz = [("S", "i"), ("z", "i_")]
-    for x, nm in zip(xs, (Sz, Sz + [" + ħ"], Sz + [" " + MN + " ħ"])):
-        T(f, x, 32, rich(nm, FS), size=FS, weight="700")
-    f.raw('<line x1="20" y1="44" x2="460" y2="44" stroke="currentColor" opacity="0.45"/>')
-    vals = {1: ("ħ", "2ħ", "0"), 0: ("0", "ħ", MN + "ħ"), -1: (MN + "ħ", "0", MN + "2ħ")}
-    for m, y in zip((1, 0, -1), ys):
-        T(f, 58, y + 5.5, rich([("m", "i"), " = " + sg(m)], FS), size=FS)
-        for x, v in zip(xs, vals[m]):
-            z = v == "0"
-            f.raw('<rect x="%g" y="%g" width="72" height="38" rx="7" fill="%s" fill-opacity="%s" stroke="%s" stroke-width="1.3" stroke-opacity="%s"/>'
-                  % (x - 36, y - 19, ORANGE if z else "none", "0.28" if z else "0", ORANGE if z else "currentColor", "1" if z else "0.4"))
-            T(f, x, y + 5.5, v, size=FS, weight="700" if z else "500")
-        for x in (204, 317):
-            T(f, x, y + 5.5, "×", size=FS, opacity=0.8)
-        T(f, 448, y + 5.5, "= 0", size=FS)
-    FIGS[f.fid] = f.render(cap(13, "세 인수가 |1, <i>m</i>⟩에 작용할 때 곱해지는 수. 어느 <i>m</i>에서나 세 수 가운데 하나가 0이므로 곱은 0이다."))
-
-
-# ---------------------------------------------------------------- 그림 14 (Problem 3.19)
-def p3_19():
-    f = Fig("gqm-p3-19", W, 190)
-    U = Panel(0, 0, W, 190, xmin=0, xmax=W, ymin=190, ymax=0)
-    for y, parts in ((42, ["|", ("j", "i"), ", ", ("m", "i"), "⟩"]), (150, ["|", ("j", "i"), ", ", ("m", "i"), " " + MN + " 1⟩"])):
-        line(f, U, [(110, y), (360, y)], INK, width=2.8)
-        T(f, 372, y + 5.5, rich(parts, FS), size=FS, anchor="start")
-    arr(f, U, (170, 49), (170, 142), BLUE, width=2.4)
-    arr(f, U, (300, 143), (300, 50), ORANGE, width=2.4)
-    T(f, 158, 101, rich([("J", "i"), (MN, "_")], FS), size=FS, color=BLUE, weight="700", anchor="end")
-    T(f, 182, 101, rich([("c", "i"), (MN, "_")], FS), size=FS, color=BLUE, anchor="start")
-    T(f, 288, 101, rich([("c", "i"), (MN, "_"), "*"], FS), size=FS, color=ORANGE, anchor="end")
-    T(f, 312, 101, rich([("J", "i"), ("+", "_")], FS), size=FS, color=ORANGE, weight="700", anchor="start")
-    FIGS[f.fid] = f.render(cap(14, "<i>J</i><sub>−</sub>로 한 칸 내려갔다가 <i>J</i><sub>+</sub>로 되돌아오면 처음의 state에 |<i>c</i><sub>−</sub>|<sup>2</sup>이 곱해진다. "
-        "이 값을 (a)의 식으로 구한다."))
-
-
-# ---------------------------------------------------------------- 그림 15 (Problem 3.20)
-def p3_20():
-    f = Fig("gqm-p3-20", W, 250)
-    for k, (title, vals, col) in enumerate(((["eigenvalue ±ħ"], (0.25, 0.5, 0.25), BLUE), (["eigenvalue 0"], (0.5, 0, 0.5), ORANGE))):
-        pn = Panel(52 + k * 218, 44, 190, 150, xmin=-0.6, xmax=2.6, ymin=0, ymax=0.58)
-        for v, nm in ((0.25, "1/4"), (0.5, "1/2")):
-            line(f, pn, [(-0.6, v), (2.6, v)], INK, width=0.8, opacity=0.25)
-            if k == 0:
-                T(f, pn.sx(-0.6) - 8, pn.sy(v) + 5.5, nm, size=FS, anchor="end", opacity=0.85)
-        for i, v in enumerate(vals):
-            if v:
-                line(f, pn, [(i - .3, 0), (i - .3, v), (i + .3, v), (i + .3, 0)], col, width=1.4, fill=col, fill_op=0.5, close=True)
-            else:
-                T(f, pn.sx(i), pn.sy(0) - 8, "0", size=FS, color=col, weight="700")
-            T(f, pn.sx(i), pn.sy(0) + 22, ("|+⟩", "|0⟩", "|" + MN + "⟩")[i], size=FS)
-        line(f, pn, [(-0.6, 0), (2.6, 0)], INK, width=1.3, opacity=0.75)
-        T(f, pn.sx(1), 26, title[0], size=FS, color=col, weight="700")
-    FIGS[f.fid] = f.render(cap(15, "<i>J</i><sub>x</sub>와 <i>J</i><sub>y</sub>의 eigenstate에서 세 성분의 절댓값을 제곱한 것. "
-        "두 operator의 막대는 똑같고, 성분의 부호와 <i>i</i>만 다르다."))
-
-
 m_bounds()
 j_blocks()
 d1_prob()
-p3_6()
-p3_19()
-p3_20()
 
 if __name__ == "__main__":
     main(FIGS, "09")

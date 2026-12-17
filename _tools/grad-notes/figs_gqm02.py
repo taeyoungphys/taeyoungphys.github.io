@@ -4,8 +4,6 @@
     gqm-ho-phase-plane   그림 1  (x, p/mω) 평면에서 도는 점과 x(t)
     gqm-ho-eigen-vs-mix  그림 2  energy eigenstate 와 superposition 의 ⟨x⟩(t)
     gqm-ho-coherent      그림 3  coherent state 의 Poisson 분포
-    gqm-p2-14            그림 4  Problem 2.14, ±a 사이를 오가는 packet
-    gqm-p2-15            그림 5  Problem 2.15, 겹친 두 Gaussian
 """
 from gqm_common import *  # noqa: F401,F403
 
@@ -109,63 +107,9 @@ def coherent():
         "평균이 |λ|<sup>2</sup>인 Poisson 분포이고, 표준편차는 |λ|이다. |λ|가 커지면 분포는 넓어지지만 평균에 대한 폭의 비는 1/|λ|로 줄어든다."))
 
 
-# ---------------------------------------------------------------- 그림 4 (Problem 2.14)
-def p2_14():
-    f = Fig("gqm-p2-14", W, 300)
-    A = 2.6                                                   # 변위 a (x0 단위)
-    R = 4.4
-    pn = Panel(16, 18, 448, 226, xmin=-R, xmax=R, ymin=0, ymax=6.4)      # 세로축: V/ħω
-    top = math.sqrt(2 * 6.2)
-    line(f, pn, samp(lambda y: (y, y * y / 2), -top, top, 120), INK, width=1.8, opacity=0.55)
-    arr(f, pn, (-R, 0), (R, 0), INK, width=1.2, opacity=0.7)
-    e = A * A / 2 + 0.5                                       # ⟨H⟩/ħω
-    line(f, pn, [(-4.2, e), (4.2, e)], INK, width=1.0, opacity=0.35)
-    for c, col, op, w, dash in ((0, AQUA, 0.10, 1.8, "5 4"), (-A, ORANGE, 0.18, 2.4, None), (A, BLUE, 0.26, 2.8, None)):
-        cur = samp(lambda y: (y, e + 1.75 * math.exp(-(y - c) ** 2)), max(-4.2, c - 2.4), min(4.2, c + 2.4), 120)
-        area(f, pn, [(cur[0][0], e)] + cur + [(cur[-1][0], e)], col, op=op)
-        line(f, pn, cur, col, width=w, dash=dash)
-        line(f, pn, [(c, 0), (c, e)], col, width=1.2, dash="3 4", opacity=0.8)
-    arr(f, pn, (1.75, e - 0.75), (-1.75, e - 0.75), INK, width=1.8, opacity=0.9)
-    arr(f, pn, (-1.75, e - 1.25), (1.75, e - 1.25), INK, width=1.8, opacity=0.9)
-    for c, nm, col in ((-A, "−", ORANGE), (A, "", BLUE)):
-        T(f, pn.sx(c), pn.sy(0) + 21, rich([nm, ("a", "i")], FS) if nm else rich([("a", "i")], FS), size=FS, color=col, weight="700")
-    T(f, pn.sx(0), pn.sy(0) + 21, "0", size=FS)
-    T(f, pn.sx(R) - 2, pn.sy(0) + 22, rich([("x′", "i")], FS), size=FS, anchor="end")
-    T(f, pn.sx(A), pn.sy(0) + 45, rich([("t", "i"), " = 0"], FS), size=FS, color=BLUE)
-    T(f, pn.sx(-A), pn.sy(0) + 45, rich([("t", "i"), " = π/ω"], FS), size=FS, color=ORANGE)
-    T(f, pn.sx(0), pn.sy(0) + 45, rich([("t", "i"), " = π/2ω"], FS), size=FS, color=AQUA)
-    FIGS[f.fid] = f.render(cap(4, "포물선 퍼텐셜 안에서 <i>a</i>와 −<i>a</i> 사이를 오가는 wave packet. <i>a</i> = 2.6<i>x</i><sub>0</sub>일 때 "
-        "|<i>ψ</i>(<i>x</i>′, <i>t</i>)|<sup>2</sup>을 그렸고, 가로선의 높이는 ⟨<i>H</i>⟩이다. 중심은 <i>a</i> cos <i>ωt</i>로 움직이고 모양은 변하지 않는다."))
-
-
-# ---------------------------------------------------------------- 그림 5 (Problem 2.15)
-def p2_15():
-    f = Fig("gqm-p2-15", W, 262)
-    A = 2.0
-    u = lambda y: PI ** -0.25 * math.exp(-y * y / 2)
-    pn = Panel(16, 34, 448, 178, xmin=-3.5, xmax=5.5, ymin=0, ymax=0.80)
-    prod = samp(lambda y: (y, u(y) * u(y - A)), -2.6, 4.6, 160)
-    area(f, pn, prod, AQUA, op=0.40)
-    line(f, pn, prod, AQUA, width=2.0)
-    line(f, pn, samp(lambda y: (y, u(y)), -3.4, 4.4, 160), BLUE, width=2.6)
-    line(f, pn, samp(lambda y: (y, u(y - A)), -2.2, 5.3, 160), ORANGE, width=2.6)
-    arr(f, pn, (-3.5, 0), (5.5, 0), INK, width=1.2, opacity=0.7)
-    for c, nm in ((0, "0"), (A, rich([("a", "i")], FS))):
-        line(f, pn, [(c, 0), (c, u(0))], INK, width=1.0, dash="3 4", opacity=0.5)
-        T(f, pn.sx(c), pn.sy(0) + 21, nm, size=FS)
-    T(f, pn.sx(5.5) - 2, pn.sy(0) + 22, rich([("x′", "i")], FS), size=FS, anchor="end")
-    T(f, pn.sx(0) - 4, pn.sy(u(0)) - 10, rich(["⟨", ("x′", "i"), "|0⟩"], FS), size=FS, color=BLUE, weight="700")
-    T(f, pn.sx(A) + 4, pn.sy(u(0)) - 10, rich(["⟨", ("x′", "i"), " − ", ("a", "i"), "|0⟩"], FS), size=FS, color=ORANGE, weight="700")
-    T(f, pn.sx(1), pn.sy(0.07), "product", size=FS, weight="600")
-    FIGS[f.fid] = f.render(cap(5, "Ground state의 wave function(파랑)과 이를 <i>a</i>만큼 옮긴 것(주황). <i>a</i> = 2<i>x</i><sub>0</sub>일 때를 그렸다. "
-        "초록은 두 함수의 곱이고, 그 넓이가 overlap ⟨0|<i>α</i>⟩이다. <i>a</i>가 커지면 겹치는 부분이 줄어들어 넓이도 작아진다."))
-
-
 phase_plane()
 eigen_vs_mix()
 coherent()
-p2_14()
-p2_15()
 
 if __name__ == "__main__":
     main(FIGS, "02")

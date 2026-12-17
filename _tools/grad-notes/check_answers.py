@@ -2,7 +2,7 @@
 """대학원 노트의 문제 답과 본문의 주요 식을 계산으로 검산한다.
 
     python check_answers.py          모두
-    python check_answers.py 04 09    편을 골라서
+    python check_answers.py 04 09    편을 골라서 (새 편은 ch1-4, ch1-ex 처럼 쓴다)
 
 문제의 답은 이 파일의 함수로, 본문에 새로 넣은 식은 checks/check_NN.py 로 검산한다 (따로 실행해도 된다).
 하나라도 틀리면 끝에 알리고 1 을 돌려준다. numpy, sympy, scipy 가 필요하다. ħ, m, ω 는 따로 적지 않으면 1 이다.
@@ -281,7 +281,10 @@ def body(num):
             FAILED.append("checks/check_%s.py" % num)
 
 
-NOTES = {"01": lambda: None, "02": n02, "03": n03, "04": n04, "05": n05, "06": n06, "07": n07, "08": n08, "09": n09, "10": n10}
+NOTES = {"01": lambda: None, "02": n02, "03": n03, "04": n04, "05": n05, "06": n06, "07": n07, "08": n08, "09": n09, "10": n10,
+         # 아래 편의 검산은 모두 checks/ 에 있다. 참고 문제 2 는 풀이가 없어 검산할 식도 없다
+         **{k: lambda: None for k in ("ch1-1", "ch1-2", "ch1-3", "ch1-4", "ch1-5", "ch1-6", "ch1-7", "ch1-8", "ch1-ex",
+                                      "ch2-1", "ch2-2", "ch2-ex", "ch3-ex", "ref-1")}}
 
 if __name__ == "__main__":
     for num in [a.zfill(2) for a in sys.argv[1:]] or NOTES:

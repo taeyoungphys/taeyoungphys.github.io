@@ -14,13 +14,13 @@ noindex: true
 
 {% assign docs = site.ugrad | concat: site.grad | sort: "order" %}
 {% assign subjects = "전자기학 2|양자역학 1|대학원 양자역학" | split: "|" %}
-{% assign scopes = "Griffiths 5 ~ 9장 (8장은 8.1절)|Griffiths 1 ~ 3장|Sakurai 2.3절 ~ 3.6절" | split: "|" %}
+{% assign scopes = "Griffiths 5 ~ 9장 (8장은 8.1절)|Griffiths 1 ~ 3장|Sakurai 1.1절 ~ 3.6절" | split: "|" %}
 {% assign links = "/u/q1tedws01c/ed/|/u/q1tedws01c/qm/|/g/lphr6svo0euh/" | split: "|" %}
 
 <div class="ugrad-pick">
 {%- for s in subjects %}
   {%- assign all = docs | where: "subject", s %}
-  {%- assign main = all | where_exp: "d", "d.kind != 'reference'" %}
+  {%- assign main = all | where_exp: "d", "d.kind != 'reference'" | where_exp: "d", "d.kind != 'exercise'" %}
   {%- assign refs = all | where: "kind", "reference" %}
   <a class="ugrad-pick__item" href="{{ links[forloop.index0] | relative_url }}">
     <span class="ugrad-pick__title">{{ s }}</span>
@@ -32,7 +32,8 @@ noindex: true
 
 {% for s in subjects %}
 {% assign all = docs | where: "subject", s %}
-{% assign main = all | where_exp: "d", "d.kind != 'reference'" %}
+{% assign main = all | where_exp: "d", "d.kind != 'reference'" | where_exp: "d", "d.kind != 'exercise'" %}
+{% assign exercises = all | where: "kind", "exercise" %}
 {% assign refs = all | where: "kind", "reference" %}
 {% assign link = links[forloop.index0] %}
 
@@ -53,6 +54,19 @@ noindex: true
 </ul>
 {% else %}
 *준비 중입니다.*
+{% endif %}
+
+{% if exercises.size > 0 %}
+### 연습문제
+
+<ul class="ugrad-list">
+{%- for d in exercises %}
+  <li>
+    <a href="{{ d.url | relative_url }}">{{ d.title | split: "— " | last }}</a>
+    {%- if d.excerpt %}<span class="ugrad-list__excerpt">{{ d.excerpt | strip_html | strip }}</span>{% endif %}
+  </li>
+{%- endfor %}
+</ul>
 {% endif %}
 
 {% if refs.size > 0 %}

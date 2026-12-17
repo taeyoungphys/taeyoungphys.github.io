@@ -4,8 +4,6 @@
     gqm-spherical-coords  그림 2  r, θ, φ 와 단위벡터
     gqm-wave-shift        그림 3  ket 을 +δφ 돌리면 wave function 의 좌표는 φ − δφ 가 된다
     gqm-lx-rotation       그림 5  x축, y축 회전에서 변하는 θ 와 φ
-    gqm-p3-21             그림 6  Problem 3.21, 돌려도 길이가 같은 벡터
-    gqm-p3-22             그림 7  Problem 3.22, spherical coordinate 와 φ 방향의 접선
 (그림 1, 4 는 강의 캡처)
 """
 from gqm_common import *  # noqa: F401,F403
@@ -142,73 +140,9 @@ def lx_rotation():
         "파란 화살표 옆의 식은 두 방향으로 움직인 거리를 <i>r</i>과 회전각으로 나눈 값이다. 이 점에서 파란 화살표를 따라가면 <i>θ</i>는 <i>x</i>축 회전에서 늘어나고 <i>y</i>축 회전에서 줄어든다."))
 
 
-# ---------------------------------------------------------------- 그림 6 (Problem 3.21)
-def p3_21():
-    f = Fig("gqm-p3-21", W, 262)
-    a0, d = rad(18), rad(52)
-    for k, (nm, R, col, b0) in enumerate((("x", 1.0, BLUE, a0), ("p", .74, ORANGE, rad(68)))):
-        pn = Panel(6 + 238 * k, 8, 230, 246, xmin=-1.15, xmax=1.35, ymin=-1.22, ymax=1.45)
-        arr(f, pn, (-1.12, 0), (1.24, 0), INK, width=1.1, opacity=0.55)
-        arr(f, pn, (0, -1.12), (0, 1.27), INK, width=1.1, opacity=0.55)
-        for q, s_, off in (((1.24, 0), "x", (4, 20)), ((0, 1.27), "y", (14, 6))):
-            at(f, pn, q, off[0], off[1], [(nm, "i"), (s_, "i_")] if nm == "p" else [(s_, "i")])
-        line(f, pn, samp(lambda t: (R * C(t), R * S(t)), 0, 2 * PI, 120), INK, width=1.1, opacity=0.5, dash="4 4", close=True)
-        arr(f, pn, (0, 0), (R * C(b0), R * S(b0)), col, width=2.2, dash="6 4", opacity=0.85)
-        arr(f, pn, (0, 0), (R * C(b0 + d), R * S(b0 + d)), col, width=3.2)
-        line(f, pn, samp(lambda t: (.42 * C(t), .42 * S(t)), b0 + .06, b0 + d - .06, 24), INK, width=1.8, arrow=True)
-        m = b0 + d / 2
-        at(f, pn, (.60 * C(m), .60 * S(m)), 0, 5, [("φ", "i")])
-        at(f, pn, (R * C(b0 + d), R * S(b0 + d)), 2 if k == 0 else -8, -9, [(nm, "b")], color=col, anchor="start" if k == 0 else "end")
-    FIGS[f.fid] = f.render(cap(6, "<i>z</i>축 둘레로 돌리기 전(점선)과 돌린 뒤(실선)의 <b>x</b>와 <b>p</b>. <i>z</i>축 위에서 내려다보았다. 두 벡터의 성분은 달라지지만 길이는 그대로이다. "
-        "Commutator가 0이라는 결과는 이 사실을 operator로 나타낸 것이다."))
-
-
-# ---------------------------------------------------------------- 그림 7 (Problem 3.22)
-def p3_22():
-    f = Fig("gqm-p3-22", W, 282)
-    V = View(az=-112, el=22)
-    th, ph = rad(52), rad(60)
-    P, F = pol(th, ph), (S(th) * C(ph), S(th) * S(ph), 0.0)
-    t3 = (-S(ph), C(ph), 0.0)
-    pn = Panel(2, 6, 236, 268, xmin=-1.18, xmax=1.18, ymin=-1.0, ymax=1.66)
-    ax3(f, pn, V, (1.75, 1.12, 1.35), ((-11, 4), (3, 20), (13, 8)))
-    line(f, pn, samp(lambda t: V((S(th) * C(t), S(th) * S(t), C(th))), 0, 2 * PI, 120), INK, width=1.1, opacity=0.5, close=True)
-    line(f, pn, [V(O3), V(F), V(P)], INK, width=1.2, opacity=0.65, dash="4 4")
-    line(f, pn, [V((0, 0, C(th))), V(P)], AQUA, width=2.2)
-    arr(f, pn, V(O3), V(tuple(.97 * c for c in P)), INK, width=2.4)
-    arr(f, pn, V(P), V(tuple(a + .55 * b for a, b in zip(P, t3))), ORANGE, width=3.2)
-    line(f, pn, samp(lambda t: V((.4 * C(t), .4 * S(t), 0)), 0, ph, 24), INK, width=1.6, arrow=True)
-    at(f, pn, V((.4 * C(ph / 2), .4 * S(ph / 2), 0)), 2, 19, [("φ", "i")])
-    at(f, pn, V(tuple(.5 * c for c in P)), 13, 12, [("r", "i")])
-    at(f, pn, V((0, 0, C(th))), -8, 0, [("r", "i"), " sin ", ("θ", "i")], color=AQUA, anchor="end")
-    f.dot(pn, *V(P), INK, r=4.6)
-    # 오른쪽: 위에서 내려다본 xy 평면. 접선 (−y′, x′)
-    pr = Panel(250, 20, 224, 240, xmin=-.22, xmax=1.46, ymin=-.22, ymax=1.58)
-    arr(f, pr, (-.18, 0), (1.38, 0), INK, width=1.2, opacity=0.65)
-    arr(f, pr, (0, -.18), (0, 1.48), INK, width=1.2, opacity=0.65)
-    at(f, pr, (1.38, 0), 2, 20, [("x", "i")])
-    at(f, pr, (0, 1.48), 14, 6, [("y", "i")])
-    a = rad(33)
-    q = (C(a), S(a))
-    line(f, pr, samp(lambda t: (C(t), S(t)), -.16, PI / 2 + .16, 60), INK, width=1.1, opacity=0.5)
-    line(f, pr, [(0, 0), q], AQUA, width=2.2)
-    k = .85
-    e = (q[0] - k * q[1], q[1] + k * q[0])
-    line(f, pr, [q, (q[0], e[1]), e], INK, width=1.3, opacity=0.8, dash="4 4")
-    arr(f, pr, q, e, ORANGE, width=3.2)
-    f.dot(pr, *q, INK, r=4.6)
-    at(f, pr, q, 11, 3, ["(", ("x", "i"), "′, ", ("y", "i"), "′)"], anchor="start")
-    at(f, pr, (q[0], (q[1] + e[1]) / 2), 7, 5, [("x", "i"), "′"], color=ORANGE, anchor="start")
-    at(f, pr, ((q[0] + e[0]) / 2, e[1]), 0, -8, [MN, ("y", "i"), "′"], color=ORANGE)
-    FIGS[f.fid] = f.render(cap(7, "<i>r</i>과 <i>θ</i>를 정해 두고 <i>φ</i>만 늘릴 때 점이 움직이는 방향(주황). 왼쪽에서 이 점은 반지름이 <i>r</i> sin <i>θ</i>인 수평인 원을 따라 움직인다. "
-        "오른쪽은 <i>z</i>축 위에서 내려다본 것이고, 접선의 <i>x</i> 성분과 <i>y</i> 성분은 −<i>y</i>′과 <i>x</i>′에 비례한다."))
-
-
 spherical_coords()
 wave_shift()
 lx_rotation()
-p3_21()
-p3_22()
 
 if __name__ == "__main__":
     main(FIGS, "10")

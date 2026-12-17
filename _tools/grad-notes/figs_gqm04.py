@@ -7,8 +7,6 @@
     gqm-k-lattice      그림 4  k-space 의 격자와 shell
     gqm-dos-energy     그림 5  격자점을 직접 센 값과 식 (2.214)
     gqm-dos-filling    그림 6  같은 state 를 채우는 fermion 과 boson
-    gqm-p2-35          그림 7  Problem 2.35, 2차원 k-space 의 고리
-    gqm-p2-35-dims     그림 8  Problem 2.35, 차원에 따른 density of states
 """
 from gqm_common import *  # noqa: F401,F403
 
@@ -225,69 +223,11 @@ def dos_filling():
         "Spin은 생각하지 않았다."))
 
 
-# ---------------------------------------------------------------- 그림 7 (Problem 2.35)
-def p2_35():
-    f = Fig("gqm-p2-35", W, 330)
-    R = 7.5
-    pn = Panel(10, 16, 304, 304, xmin=-R, xmax=R, ymin=-R, ymax=R)
-    r1, r2 = 4.0, 5.0
-    circ = lambda r: samp(lambda t: (r * math.cos(t), r * math.sin(t)), 0, 2 * math.pi, 120)
-    f.raw('<path d="M%s Z M%s Z" fill="%s" fill-opacity="0.22" fill-rule="evenodd"/>'
-          % (" L".join("%.1f,%.1f" % pn.p(*q) for q in circ(r2)),
-             " L".join("%.1f,%.1f" % pn.p(*q) for q in circ(r1)), ORANGE))
-    line(f, pn, circ(r1), ORANGE, width=1.8, close=True)
-    line(f, pn, circ(r2), ORANGE, width=1.8, close=True)
-    arr(f, pn, (-R, 0), (R, 0), INK, width=1.2, opacity=0.7)
-    arr(f, pn, (0, -R), (0, R), INK, width=1.2, opacity=0.7)
-    cell = [(-2, -2), (-1, -2), (-1, -1), (-2, -1)]
-    line(f, pn, cell, AQUA, width=1.8, fill=AQUA, fill_op=0.45, close=True)
-    for a in range(-6, 7):
-        for b in range(-6, 7):
-            r = math.hypot(a, b)
-            if r < 6.4:
-                inside = r1 <= r < r2
-                f.dot(pn, a, b, ORANGE if inside else BLUE, r=3.8 if inside else 2.8)
-    t = math.radians(58)
-    arr(f, pn, (0, 0), (r1 * math.cos(t), r1 * math.sin(t)), INK, width=1.6, opacity=0.95)
-    T(f, pn.sx(0.62), pn.sy(2.12), rich([("k", "i")], FS), size=FS, weight="700", anchor="middle")
-    T(f, pn.sx(R) - 2, pn.sy(0) + 22, rich(sub("k", "x"), FS), size=FS, anchor="end")
-    T(f, pn.sx(0) + 10, pn.sy(R) + 13, rich(sub("k", "y"), FS), size=FS, anchor="start")
-    x = 330
-    T(f, x, 96, "ring", size=FS, anchor="start", color=ORANGE, weight="700")
-    T(f, x, 119, rich(["area 2π", ("k", "i"), " ", ("dk", "i")], FS), size=FS, anchor="start", color=ORANGE)
-    T(f, x, 172, "cell", size=FS, anchor="start", color=AQUA, weight="700")
-    T(f, x, 195, rich(["area (2π/", ("L", "i"), ")", ("2", "^")], FS), size=FS, anchor="start", color=AQUA)
-    FIGS[f.fid] = f.render(cap(7, "2차원 <i>k</i>-space의 격자점과 고리. 반지름이 <i>k</i>와 <i>k</i> + <i>dk</i>인 두 원 사이의 넓이를 "
-        "state 하나가 차지하는 넓이 (2π/<i>L</i>)<sup>2</sup>으로 나누면 고리 안의 state 수가 된다."))
-
-
-# ---------------------------------------------------------------- 그림 8 (Problem 2.35)
-def p2_35_dims():
-    f = Fig("gqm-p2-35-dims", W, 268)
-    pn = Panel(40, 20, 330, 200, xmin=0, xmax=3.0, ymin=0, ymax=2.3)
-    lo = 1 / 2.3 ** 2
-    line(f, pn, samp(lambda e: (e, e ** -0.5), lo, 2.9, 140), BLUE, width=2.6)
-    line(f, pn, [(0, 1), (2.9, 1)], ORANGE, width=2.8)
-    line(f, pn, samp(lambda s: (2.9 * s * s, math.sqrt(2.9) * s), 0, 1, 120), AQUA, width=2.6)
-    arr(f, pn, (0, 0), (3.0, 0), INK, width=1.2, opacity=0.7)
-    arr(f, pn, (0, 0), (0, 2.3), INK, width=1.2, opacity=0.7)
-    T(f, pn.sx(3.0), pn.sy(0) + 22, rich([("E", "i")], FS), size=FS, anchor="end")
-    T(f, pn.sx(0.62), pn.sy(2.1), rich([("dN", "i"), "/", ("dE", "i")], FS), size=FS, anchor="start")
-    xr = pn.sx(2.9) + 10
-    T(f, xr, pn.sy(math.sqrt(2.9)) + 5, rich(["3D  ", ("E", "i"), ("1/2", "^")], FS), size=FS, anchor="start", color=AQUA, weight="700")
-    T(f, xr, pn.sy(1) + 1, "2D  const.", size=FS, anchor="start", color=ORANGE, weight="700")
-    T(f, xr, pn.sy(2.9 ** -0.5) + 12, rich(["1D  ", ("E", "i"), ("−1/2", "^")], FS), size=FS, anchor="start", color=BLUE, weight="700")
-    FIGS[f.fid] = f.render(cap(8, "차원에 따른 density of states의 모양. 세 곡선을 한 점에서 만나도록 크기를 맞추어 그렸으므로 "
-        "곡선의 모양만 비교한다."))
-
-
 periodic_box()
 xk_cell()
 k_lattice()
 COUNTS = dos_energy()
 dos_filling()
-p2_35()
-p2_35_dims()
 
 if __name__ == "__main__":
     main(FIGS, "04")

@@ -8,10 +8,6 @@
     gqm-flux-cell        그림 5   상자 안의 ρ 와 j, 좁은 구간을 드나드는 흐름
     gqm-phase-front      그림 6   같은 phase 의 면과 ∇S
     gqm-hj-rays          그림 7   Hamilton–Jacobi equation 의 파면과 궤도
-    gqm-p2-24            그림 8   Problem 2.24, 영역의 경계면을 지나는 flux
-    gqm-p2-28            그림 9   Problem 2.28, 가운데에 놓인 입자
-    gqm-p2-29            그림 10  Problem 2.29, δ 퍼텐셜의 bound state
-    gqm-p2-39            그림 11  Problem 2.39, z축 둘레의 flux
 """
 from gqm_common import *  # noqa: F401,F403
 
@@ -260,137 +256,12 @@ def hj_rays():
         "수직인 것과 같다. 느려질수록 파면의 간격이 넓어진다."))
 
 
-# ---------------------------------------------------------------- 그림 8 (Problem 2.24)
-def p2_24():
-    f = Fig("gqm-p2-24", W, 280)
-    pn = Panel(20, 14, 440, 252, xmin=-4.4, xmax=4.4, ymin=-2.52, ymax=2.52)
-    R = lambda t: 1.55 + 0.16 * math.cos(2 * t + 0.5) + 0.10 * math.cos(3 * t)
-    P = lambda t: (1.22 * R(t) * math.cos(t), R(t) * math.sin(t))
-
-    def N(t):
-        a, b = P(t - 1e-4), P(t + 1e-4)
-        d = (b[1] - a[1], -(b[0] - a[0]))
-        s = math.hypot(*d)
-        return d[0] / s, d[1] / s
-    line(f, pn, samp(P, 0, 2 * PI, 160), AQUA, width=2.4, fill=AQUA, fill_op=0.18, close=True)
-    for deg in (205, 160, 250):                                # 들어오는 흐름
-        t = math.radians(deg)
-        p, nn = P(t), (math.cos(math.radians(deg - 8)), math.sin(math.radians(deg - 8)))
-        arr(f, pn, (p[0] + 0.95 * nn[0], p[1] + 0.95 * nn[1]), (p[0] - 0.25 * nn[0], p[1] - 0.25 * nn[1]), ORANGE, width=2.6)
-    for deg, g in ((28, 1.15), (-32, 1.0), (75, 0.8), (112, 0.6)):   # 나가는 흐름
-        t = math.radians(deg)
-        p, nn = P(t), (math.cos(math.radians(deg - 16)), math.sin(math.radians(deg - 16)))
-        arr(f, pn, (p[0] - 0.22 * nn[0], p[1] - 0.22 * nn[1]), (p[0] + g * nn[0], p[1] + g * nn[1]), ORANGE, width=2.6)
-    t = math.radians(-3)
-    p, nn = P(t), N(t)
-    arr(f, pn, p, (p[0] + 0.85 * nn[0], p[1] + 0.85 * nn[1]), INK, width=2.0)
-    x, y = pn.p(p[0] + 0.85 * nn[0], p[1] + 0.85 * nn[1])
-    T(f, x + 8, y + 5, rich([("n", "b")], FS), size=FS, anchor="start")
-    f.raw('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="5"/>'
-          % (*pn.p(*P(math.radians(-10))), *pn.p(*P(math.radians(4))), INK))
-    x, y = pn.p(*P(math.radians(-3)))
-    T(f, x - 10, y + 5, rich([("da", "i")], FS), size=FS, anchor="end")
-    T(f, pn.sx(-0.55), pn.sy(0.25), rich([("Q", "i"), " = ∫", ("ρ", "i"), " ", ("d", "i"), ("3", "^", 1.5), ("x", "i", 1)], FS), size=FS, weight="600")
-    x, y = pn.p(3.05, 1.45)
-    T(f, x, y - 4, rich([("j", "b")], 18), size=18, color=ORANGE, weight="700", anchor="start")
-    T(f, pn.sx(-0.5), pn.sy(-0.95), rich([("R", "i")], FS), size=FS, color=AQUA, weight="700")
-    FIGS[f.fid] = f.render(cap(8, "영역 <i>R</i>의 경계면을 지나는 흐름. <i>R</i> 안의 양 <i>Q</i>는 경계면을 지나는 <b>j</b>로만 변한다. "
-        "바깥쪽 법선 <b>n</b>에 대해 <b>j</b>·<b>n</b>이 양수인 곳에서는 나가고 음수인 곳에서는 들어온다. 개형만 그렸다."))
-
-
-# ---------------------------------------------------------------- 그림 9 (Problem 2.28)
-def p2_28():
-    f = Fig("gqm-p2-28", W, 282)
-    pl = Panel(16, 34, 214, 200, xmin=-0.08, xmax=1.08, ymin=0, ymax=11.2)
-    T(f, 123, 20, rich([("t", "i"), " = 0"], FS), size=FS, weight="700")
-    for a, b in ((-0.08, 0), (1, 1.08)):
-        area(f, pl, [(a, 0), (b, 0), (b, 11.2), (a, 11.2)], INK, op=0.16)
-    for x in (0, 1):
-        line(f, pl, [(x, 0), (x, 11.2)], INK, width=2.2, opacity=0.85)
-    line(f, pl, [(0, 0), (1, 0)], INK, width=1.2, opacity=0.7)
-    # 홀수 n 을 N 개 더한 것. |ψ|² 를 1 로 normalize 하면 c_n² = 1/N
-    for N, col, wd in ((2, AQUA, 1.8), (10, BLUE, 2.5)):
-        psi = lambda x: sum((-1) ** k * math.sqrt(2.0 / N) * math.sin((2 * k + 1) * PI * x) for k in range(N))
-        scale = 10.4 / 20.0
-        line(f, pl, samp(lambda x: (x, scale * psi(x) ** 2), 0, 1, 400), col, width=wd)
-    T(f, pl.sx(0.565), pl.sy(9.6), "10 terms", size=FS, anchor="start", color=BLUE, weight="700")
-    T(f, pl.sx(0.98), pl.sy(2.6), "2 terms", size=FS, anchor="end", color=AQUA, weight="700")
-    for x, s in ((0, "0"), (0.5, rich([("L", "i"), "/2"], FS)), (1, rich([("L", "i")], FS))):
-        T(f, pl.sx(x), pl.sy(0) + 22, s, size=FS)
-    pr = Panel(272, 34, 196, 200, xmin=0.3, xmax=9.7, ymin=0, ymax=1.18)
-    T(f, 370, 20, "relative probability", size=FS, weight="700")
-    line(f, pr, [(0.3, 0), (9.7, 0)], INK, width=1.2, opacity=0.7)
-    line(f, pr, [(0.3, 1), (9.7, 1)], INK, width=1.0, dash="4 4", opacity=0.4)
-    for n in range(1, 10):
-        if n % 2:
-            line(f, pr, [(n - 0.34, 0), (n - 0.34, 1), (n + 0.34, 1), (n + 0.34, 0)], ORANGE, width=1.2, fill=ORANGE, fill_op=0.55, close=True)
-        else:
-            f.dot(pr, n, 0, ORANGE, r=3.4)
-        T(f, pr.sx(n), pr.sy(0) + 22, str(n), size=FS, opacity=0.9)
-    T(f, 370, 276, rich([("n", "i")], FS), size=FS)
-    T(f, 264, pr.sy(1) + 5, "1", size=FS, anchor="end")
-    FIGS[f.fid] = f.render(cap(9, "왼쪽은 홀수 <i>n</i>의 eigenfunction을 작은 <i>n</i>부터 같은 크기로 더해 normalize한 |<i>ψ</i>|<sup>2</sup>이다. "
-        "더하는 항이 많을수록 <i>L</i>/2에 모인다. 오른쪽은 energy eigenstate <i>n</i>에서 발견될 상대 확률이다."))
-
-
-# ---------------------------------------------------------------- 그림 10 (Problem 2.29)
-def p2_29():
-    f = Fig("gqm-p2-29", W, 286)
-    pn = Panel(20, 18, 440, 232, xmin=-3.3, xmax=3.3, ymin=-1.0, ymax=1.28)
-    arr(f, pn, (-3.3, 0), (3.3, 0), INK, width=1.2, opacity=0.7)
-    u = lambda x: math.exp(-abs(x))
-    line(f, pn, samp(lambda x: (x, u(x)), -3.1, 0, 90) + samp(lambda x: (x, u(x)), 0, 3.1, 90), BLUE, width=2.8)
-    arr(f, pn, (0, 0), (0, -0.92), ORANGE, width=3.4)
-    T(f, pn.sx(0) + 12, pn.sy(-0.62), rich([("V", "i"), " = −", ("ν", "i"), ("0", "_"), ("δ", "i"), "(", ("x", "i"), ")"], FS), size=FS, anchor="start", color=ORANGE, weight="700")
-    # 꺾인 자리의 두 접선
-    for s in (-1, 1):
-        line(f, pn, [(0, 1), (s * 0.92, 0.08)], INK, width=1.3, dash="5 4", opacity=0.75)
-    T(f, pn.sx(-0.30), pn.sy(1.06), rich(["slope +", ("κu", "i"), "(0)"], FS), size=FS, anchor="end")
-    T(f, pn.sx(0.30), pn.sy(1.06), rich(["slope −", ("κu", "i"), "(0)"], FS), size=FS, anchor="start")
-    # 1/κ 눈금
-    line(f, pn, [(1, 0), (1, u(1))], INK, width=1.2, dash="3 3", opacity=0.7)
-    T(f, pn.sx(1), pn.sy(0) + 21, rich(["1/", ("κ", "i")], FS), size=FS)
-    T(f, pn.sx(1.55), pn.sy(0.36), rich([("e", "i"), ("−κ|x|", "i^")], 18), size=18, anchor="start", color=BLUE, weight="700")
-    T(f, pn.sx(3.25), pn.sy(0) + 21, rich([("x", "i")], FS), size=FS)
-    FIGS[f.fid] = f.render(cap(10, "<i>δ</i>-function 퍼텐셜의 bound state. 원점 밖에서는 지수함수로 줄어들고 원점에서 기울기가 꺾인다. "
-        "기울기가 꺾이는 크기 2<i>κu</i>(0)이 퍼텐셜의 세기 <i>ν</i><sub>0</sub>으로 정해지므로 <i>κ</i>는 한 값뿐이다."))
-
-
-# ---------------------------------------------------------------- 그림 11 (Problem 2.39)
-def p2_39():
-    f = Fig("gqm-p2-39", W, 296)
-    jm = lambda r: r * math.exp(-r)                            # n=2, l=1, |m_l|=1, θ=π/2. r 의 단위는 a0
-    for left, sg, col, name in ((10, 1, BLUE, "+1"), (256, -1, ORANGE, "−1")):
-        pn = Panel(left, 36, 214, 214, xmin=-3.9, xmax=3.9, ymin=-3.9, ymax=3.9)
-        T(f, left + 107, 20, rich([("m", "i"), ("l", "i_"), " = " + name], 17), size=17, weight="700", color=col)
-        arr(f, pn, (-3.9, 0), (3.9, 0), INK, width=1.0, opacity=0.45)
-        arr(f, pn, (0, -3.9), (0, 3.9), INK, width=1.0, opacity=0.45)
-        for r, cnt, off in ((1.0, 5, 18), (2.0, 8, 22.5), (3.0, 12, 15)):
-            line(f, pn, samp(lambda t: (r * math.cos(t), r * math.sin(t)), 0, 2 * PI, 90), INK, width=0.9, opacity=0.25, close=True)
-            for i in range(cnt):
-                t = math.radians(off + 360.0 * i / cnt)
-                h = 1.2 * jm(r) / jm(1.0) / 2
-                c, d = (r * math.cos(t), r * math.sin(t)), (-sg * math.sin(t), sg * math.cos(t))
-                arr(f, pn, (c[0] - h * d[0], c[1] - h * d[1]), (c[0] + h * d[0], c[1] + h * d[1]), col, width=2.1)
-        f.raw('<circle cx="%.1f" cy="%.1f" r="5" fill="none" stroke="%s" stroke-width="1.5"/>' % (pn.sx(0), pn.sy(0), INK))
-        f.dot(pn, 0, 0, INK, r=1.8)
-        T(f, pn.sx(3.9) - 2, pn.sy(0) + 20, rich([("x", "i")], FS), size=FS, anchor="end")
-        T(f, pn.sx(0) + 9, pn.sy(3.9) + 11, rich([("y", "i")], FS), size=FS, anchor="start")
-    T(f, 240, 282, rich([("z", "i"), " axis: out of the page"], FS), size=FS, opacity=0.9)
-    FIGS[f.fid] = f.render(cap(11, "수소 원자의 <i>n</i> = 2, <i>l</i> = 1인 두 state에서 <i>z</i> = 0인 평면의 <b>j</b>를 <i>z</i>축 위에서 내려다본 것. "
-        "화살표의 길이는 그 화살표 가운데에서의 <b>j</b>의 크기에 비례하고, 원의 반지름은 <i>a</i><sub>0</sub>, 2<i>a</i><sub>0</sub>, 3<i>a</i><sub>0</sub>이다."))
-
-
 local_potential()
 bound_scattering()
 shooting()
 flux_cell()
 phase_front()
 hj_rays()
-p2_24()
-p2_28()
-p2_29()
-p2_39()
 
 if __name__ == "__main__":
     main(FIGS, "03")

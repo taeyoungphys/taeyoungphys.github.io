@@ -775,6 +775,19 @@ details.qm-ref {
   &[open] > summary { margin-bottom: 0.9em; }
 }
 
+/* 풀이에서 틀린 곳을 표시하는 검정색 박스 (과목 공통).
+   문장과 줄 안의 수식은 <span class="sol-wrong">…</span> 로 감싼다.
+   별행 수식은 \bbox[#000, 6px, border: 1px solid #8b93a5]{…} 로 쓴다. 색을 바꿀 때는 둘을 함께 고칠 것 */
+.sol-wrong {
+  display: inline-block;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 0.2em 0.5em;
+  vertical-align: middle;
+  background: #000;
+  border: 1px solid #8b93a5;
+}
+
 /* 안내 상자: 테마 값(0.75em)은 본문보다 너무 작다.
    글 끝의 "이전 · 다음"에 쓰는 .notice--primary 는 작은 글씨 그대로 둔다 */
 .notice,

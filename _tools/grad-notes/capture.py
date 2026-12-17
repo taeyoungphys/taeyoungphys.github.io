@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """강의 PDF 에서 그림과 표를 잘라 블로그용 PNG 로 저장한다.
 
-    python capture.py                  28장 모두
+    python capture.py                  표의 그림 모두
     python capture.py l10-p04-kshell   이름을 준 것만
 
 영역은 쪽 크기를 1100 × 825 로 보았을 때의 (왼쪽, 위, 오른쪽, 아래) 좌표다.
@@ -18,6 +18,11 @@ PDFS = os.path.normpath(os.path.join(SITE, "..", "documents", "99_materials", "0
 OUT = os.path.join(SITE, "assets", "g", "lphr6svo0euh", "qm")
 
 LECTURE = {
+    "01": "chap01_01_Stern-Gerlach Experiment.pdf",
+    "03": "chap01_03_Measurement.pdf",
+    "05": "chap01_05_Change of Basis, Position, Momentum, & Translation.pdf",
+    "07": "07_chap02_Time-evolution & Shrodinger equation_수정보완_01.pdf",
+    "08": "chap01_08_Shrodinger vs Heigenberg picture.pdf",
     "09": "09_chap02_simple Harmonic oscillator.pdf",
     "10": "10_chap02_Density of State - Gauge Transformation.pdf",
     "11": "11_chap03_Rotations and Angular Momentum Commutation Relations.pdf",
@@ -28,6 +33,17 @@ LECTURE = {
 
 # 파일 이름 → 영역. 강의 번호와 쪽은 이름에서 읽는다 (l10-p04-kshell → 강의 10, 4쪽)
 CROPS = {
+    "l01-p04-sg-apparatus":      (285, 245, 965, 640),
+    "l01-p07-classical-quantum": (15, 98, 525, 540),
+    "l01-p08-sequential":        (112, 98, 885, 540),
+    "l01-p10-filters":           (0, 145, 595, 450),
+    "l01-p10-axes":              (636, 140, 1082, 595),
+    "l03-p02-measurement":       (45, 225, 1055, 582),
+    "l03-p05-eigen-vs-expect":   (85, 562, 966, 733),
+    "l03-p06-selective":         (595, 118, 1010, 308),
+    "l05-p12-two-paths":         (704, 330, 1046, 634),
+    "l07-p15-precession":        (825, 188, 988, 655),
+    "l08-p11-picture-table":     (50, 128, 1008, 360),
     "l09-p01-spring":            (515, 480, 1045, 645),
     "l09-p08-eigenvalue-table":  (100, 228, 920, 568),
     "l10-p01-spheres":           (470, 485, 1055, 722),

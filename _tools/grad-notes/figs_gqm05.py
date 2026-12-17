@@ -7,7 +7,6 @@
     gqm-local-phase  그림 4   어디서나 같은 phase 와 위치마다 다른 phase
     gqm-ab-shell     그림 5   solenoid 를 둘러싼 shell 과 얇은 shell 의 에너지
     gqm-ab-paths     그림 6   flux 를 사이에 둔 두 경로와 간섭 구역의 세기
-    gqm-p2-49        그림 7   Problem 2.49, 원운동 궤도와 Landau level
 """
 from gqm_common import *  # noqa: F401,F403
 
@@ -186,48 +185,7 @@ def ab_paths():
         "<i>Φ<sub>B</sub></i>가 2πħ<i>c</i>/|<i>e</i>|만큼 변할 때마다 같은 값으로 돌아온다."))
 
 
-# ---------------------------------------------------------------- 그림 7 (Problem 2.49)
-def p2_49():
-    f = Fig("gqm-p2-49", W, 320)
-    pl = Panel(8, 40, 200, 200, xmin=-2, xmax=2, ymin=-2, ymax=2)
-    T(f, 108, 22, rich([("xy", "i"), " plane"], 17), size=17, weight="700")
-    for i in (-1.6, 1.6):
-        for j in (-1.6, 1.6):
-            out_of_page(f, *pl.p(i, j), r=7)
-    T(f, pl.sx(-1.6) + 12, pl.sy(1.6) + 6, rich([("B", "b")], FS), size=FS, weight="700", anchor="start")
-    C = circ(0, 0, 1.25, 0, 2 * PI, 120)
-    line(f, pl, C, BLUE, width=2.6, close=True)
-    for k in (64, 104):
-        line(f, pl, [C[k - 1], C[k]], BLUE, width=2.6, arrow=True)
-    t = math.radians(35)
-    x, y = 1.25 * math.cos(t), 1.25 * math.sin(t)
-    arr(f, pl, (x, y), (x - 0.85 * math.sin(t), y + 0.85 * math.cos(t)), ORANGE, width=2.8)
-    arr(f, pl, (x, y), (x - 0.8 * math.cos(t), y - 0.8 * math.sin(t)), AQUA, width=2.8)
-    f.dot(pl, x, y, INK, r=4.5)
-    u = pl.p(x - 0.85 * math.sin(t), y + 0.85 * math.cos(t))
-    T(f, u[0] - 8, u[1] + 4, rich([("Π", "b")], FS), size=FS, color=ORANGE, weight="700", anchor="end")
-    u = pl.p(x - 0.8 * math.cos(t), y - 0.8 * math.sin(t))
-    T(f, u[0] - 6, u[1] + 18, "force", size=FS, color=AQUA, weight="700")
-    T(f, 108, 268, rich([("e", "i"), " &lt; 0"], FS), size=FS)
-    pr = Panel(258, 40, 160, 212, xmin=-1.5, xmax=1.5, ymin=0, ymax=4.75)
-    T(f, 338, 22, "Landau levels", size=17, weight="700")
-    line(f, pr, [(-1.5, 0), (1.5, 0)], INK, width=1.2, opacity=0.8, arrow=True)
-    line(f, pr, [(0, 0), (0, 4.75)], INK, width=1.2, opacity=0.6, arrow=True)
-    for n in range(4):
-        g = lambda k: (k, n + 0.5 + 0.5 * k * k)
-        line(f, pr, samp(g, -1.4, 1.4, 60), ORANGE, width=2.6)
-        f.dot(pr, 0, n + 0.5, INK, r=3)
-        T(f, pr.sx(1.4) + 8, pr.sy(n + 0.5 + 0.98) + 8, rich([("n", "i"), " = %d" % n], FS), size=FS, anchor="start")
-    darrow(f, pr, (-0.42, 0.62), (-0.42, 1.56), BLUE, width=1.8, opacity=1)
-    T(f, pr.sx(-0.55), pr.sy(1.12) + 0, rich([("ħω", "i")], FS), size=FS, color=BLUE, weight="700", anchor="end")
-    T(f, pr.sx(0) + 10, 52, rich([("E", "i")], FS), size=FS, anchor="start")
-    T(f, pr.sx(1.5), pr.sy(0) + 20, rich([("k", "i")], FS), size=FS)
-    T(f, 338, 300, rich([("ω", "i"), " = |", ("eB", "i"), "|/", ("mc", "i")], FS), size=FS)
-    FIGS[f.fid] = f.render(cap(7, "종이 밖으로 나오는 <b>B</b> 속의 전자. 왼쪽은 고전 궤도를 +<i>z</i> 쪽에서 본 것으로, 힘이 늘 중심을 향하고 전자는 반시계 방향으로 돈다. "
-        "오른쪽은 (b)에서 얻는 에너지이다. <i>xy</i>평면의 운동은 간격이 ħ<i>ω</i>인 level이 되고, 여기에 <i>z</i> 방향의 운동 에너지 ħ²<i>k</i>²/2<i>m</i>이 더해진다."))
-
-
-for fn in (two_gauges, local_phase, ab_shell, ab_paths, p2_49):
+for fn in (two_gauges, local_phase, ab_shell, ab_paths):
     fn()
 
 if __name__ == "__main__":

@@ -3,21 +3,12 @@
 
     (그림 1, 2 는 강의 13 p.3, 그림 3 은 강의 13 p.5 캡처)
     gqm-su2-cover  그림 4  마주 보는 U 와 −U 가 한 R 로 가는 대응
-    gqm-p3-10      그림 5  Problem 3.10 — 차례로 돌린 rotation 과 한 번에 돌린 rotation
 
 회전은 모두 active rotation 이고, 자리는 matrix 로 계산한다.
 """
 from gqm_common import *  # noqa: F401,F403
 
 FIGS = {}
-
-
-def turn(n, t, p):
-    """단위벡터 n 둘레로 오른손 방향으로 t 만큼 돌린 벡터 (Rodrigues)."""
-    c, s = math.cos(t), math.sin(t)
-    nxp = (n[1] * p[2] - n[2] * p[1], n[2] * p[0] - n[0] * p[2], n[0] * p[1] - n[1] * p[0])
-    d = sum(a * b for a, b in zip(n, p))
-    return tuple(c * p[k] + s * nxp[k] + (1 - c) * d * n[k] for k in range(3))
 
 
 # ---------------------------------------------------------------- 그림 4
@@ -73,75 +64,7 @@ def su2_cover():
         "구별하려고 조금 벌려 그렸다. 마주 보는 <i>U</i>와 −<i>U</i>는 같은 <i>R</i>로 간다."))
 
 
-# ---------------------------------------------------------------- 그림 5
-AZ, EL, TH, PH = -144, 20, 60, 30   # 세 호와 한 호가 모두 앞면에 놓이는 방향과 출발점
-
-
-def p3_10():
-    f = Fig("gqm-p3-10", W, 340)
-    al, be, ga = (math.radians(q) for q in (45, 90, 45))
-    th = 2 * math.acos(math.cos((al + ga) / 2) * math.cos(be / 2))
-    s = math.sin(th / 2)
-    n = (-math.sin((al - ga) / 2) * math.sin(be / 2) / s, math.cos((al - ga) / 2) * math.sin(be / 2) / s,
-         math.sin((al + ga) / 2) * math.cos(be / 2) / s)
-    ez, ey = (0, 0, 1), (0, 1, 0)
-    t0, p0 = math.radians(TH), math.radians(PH)
-    A = (math.sin(t0) * math.cos(p0), math.sin(t0) * math.sin(p0), math.cos(t0))
-    P1 = turn(ez, ga, A)
-    P2 = turn(ey, be, P1)
-    B = turn(ez, al, P2)
-    assert abs(th - 2 * math.pi / 3) < 1e-12 and max(abs(a - b) for a, b in zip(B, turn(n, th, A))) < 1e-12
-    V = View(az=AZ, el=EL)
-    nv = (-V.sa * V.ce, -V.ca * V.ce, V.se)
-    vis = lambda p: sum(a * b for a, b in zip(p, nv))
-    f.raw('<line x1="240" y1="20" x2="240" y2="316" stroke="%s" stroke-width="1" opacity="0.22"/>' % INK)
-    for x0, left in ((2, True), (244, False)):
-        pl = Panel(x0, 30, 234, 234, xmin=-1.30, xmax=1.36, ymin=-1.26, ymax=1.40)
-        circ = samp(lambda t: (math.cos(t), math.sin(t)), 0, 2 * math.pi, 120)
-        area(f, pl, circ, INK, op=0.06)
-        line(f, pl, circ, INK, width=1.1, opacity=0.4, close=True)
-        run = []
-        for p in samp(lambda t: (math.cos(t), math.sin(t), 0), -math.pi, math.pi, 240) + [None]:
-            if p and vis(p) > 0:
-                run.append(V(p))
-            else:
-                if len(run) > 1:
-                    line(f, pl, run, INK, width=1.0, opacity=0.3)
-                run = []
-        for nm, v, k, off in (("x", (1, 0, 0), 1.42, (-8, 12)), ("y", (0, 1, 0), 1.50, (8, 12)), ("z", (0, 0, 1), 1.38, (13, 8))):
-            q = V(tuple(k * c for c in v))
-            line(f, pl, [V((0, 0, 0)), V(v)], INK, width=1.0, opacity=0.3, dash="4 4")
-            arr(f, pl, V(v), q, INK, width=1.2, opacity=0.7)
-            p = pl.p(*q)
-            T(f, p[0] + off[0], p[1] + off[1], rich([(nm, "i")], FS), size=FS)
-        if left:
-            for ax, t, p, col in ((ez, ga, A, BLUE), (ey, be, P1, ORANGE), (ez, al, P2, AQUA)):
-                pts = samp(lambda u: turn(ax, u, p), 0, t, 60)
-                assert min(map(vis, pts)) > 0
-                line(f, pl, [V(q) for q in (pts[:-5] if col == AQUA else pts)], col, width=2.6, arrow=True)
-        else:
-            pts = samp(lambda u: turn(n, u, A), 0, th, 80)
-            assert min(map(vis, pts)) > 0
-            line(f, pl, [V(q) for q in pts[:-4]], INK, width=2.6, arrow=True)
-            arr(f, pl, V((0, 0, 0)), V(tuple(1.36 * c for c in n)), INK, width=2.2, dash="6 4")
-            p = pl.p(*V(tuple(1.36 * c for c in n)))
-            T(f, p[0] + 12, p[1] + 2, rich([("n", "b"), ("ˆ", "h", -0.54 * FS)], FS), size=FS)
-        for q, nm in ((A, "A"), (B, "B")):
-            f.dot(pl, *V(q), INK, r=5)
-            LAB = {"A": (-14, 5), "B": (-2, 23)}[nm]
-            p = pl.p(*V(q))
-            T(f, p[0] + LAB[0], p[1] + LAB[1], nm, size=FS, weight="700")
-    y = 290
-    T(f, 14, y, rich(["1. ", ("γ", "i"), " = 45° about ", ("z", "i")], FS), size=FS, color=BLUE, weight="700", anchor="start")
-    T(f, 14, y + 20, rich(["2. ", ("β", "i"), " = 90° about ", ("y", "i")], FS), size=FS, color=ORANGE, weight="700", anchor="start")
-    T(f, 14, y + 40, rich(["3. ", ("α", "i"), " = 45° about ", ("z", "i")], FS), size=FS, color=AQUA, weight="700", anchor="start")
-    T(f, 361, y + 20, rich([("θ", "i"), " = 120° about ", ("n", "b"), ("ˆ", "h", -0.54 * FS)], FS), size=FS, weight="700")
-    FIGS[f.fid] = f.render(cap(5, "<i>α</i> = <i>γ</i> = 45°, <i>β</i> = 90°인 rotation이 구면 위의 점 A를 옮기는 길. 왼쪽은 <i>z</i>축, <i>y</i>축, "
-        "<i>z</i>축 둘레로 차례로 돌린 것이고, 오른쪽은 <b>n̂</b> 둘레로 120°만큼 한 번에 돌린 것이다. 지나는 길은 다르지만 도착하는 점 B는 같다."))
-
-
 su2_cover()
-p3_10()
 
 if __name__ == "__main__":
     main(FIGS, "08")
