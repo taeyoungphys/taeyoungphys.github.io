@@ -10,6 +10,8 @@
     keepStars(body);
     keepBrackets(body);
     zoomFigures(body);
+    contentsButton(body);
+    foldLongSolutions(body);
   }
 
   function textNodes(root, skip) {
@@ -131,6 +133,108 @@
       };
       check();
       new ResizeObserver(check).observe(pic);
+    });
+  }
+
+  /* ── 3-가. 글 중간에서 여는 목차 (1023px 이하. PC 는 오른쪽에 목차가 늘 있다) ──
+     맨 위 목차가 화면에서 사라지면 오른쪽 아래에 단추가 나온다. 누르면 지금 절이 표시된 전체 목차가 뜬다 */
+  function contentsButton(body) {
+    var top = body.querySelector('.toc'), menu = top && top.querySelector('.toc__menu');
+    if (!menu || !window.HTMLDialogElement || !window.IntersectionObserver) return;
+    var box, btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'note-toc-btn';
+    btn.textContent = '목차';
+    btn.setAttribute('aria-haspopup', 'dialog');
+    btn.hidden = true;
+    document.body.appendChild(btn);
+    new IntersectionObserver(function (list) {
+      var e = list[list.length - 1];
+      btn.hidden = e.isIntersecting || e.boundingClientRect.top > 0;
+    }).observe(top);
+
+    function target(a) {
+      return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+    }
+
+    function make() {
+      box = document.createElement('dialog');
+      box.className = 'note-toc';
+      box.setAttribute('aria-label', '목차');
+      box.innerHTML = '<div class="note-toc__head"><span>목차</span><button type="button" class="note-toc__close" aria-label="닫기">✕</button></div>';
+      var nav = document.createElement('nav'), list = menu.cloneNode(true);
+      list.className = 'note-toc__list';
+      list.querySelectorAll('.active').forEach(function (e) { e.classList.remove('active'); });
+      nav.appendChild(list);
+      box.appendChild(nav);
+      document.body.appendChild(box);
+      box.addEventListener('click', function (e) {
+        var a = e.target.closest('a[href^="#"]');
+        if (e.target === box || e.target.closest('.note-toc__close')) box.close();     // 바깥과 닫기 단추
+        if (!a) return;
+        e.preventDefault();
+        e.stopPropagation();                                   // 테마의 천천히 미는 동작과 겹치지 않게
+        box.close();
+        goTo(target(a), a.getAttribute('href'));
+      });
+    }
+
+    btn.addEventListener('click', function () {
+      if (!box) make();
+      // 화면 위쪽을 지난 마지막 제목이 지금 절이다. 접힌 글 안의 제목은 자리가 없으므로 건너뛴다
+      var now = null;
+      box.querySelectorAll('.note-toc__list a').forEach(function (a) {
+        var h = target(a);
+        a.removeAttribute('aria-current');
+        if (h && h.getClientRects().length && !h.closest('details:not([open])') && h.getBoundingClientRect().top < 90) now = a;
+      });
+      box.showModal();
+      if (!now) return;
+      now.setAttribute('aria-current', 'true');
+      now.focus({ preventScroll: true });
+      now.scrollIntoView({ block: 'center', behavior: 'instant' });
+    });
+  }
+
+  /* 절로 간다. 접힌 글 안의 제목이면 먼저 펼친다. 펼친 글의 수식이 다시 그려져 자리가 밀리면 한 번 더 맞춘다 */
+  function goTo(h, hash) {
+    if (!h) return;
+    var opened = unfold(h);
+    if (hash && location.hash !== hash) history.pushState(null, '', hash);
+    h.tabIndex = -1;
+    h.focus({ preventScroll: true });
+    h.scrollIntoView({ block: 'start', behavior: 'instant' });
+    if (!opened) return;
+    var y = window.scrollY;
+    setTimeout(function () {
+      if (Math.abs(window.scrollY - y) < 2) h.scrollIntoView({ block: 'start', behavior: 'instant' });   // 그사이 손으로 밀었으면 두고
+    }, 400);
+  }
+  function unfold(e) {
+    var opened = false;
+    for (var d = e.closest('details'); d; d = d.parentElement.closest('details')) if (!d.open) d.open = opened = true;
+    return opened;
+  }
+
+  /* ── 3-다. 펼친 풀이가 한 화면보다 길면 끝에 「접기」를 둔다. 누르면 접고 그 풀이의 제목으로 간다 ── */
+  function foldLongSolutions(body) {
+    if (!window.ResizeObserver) return;
+    body.querySelectorAll('details').forEach(function (d) {
+      var head = d.querySelector('summary'), btn = document.createElement('button');
+      if (!head) return;
+      btn.type = 'button';
+      btn.className = 'note-fold-btn';
+      btn.textContent = '접기';
+      btn.hidden = true;
+      d.appendChild(btn);
+      btn.addEventListener('click', function () {
+        d.open = false;
+        head.focus({ preventScroll: true });
+        head.scrollIntoView({ block: 'start', behavior: 'instant' });
+      });
+      var check = function () { btn.hidden = !d.open || d.offsetHeight < window.innerHeight; };
+      d.addEventListener('toggle', check);
+      new ResizeObserver(check).observe(d);
     });
   }
 

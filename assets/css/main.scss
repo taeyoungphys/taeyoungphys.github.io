@@ -1020,3 +1020,120 @@ details.qm-ref {
   cursor: pointer;
 }
 @media print { .note-zoom-btn, .note-zoom { display: none !important; } }
+
+/* ── 3-가. 글 중간에서 여는 목차 (physics-note.js 가 만든다. PC 는 오른쪽에 목차가 있으므로 1023px 이하에서만) ── */
+.note-toc-btn {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 900;
+  min-width: 56px;
+  height: 44px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: #eaeaea;
+  background: rgba(49, 56, 69, 0.95);
+  border: 1px solid #6b7587;
+  border-radius: 22px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+
+  &[hidden] { display: none; }
+}
+@media (min-width: 64em) { .note-toc-btn { display: none; } }
+body:has(.friends-widget:not(.collapsed)) .note-toc-btn { visibility: hidden; }      /* 친구 목록을 펼쳤을 때 겹치지 않게 */
+
+.note-toc {
+  box-sizing: border-box;
+  width: 420px;
+  max-width: calc(100vw - 24px);
+  max-height: 80vh;
+  margin: auto 12px 12px auto;                        /* 단추가 있던 오른쪽 아래에 */
+  padding: 0;
+  color: #eaeaea;
+  background: #252a34;
+  border: 1px solid #6b7587;
+  border-radius: 10px;
+  overflow: hidden;
+
+  &::backdrop { background: rgba(0, 0, 0, 0.6); }
+
+  nav { flex: 1 1 auto; overflow: auto; overscroll-behavior: contain; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  li { margin: 0; }
+  a {
+    display: block;
+    padding: 11px 16px;
+    font-size: 15px;
+    line-height: 1.45;
+    color: #eaeaea;
+    text-decoration: none;
+    word-break: keep-all;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+    &:focus-visible { outline: 2px solid #6aa0ff; outline-offset: -2px; }
+    &[aria-current] { background: rgba(255, 255, 255, 0.13); box-shadow: inset 4px 0 0 #eaeaea; font-weight: 700; }
+  }
+  ul ul a { padding-left: 30px; color: #c9ced6; }
+  ul ul ul a { padding-left: 44px; }
+}
+.note-toc[open] { display: flex; flex-direction: column; }
+.note-toc__head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 16px;
+  font-size: 15px;
+  font-weight: 700;
+  background: #313845;
+}
+.note-toc__close {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-size: 18px;
+  line-height: 1;
+  color: #eaeaea;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.note-toc-btn:focus-visible,
+.note-toc__close:focus-visible,
+.note-fold-btn:focus-visible { outline: 2px solid #6aa0ff; outline-offset: -2px; }
+.physics-note .page__content h2,
+.physics-note .page__content h3,
+.physics-note .page__content h4,
+.physics-note .page__content summary { scroll-margin-top: 20px; }
+.physics-note .page__content h2:focus,
+.physics-note .page__content h3:focus,
+.physics-note .page__content h4:focus { outline: 0; }          /* 목차에서 온 제목. 초점은 읽는 순서를 옮기려고 준다 */
+
+/* ── 3-나. 글 끝 이동은 제목이 있는 줄 하나만 남긴다 ── */
+.physics-note .pagination { display: none; }
+
+/* ── 3-다. 긴 풀이 끝의 「접기」 ── */
+.note-fold-btn {
+  display: block;
+  min-width: 88px;
+  height: 44px;
+  margin: 1em auto 0.3em;
+  padding: 0 1.2em;
+  font: inherit;
+  font-size: 14px;
+  color: #c9ced6;
+  background: none;
+  border: 1px solid #5b6575;
+  border-radius: 6px;
+  cursor: pointer;
+
+  &[hidden] { display: none; }
+  &:hover { color: #fff; border-color: #8b93a5; }
+}
+@media print { .note-toc-btn, .note-toc, .note-fold-btn { display: none !important; } }
+
+/* ── 3-라. 과목 카드의 흐린 편수 글씨 ── */
+.physics-note .ugrad-pick__count { font-size: 13px; opacity: 0.8; }
