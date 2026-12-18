@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""양자역학 1 · 부록 0A 복소수 워밍업 — 그림 모듈.
+"""양자역학 1 · 부록 0A 복소수 — 그림 모듈.
 
 원고: documents/20_QM_0A_초안.md
     python figs_qm0a.py ../../../documents/20_QM_0A_초안.md   → 이 편 원고에만 그림을 끼워 넣는다

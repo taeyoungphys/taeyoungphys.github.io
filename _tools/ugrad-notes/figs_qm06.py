@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""양자역학 1 · 06 확률의 흐름과 continuity equation — 그림 모듈.
+"""양자역학 1 · 06 확률의 흐름과 확률에 대한 연속 방정식 — 그림 모듈.
 
 원고: documents/17_QM_06_초안.md
     python figs_qm06.py ../../../documents/17_QM_06_초안.md   → 이 편 원고에만 그림을 끼워 넣는다

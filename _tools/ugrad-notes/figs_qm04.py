@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""양자역학 1 · 04 Ensemble — expectation value는 무엇의 평균인가 — 그림 모듈.
+"""양자역학 1 · 04 앙상블 — 그림 모듈.
 
 원고: documents/16_QM_04_초안.md
     python figs_qm04.py ../../../documents/16_QM_04_초안.md   → 이 편 원고에만 그림을 끼워 넣는다

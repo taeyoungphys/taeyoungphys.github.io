@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""양자역학 1 · 05 Normalization — 그림 모듈.
+"""양자역학 1 · 05 정규화 — 그림 모듈.
 
 원고: documents/11_QM_05_초안.md
     python figs_qm05.py ../../../documents/11_QM_05_초안.md   → 이 편 원고에만 그림을 끼워 넣는다

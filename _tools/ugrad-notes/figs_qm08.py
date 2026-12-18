@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""양자역학 1 · 08 Uncertainty principle: 파동과 Fourier 짝 — 그림 모듈.
+"""양자역학 1 · 08 불확정성 원리 — 그림 모듈.
 
 원고: documents/13_QM_08_초안.md
     python figs_qm08.py ../../../documents/13_QM_08_초안.md   → 이 편 원고에만 그림을 끼워 넣는다

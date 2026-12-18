@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""양자역학 1 · 09 Ground state 에너지 — 갇힌 입자는 멈출 수 없다 — 그림 모듈.
+"""양자역학 1 · 09 바닥 상태 에너지 — 그림 모듈.
 
 원고: documents/18_QM_09_초안.md
     python figs_qm09.py ../../../documents/18_QM_09_초안.md   → 이 편 원고에만 그림을 끼워 넣는다

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""양자역학 1 · 07 운동량과 Ehrenfest theorem — 그림 모듈.
+"""양자역학 1 · 07 에렌페스트 정리 — 그림 모듈.
 
 원고: documents/12_QM_07_초안.md
     python figs_qm07.py ../../../documents/12_QM_07_초안.md   → 이 편 원고에만 그림을 끼워 넣는다

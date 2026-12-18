@@ -1,5 +1,5 @@
 ---
-title: "학부생을 위한 양자역학 1 — 0A 복소수 워밍업"
+title: "학부생을 위한 양자역학 1 — 0A 복소수"
 excerpt: "Wave function이 복소함수라서 필요한 것들 — 켤레와 크기, Euler 공식, phase, 복소 지수의 미분. 막힐 때 찾아보는 글이다."
 subject: "양자역학 1"
 kind: reference
@@ -635,5 +635,5 @@ $$\lvert\Psi\rvert^2 = (c_1\psi_1 + c_2\psi_2)^2$$
 
 ---
 
-[전체 목차](/u/q1tedws01c/qm/) ｜ [QM 01 Schrödinger equation: operator에서 세우기](/u/q1tedws01c/qm-01/) · 다음 →
+[전체 목차](/u/q1tedws01c/qm/) ｜ [QM 01 연산자로부터 시작하는 슈뢰딩거 방정식](/u/q1tedws01c/qm-01/) · 다음 →
 {: .notice--primary}

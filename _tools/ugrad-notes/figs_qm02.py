@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""양자역학 1 · 02 Statistical interpretation과 측정, 그리고 세 가지 해석 — 그림 모듈.
+"""양자역학 1 · 02 양자역학의 통계론적 해석 — 그림 모듈.
 
 원고: documents/15_QM_02_초안.md
     python figs_qm02.py ../../../documents/15_QM_02_초안.md   → 이 편 원고에만 그림을 끼워 넣는다
