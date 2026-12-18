@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """양자역학 1 · 부록 0A 복소수 — 그림 모듈.
 
-원고: documents/20_QM_0A_초안.md
-    python figs_qm0a.py ../../../documents/20_QM_0A_초안.md   → 이 편 원고에만 그림을 끼워 넣는다
+원고: documents/01_학부_노트/01_양자역학1/99_QM_0A_초안.md
+    python figs_qm0a.py ../../../documents/01_학부_노트/01_양자역학1/99_QM_0A_초안.md   → 이 편 원고에만 그림을 끼워 넣는다
     python figs_qm0a.py --own                          → 위와 같다 (원고 경로를 모듈이 안다)
     python figs_qm0a.py                                → figs-qm0a-preview.html (이 편 그림만)
 
@@ -23,7 +23,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from figs_qm_common import *  # noqa: E402,F401,F403
 
-MANUSCRIPT = "20_QM_0A_초안.md"
+MANUSCRIPT = "01_학부_노트/01_양자역학1/99_QM_0A_초안.md"
 FIGS = {}
 
 # ---------------------------------------------------------------- 이 편에서만 쓰는 도우미

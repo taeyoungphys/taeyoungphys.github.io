@@ -105,9 +105,9 @@ ok("1.32(b) ⟨x⟩ 는 l 만큼 늘고 ⟨p⟩ 는 그대로",
 # ---------------------------------------------------------------- 영어 지문
 HERE = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.normpath(os.path.join(HERE, "..", "..", "..", "..", "documents"))
-BOOK = os.path.join(DOCS, "99_materials", "01_QM", "sakurai-quantum mechanics 3rd ed.pdf")
+BOOK = os.path.join(DOCS, "99_materials", "01_QM", "99_sakurai-quantum mechanics 3rd ed.pdf")
 PAGE = {"1.12": 56, "1.15": 57, "1.23": 59, "1.26": 59, "1.28": 60, "1.32": 61}
-draft = glob.glob(os.path.join(DOCS, "21_대학원_QM", "ch1-ex_*.md"))
+draft = glob.glob(os.path.join(DOCS, "02_대학원_양자역학", "[0-9][0-9]_ch1-ex_*.md"))
 words = lambda s: re.findall(r"[A-Za-z]{3,}", s.replace("ﬁ", "fi").replace("ﬂ", "fl"))
 
 

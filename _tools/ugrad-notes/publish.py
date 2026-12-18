@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""원고(documents/*.md) → 블로그 글(_ugrad/*.md).
+"""원고(documents/01_학부_노트/*/*.md) → 블로그 글(_ugrad/*.md).
 
 원고가 원본이다. 블로그 쪽 파일은 이 스크립트가 만들므로 직접 고치지 않는다.
 
-    python publish.py ../../../documents/08_ED_0A_초안.md ed-0a
+    python publish.py ../../../documents/01_학부_노트/02_전자기학2/99_ED_0A_초안.md ed-0a
 
 하는 일
   0. 홑 $ 수식 속 _ * 를 kramdown 이 강조로 바꿔 버릴 자리가 있으면 줄 번호를 알리고 멈춘다
@@ -19,10 +19,11 @@
      표시가 없는 블록은 테마의 인용 모양 그대로 나온다
   5. griffiths-r.css(분리 벡터 기호 글꼴)를 assets/css/ 로 복사한다
 """
-import io, os, re, shutil, sys
+import io, os, re, shutil, sys, unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.normpath(os.path.join(HERE, "..", ".."))
+DOCS = os.path.normpath(os.path.join(SITE, "..", "documents"))
 
 NOTICE = "<!-- 원고 {src} 에서 _tools/ugrad-notes/publish.py 로 만든 파일. 여기서 고치지 말 것 -->"
 
@@ -156,7 +157,8 @@ def main():
     if name.startswith("_") or name in ("ed", "qm", "order"):
         sys.exit(f"글 이름으로 쓸 수 없다: {name}")
     text = io.open(src, encoding="utf-8").read()
-    src_name = "documents/" + os.path.basename(src)
+    rel = os.path.relpath(os.path.realpath(src), os.path.realpath(DOCS))   # documents 안의 경로 (01_학부_노트/01_양자역학1/…)
+    src_name = "documents/" + unicodedata.normalize("NFC", rel if not rel.startswith("..") else os.path.basename(src))
     hits = kramdown_traps(text)
     if hits:
         print("kramdown 이 홑 $ 수식 속 _ * '' 를 바꿔 버릴 자리 (원고 줄 번호):")

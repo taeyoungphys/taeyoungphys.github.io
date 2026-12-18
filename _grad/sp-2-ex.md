@@ -6,7 +6,7 @@ order: 290
 kind: exercise
 ---
 
-<!-- 원고 documents/23_대학원_고체물리/ch2-ex_Chapter_2_과제.md 에서 _tools/grad-notes/publish_sp.py 로 만든 파일. 여기서 고치지 말 것 -->
+<!-- 원고 documents/03_대학원_고체물리/07_ch2-ex_Chapter_2_과제.md 에서 _tools/grad-notes/publish_sp.py 로 만든 파일. 여기서 고치지 말 것 -->
 
 > **이 편의 출처**
 > - 필기 p.11–13

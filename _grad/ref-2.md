@@ -6,7 +6,7 @@ order: 902
 kind: exercise
 ---
 
-<!-- 원고 documents/21_대학원_QM/ref-2_참고_문제_2.md 에서 _tools/grad-notes/publish.py 로 만든 파일. 여기서 고치지 말 것 -->
+<!-- 원고 documents/02_대학원_양자역학/25_ref-2_참고_문제_2.md 에서 _tools/grad-notes/publish.py 로 만든 파일. 여기서 고치지 말 것 -->
 
 ### 문제 1
 

@@ -4,7 +4,7 @@
 Jekyll 없이 원고를 확인하려는 도구다. 블로그와 같은 MathJax 3 설정에
 griffiths-r.css(분리 벡터 기호 글꼴)를 붙이고, kramdown 의 {: .notice--xxx} 를 흉내 낸다.
 
-    python preview.py ../../../documents/08_ED_0A_초안.md      → 같은 폴더에 08_ED_0A_초안.html
+    python preview.py ../../../documents/01_학부_노트/02_전자기학2/99_ED_0A_초안.md      → 같은 폴더에 99_ED_0A_초안.html
 """
 import html, io, os, re, sys
 import mistune

@@ -22,7 +22,7 @@ from publish_sp import PARTS, SUBJECT, kind, load_words, slug  # noqa: E402
 
 args = [a for a in sys.argv[1:] if not a.startswith("--drafts")]
 OUT = args[0] if args else os.path.join(HERE, "..", "..", "_site")
-DRAFTS = os.path.normpath(os.path.join(HERE, "..", "..", "..", "documents", "23_대학원_고체물리"))
+DRAFTS = os.path.normpath(os.path.join(HERE, "..", "..", "..", "documents", "03_대학원_고체물리"))
 for a in sys.argv[1:]:
     if a.startswith("--drafts="):
         DRAFTS = a.split("=", 1)[1]

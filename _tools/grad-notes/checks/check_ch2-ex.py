@@ -200,11 +200,11 @@ ok("2.49(b) eB < 0 의 부호와 (Π_x² + Π_y²)/2 = n + ½", close(cm, -1j * 
 # ---------------------------------------------------------------- 영어 지문
 HERE = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.normpath(os.path.join(HERE, "..", "..", "..", "..", "documents"))
-BOOK = os.path.join(DOCS, "99_materials", "01_QM", "sakurai-quantum mechanics 3rd ed.pdf")
+BOOK = os.path.join(DOCS, "99_materials", "01_QM", "99_sakurai-quantum mechanics 3rd ed.pdf")
 PAGE = {"2.1": 138, "2.3": 138, "2.5": 138, "2.6": 138, "2.7": 139, "2.8": 139, "2.9": 139, "2.10": 139,
         "2.14": 141, "2.15": 141, "2.24": 143, "2.28": 144, "2.29": 144, "2.35": 146, "2.39": 146, "2.49": 148}
 MATH = {"exp", "eikx", "ipa", "eAx", "eAy"}                                            # 수식 속의 글자
-draft = glob.glob(os.path.join(DOCS, "21_대학원_QM", "ch2-ex_*.md"))
+draft = glob.glob(os.path.join(DOCS, "02_대학원_양자역학", "[0-9][0-9]_ch2-ex_*.md"))
 
 
 def words(s):

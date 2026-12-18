@@ -6,7 +6,7 @@ kind: reference
 order: 1
 ---
 
-<!-- 원고 documents/08_ED_0A_초안.md 에서 _tools/ugrad-notes/publish.py 로 만든 파일. 여기서 고치지 말 것 -->
+<!-- 원고 documents/01_학부_노트/02_전자기학2/99_ED_0A_초안.md 에서 _tools/ugrad-notes/publish.py 로 만든 파일. 여기서 고치지 말 것 -->
 
 ## 이 문서를 읽는 법
 

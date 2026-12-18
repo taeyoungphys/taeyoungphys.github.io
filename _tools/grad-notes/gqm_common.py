@@ -17,7 +17,10 @@ from figs_qm_common import (  # noqa: E402,F401
     Fig, Panel, BLUE, ORANGE, AQUA, INK, line, area, arr, lab, samp, T, rich, arrow, embed)
 from figs import View  # noqa: E402,F401
 
-DRAFTS = os.path.normpath(os.path.join(HERE, "..", "..", "..", "documents", "21_대학원_QM"))
+DRAFTS = os.path.normpath(os.path.join(HERE, "..", "..", "..", "documents", "02_대학원_양자역학"))
+# 먼저 쓴 열 편(01 … 10)의 원고 파일에는 실제 편 번호를 쓴다 (01 → 12_ch2-3_….md). publish.py 의 PARTS 와 같다
+FIRST_TEN = {"01": "ch2-3", "02": "ch2-4", "03": "ch2-5", "04": "ch2-6", "05": "ch2-7",
+             "06": "ch3-1", "07": "ch3-2", "08": "ch3-3", "09": "ch3-4", "10": "ch3-5"}
 W, FS = 480, 16                 # 그림 폭, 글자 크기
 
 
@@ -46,7 +49,7 @@ def main(figs_dict, num):
             + "".join('<div style="margin:2em 0">%s</div>' % v for v in figs_dict.values()) + "</body></html>")
         print("wrote", sys.argv[2])
         return
-    paths = glob.glob(os.path.join(DRAFTS, num + "_*.md"))
+    paths = glob.glob(os.path.join(DRAFTS, "[0-9][0-9]_" + FIRST_TEN.get(num, num) + "_*.md"))
     if len(paths) != 1:
         sys.exit("원고를 하나로 정할 수 없다: %s" % paths)
     text = io.open(paths[0], encoding="utf-8").read()

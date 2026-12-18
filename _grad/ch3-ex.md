@@ -6,7 +6,7 @@ order: 390
 kind: exercise
 ---
 
-<!-- 원고 documents/21_대학원_QM/ch3-ex_Chapter_3_연습문제.md 에서 _tools/grad-notes/publish.py 로 만든 파일. 여기서 고치지 말 것 -->
+<!-- 원고 documents/02_대학원_양자역학/23_ch3-ex_Chapter_3_연습문제.md 에서 _tools/grad-notes/publish.py 로 만든 파일. 여기서 고치지 말 것 -->
 
 > **이 편의 출처**
 > - 연습문제_chapter3.pdf p.1–2 (Jinki Hong, *Quantum Physics I*)

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""대학원 노트 원고(documents/21_대학원_QM/이름_*.md) → 블로그 글(_grad/*.md).
+"""대학원 노트 원고(documents/02_대학원_양자역학/번호_이름_*.md) → 블로그 글(_grad/*.md).
 
 원고가 원본이다. 블로그 쪽 파일은 이 스크립트가 만들므로 직접 고치지 않는다.
 
@@ -7,8 +7,11 @@
     python publish.py 04 07      여러 편
     python publish.py all        원고가 있는 편을 모두 변환하고, 빠진 그림과 문제를 찾는다
 
-원고의 이름은 세 가지이다. 편 번호와 제목은 아래 PARTS 에 적힌 것과 같아야 한다.
-    ch1-1 …, 01 … 10    본문. 01 … 10 은 먼저 쓴 열 편(2-3 … 3-5편)이고 주소는 qm-01 … qm-10 그대로이다
+원고 파일의 이름은 「번호_이름_제목.md」이다. 앞의 번호는 읽는 순서이고(01_ch1-1 … 25_ref-2), 00_ 과 90~99_ 의
+md(계획서, 옛 계획)는 원고가 아니라서 읽지 않는다 (documents/00_규칙/01_파일_넘버링_규칙.md).
+이름은 세 가지이다. 편 번호와 제목은 아래 PARTS 에 적힌 것과 같아야 한다.
+    ch1-1 …, 01 … 10    본문. 01 … 10 은 먼저 쓴 열 편(2-3 … 3-5편)이고 주소는 qm-01 … qm-10 그대로이다.
+                        이 열 편의 파일에는 실제 편 번호를 쓴다(12_ch2-3_… 는 01 로 읽는다)
     ch1-ex …            장 끝 연습문제. 문제마다 영어 지문, 우리말 지문, 접은 풀이가 차례로 있어야 한다
     ref-1, ref-2        참고 문제. 저장소 밖의 목록(WORDS)에 있는 말이나 그림 파일이 나오면 멈춘다.
                         목록 파일이 없어도 멈춘다 (계획서 22 §6.1)
@@ -26,7 +29,7 @@ import glob, importlib.util, io, json, os, re, sys, unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.normpath(os.path.join(HERE, "..", ".."))
-DRAFTS = os.path.normpath(os.path.join(SITE, "..", "documents", "21_대학원_QM"))
+DRAFTS = os.path.normpath(os.path.join(SITE, "..", "documents", "02_대학원_양자역학"))
 OUT = os.path.join(SITE, "_grad")
 BASE = "/g/lphr6svo0euh/"
 IMG = "/assets" + BASE + "qm/"
@@ -69,6 +72,7 @@ PARTS = {
     "ref-2": ("", "참고 문제 2"),
 }
 FIRST_TEN = ["%02d" % i for i in range(1, 11)]
+OLD_TEN = {"ch" + PARTS[k][0]: k for k in FIRST_TEN}   # 원고 파일의 ch2-3 → 01
 
 # 장마다 배정된 문제 (계획서 22 §4). 모두 29개이다
 PROBLEMS = {
@@ -393,11 +397,26 @@ def mark_statements(text):
     return re.sub(r"^>.*(?:\n>.*)*(?=\n(?!\{:|>))", r"\g<0>\n{: .note-stmt}", text, flags=re.M)
 
 
+def manuscripts(folder):
+    """폴더의 원고 (파일, 번호를 뗀 이름). 이름은 「번호_이름_제목.md」이다.
+    번호 00 과 90~99 의 md 는 계획서와 참고 문서라 읽지 않는다. 번호가 없는 md 가 있으면 멈춘다."""
+    out = []
+    for p in sorted(glob.glob(os.path.join(folder, "*_*.md"))):
+        m = re.match(r"(\d\d)_(.+)", unicodedata.normalize("NFC", os.path.basename(p)))
+        if not m:
+            sys.exit(f"번호가 없는 원고이다 (documents/00_규칙/01_파일_넘버링_규칙.md): {p}")
+        if m.group(1) == "00" or m.group(1) >= "90":
+            continue
+        out.append((p, m.group(2)))
+    return out
+
+
 def drafts():
     """원고 이름 → 파일. PARTS 에 없는 이름의 파일은 읽지 않는다."""
     found = {}
-    for p in sorted(glob.glob(os.path.join(DRAFTS, "*_*.md"))):
-        key = os.path.basename(p).split("_", 1)[0]
+    for p, name in manuscripts(DRAFTS):
+        key = name.split("_", 1)[0]
+        key = OLD_TEN.get(key, key)
         if key not in PARTS:
             sys.exit(f"목차에 없는 이름의 원고이다: {p}")
         if key in found:
@@ -436,7 +455,7 @@ def main(args):
     existing = {os.path.basename(p)[:-3] for p in glob.glob(os.path.join(OUT, "*.md"))} | {slug(k) for k in todo}
     for key in todo:
         # Mac 의 파일 이름은 한글이 자모로 풀려 있을 수 있다. 컴퓨터마다 결과가 달라지지 않게 모아 쓴다
-        out = ugrad.convert(links(texts[key], existing), "documents/21_대학원_QM/"
+        out = ugrad.convert(links(texts[key], existing), "documents/02_대학원_양자역학/"
                             + unicodedata.normalize("NFC", os.path.basename(have[key])))
         out = glue_numbers(mark_statements(out) if kind(key) != "body" else out)
         path = os.path.join(OUT, slug(key) + ".md")

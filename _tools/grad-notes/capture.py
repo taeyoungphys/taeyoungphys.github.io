@@ -18,11 +18,11 @@ PDFS = os.path.normpath(os.path.join(SITE, "..", "documents", "99_materials", "0
 OUT = os.path.join(SITE, "assets", "g", "lphr6svo0euh", "qm")
 
 LECTURE = {
-    "01": "chap01_01_Stern-Gerlach Experiment.pdf",
-    "03": "chap01_03_Measurement.pdf",
-    "05": "chap01_05_Change of Basis, Position, Momentum, & Translation.pdf",
+    "01": "01_chap01_01_Stern-Gerlach Experiment.pdf",
+    "03": "03_chap01_03_Measurement.pdf",
+    "05": "05_chap01_05_Change of Basis, Position, Momentum, & Translation.pdf",
     "07": "07_chap02_Time-evolution & Shrodinger equation_수정보완_01.pdf",
-    "08": "chap01_08_Shrodinger vs Heigenberg picture.pdf",
+    "08": "08_chap01_08_Shrodinger vs Heigenberg picture.pdf",
     "09": "09_chap02_simple Harmonic oscillator.pdf",
     "10": "10_chap02_Density of State - Gauge Transformation.pdf",
     "11": "11_chap03_Rotations and Angular Momentum Commutation Relations.pdf",

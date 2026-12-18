@@ -118,10 +118,10 @@ ok("3.22 L_z = −iħ ∂/∂φ", zero(Lop(G, 2).subs(sph) + sp.I * sp.diff(G.su
 # ---------------------------------------------------------------- 영어 지문
 HERE = os.path.dirname(os.path.abspath(__file__))
 DOCS = os.path.normpath(os.path.join(HERE, "..", "..", "..", "..", "documents"))
-BOOK = os.path.join(DOCS, "99_materials", "01_QM", "sakurai-quantum mechanics 3rd ed.pdf")
+BOOK = os.path.join(DOCS, "99_materials", "01_QM", "99_sakurai-quantum mechanics 3rd ed.pdf")
 PAGE = {"3.2": 240, "3.6": 241, "3.10": 241, "3.19": 242, "3.20": 243, "3.21": 243, "3.22": 243}
 MATH = {"exp", "cos", "sin", "iJy"}                              # 수식 속의 글자
-draft = glob.glob(os.path.join(DOCS, "21_대학원_QM", "ch3-ex_*.md"))
+draft = glob.glob(os.path.join(DOCS, "02_대학원_양자역학", "[0-9][0-9]_ch3-ex_*.md"))
 
 
 def words(s):

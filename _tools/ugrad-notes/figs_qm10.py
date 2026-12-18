@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """양자역학 1 · 10 에너지와 시간에 대한 불확정성 원리 — 그림 모듈.
 
-원고: documents/19_QM_10_초안.md
-    python figs_qm10.py ../../../documents/19_QM_10_초안.md   → 이 편 원고에만 그림을 끼워 넣는다
+원고: documents/01_학부_노트/01_양자역학1/10_QM_10_초안.md
+    python figs_qm10.py ../../../documents/01_학부_노트/01_양자역학1/10_QM_10_초안.md   → 이 편 원고에만 그림을 끼워 넣는다
     python figs_qm10.py --own                          → 위와 같다 (원고 경로를 모듈이 안다)
     python figs_qm10.py                                → figs-qm10-preview.html (이 편 그림만)
 
@@ -25,7 +25,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from figs_qm_common import *  # noqa: E402,F401,F403
 
-MANUSCRIPT = "19_QM_10_초안.md"
+MANUSCRIPT = "01_학부_노트/01_양자역학1/10_QM_10_초안.md"
 FIGS = {}
 
 

@@ -6,7 +6,7 @@ order: 901
 kind: exercise
 ---
 
-<!-- 원고 documents/23_대학원_고체물리/ref1-4_1차원_free_electron_Fermi_gas의_heat_capacity.md 에서 _tools/grad-notes/publish_sp.py 로 만든 파일. 여기서 고치지 말 것 -->
+<!-- 원고 documents/03_대학원_고체물리/30_ref1-4_1차원_free_electron_Fermi_gas의_heat_capacity.md 에서 _tools/grad-notes/publish_sp.py 로 만든 파일. 여기서 고치지 말 것 -->
 
 문제마다 풀이가 둘 있다. 풀이 1은 내가 쓴 풀이를 그대로 옮긴 것이고, 풀이 2는 Claude가 새로 쓴 풀이이다. 풀이 1에서 <span class="sol-wrong">검정색 박스</span> 안은 틀린 곳이다. 박스는 처음 틀린 곳과 틀린 결론에만 쳤고, 앞의 실수가 이어진 중간 식에는 치지 않았다. 바른 식은 풀이 2에 있다.
 

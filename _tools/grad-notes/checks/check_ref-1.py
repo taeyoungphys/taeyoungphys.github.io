@@ -105,7 +105,7 @@ want = hb / 2 * sp.cos(e * B * t / m)
 ok("풀이 1 박스: 지수의 /ħ 가 빠진 열벡터로는 (ħ/2)cos(eBt/m) 이 되지 않는다",
    zero([hb / 4 * (row * good)[0] - want]) and not zero([hb / 4 * (row * bad)[0] - want]))
 
-path = glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", "documents", "21_대학원_QM", "ref-1_*.md"))[0]
+path = glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "..", "documents", "02_대학원_양자역학", "[0-9][0-9]_ref-1_*.md"))[0]
 text = io.open(path, encoding="utf-8").read()
 part = text.split("<summary>풀이 1</summary>")[1:]
 boxes = [q.split("</details>")[0].count(r"\bbox[#000,") + q.split("</details>")[0].count('class="sol-wrong"') for q in part]

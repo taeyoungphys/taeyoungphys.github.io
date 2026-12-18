@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """양자역학 1 · 04 앙상블 — 그림 모듈.
 
-원고: documents/16_QM_04_초안.md
-    python figs_qm04.py ../../../documents/16_QM_04_초안.md   → 이 편 원고에만 그림을 끼워 넣는다
+원고: documents/01_학부_노트/01_양자역학1/04_QM_04_초안.md
+    python figs_qm04.py ../../../documents/01_학부_노트/01_양자역학1/04_QM_04_초안.md   → 이 편 원고에만 그림을 끼워 넣는다
     python figs_qm04.py --own                          → 위와 같다 (원고 경로를 모듈이 안다)
     python figs_qm04.py                                → figs-qm04-preview.html (이 편 그림만)
 
@@ -26,7 +26,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from figs_qm_common import *  # noqa: E402,F401,F403
 
-MANUSCRIPT = "16_QM_04_초안.md"
+MANUSCRIPT = "01_학부_노트/01_양자역학1/04_QM_04_초안.md"
 FIGS = {}
 
 # ---------------------------------------------------------------- qm-sho-classical: 고전 harmonic oscillator 의 확률밀도 (Problem 1.11) (옛 id qm02-sho)

@@ -1,20 +1,21 @@
 # -*- coding: utf-8 -*-
-"""대학원 고체물리 원고(documents/23_대학원_고체물리/이름_*.md) → 블로그 글(_grad/sp-*.md).
+"""대학원 고체물리 원고(documents/03_대학원_고체물리/번호_이름_*.md) → 블로그 글(_grad/sp-*.md).
 
 원고가 원본이다. 블로그 쪽 파일은 이 스크립트가 만들므로 직접 고치지 않는다.
 
     python3 publish_sp.py all            원고가 있는 편을 모두 검사하고 변환한다
     python3 publish_sp.py ch4-1 ch2-ex   몇 편만
     python3 publish_sp.py --check all    검사만 하고 쓰지 않는다
-    --drafts 폴더                        원고 폴더. 생략하면 저장소 옆의 documents/23_대학원_고체물리
+    --drafts 폴더                        원고 폴더. 생략하면 저장소 옆의 documents/03_대학원_고체물리
 
-원고 이름의 머리는 ch4-1, ch2-ex, ref1-4 꼴이다. 글의 주소는 sp-4-1, sp-2-ex, sp-ref-1 이다.
+원고 파일의 이름은 「번호_이름_제목.md」이고(10_ch4-1_…), 번호는 PARTS 의 자리이다. 00_ 과 90~99_ 의 md 는 원고가 아니라서
+읽지 않는다 (documents/00_규칙/01_파일_넘버링_규칙.md). 이름은 ch4-1, ch2-ex, ref1-4 꼴이다. 글의 주소는 sp-4-1, sp-2-ex, sp-ref-1 이다.
 참고 문제는 문제마다 원고를 따로 쓸 수 있다(ref1-4 는 참고 문제 1의 4번). 지금은 한 편에 원고가 하나일 때만 변환한다.
 편 번호와 제목은 아래 PARTS 와 같아야 하고, PARTS 는 _pages/grad-sp.md 의 목차와 같아야 한다(check_build_sp.py 가 본다).
 
 멈추는 검사(하나라도 걸리면 아무것도 쓰지 않는다)
   - 빌드를 멈추거나 화면을 깨는 것: {{ {% , 짝이 맞지 않는 <details>, markdown="1" 이 없는 토글
-  - 올리지 않는 말: 대학원 양자역학의 목록(documents/21_대학원_QM/올리지_않는_말.json, 저장소 밖)을 참고 문제 편에 쓴다.
+  - 올리지 않는 말: 대학원 양자역학의 목록(documents/02_대학원_양자역학/올리지_않는_말.json, 저장소 밖)을 참고 문제 편에 쓴다.
     목록 파일이 없으면 참고 문제 편은 변환하지 않는다. 과제 편과 참고 문제 편에는 지문의 이름표(원문, 번역)도 쓰지 않는다
   - 그림을 거는 자리(<img, 그림 파일 이름). 그림은 원고에 들어 있는 SVG 만 쓴다
   - 제목, 목차에 없는 편으로 가는 링크, 편 번호와 주소가 다른 링크
@@ -113,8 +114,8 @@ def key_of(arg):
 def drafts(folder):
     """편 이름 → 원고 파일. PARTS 에 없는 이름이거나 한 편에 원고가 둘이면 멈춘다."""
     found = {}
-    for p in sorted(glob.glob(os.path.join(folder, "*_*.md"))):
-        key = key_of(unicodedata.normalize("NFC", os.path.basename(p)).split("_", 1)[0])
+    for p, name in gqm.manuscripts(folder):
+        key = key_of(name.split("_", 1)[0])
         if key not in PARTS:
             sys.exit(f"목차에 없는 이름의 원고이다: {p}")
         if key in found:
@@ -125,7 +126,7 @@ def drafts(folder):
 
 def words_file(folder):
     """올리지 않는 말의 목록. 대학원 양자역학의 것을 같이 쓴다. 저장소 밖(원고 폴더 옆)에 있다."""
-    return os.path.join(os.path.dirname(folder), "21_대학원_QM", "올리지_않는_말.json")
+    return os.path.join(os.path.dirname(folder), "02_대학원_양자역학", "올리지_않는_말.json")
 
 
 def load_words(folder):
@@ -166,7 +167,7 @@ def hard_problems(text, key, words):
             hits.append((at(text, m.start()), "그림은 원고 안의 SVG 만 쓴다: " + why, plain[max(0, m.start() - 12):m.end() + 12]))
     if kind(key) == "ref":
         if not words:
-            hits.append((1, "참고 문제에 쓰지 않는 말의 목록이 없다. 원고 폴더 옆의 21_대학원_QM/올리지_않는_말.json 이 있어야 변환한다", ""))
+            hits.append((1, "참고 문제에 쓰지 않는 말의 목록이 없다. 원고 폴더 옆의 02_대학원_양자역학/올리지_않는_말.json 이 있어야 변환한다", ""))
         else:
             t = re.sub(r'(?<=\s)points(?==\s*"[-\d.,\s]*")', "      ", text)
             for pat, why in words:
@@ -230,7 +231,7 @@ def front_matter(out, key):
 
 
 def main(argv):
-    args, folder, only_check = [], os.path.normpath(os.path.join(SITE, "..", "documents", "23_대학원_고체물리")), False
+    args, folder, only_check = [], os.path.normpath(os.path.join(SITE, "..", "documents", "03_대학원_고체물리")), False
     it = iter(argv)
     for a in it:
         if a == "--drafts":
@@ -271,7 +272,7 @@ def main(argv):
     os.makedirs(OUT, exist_ok=True)
     existing = {os.path.basename(p)[:-3] for p in glob.glob(os.path.join(OUT, "sp-*.md"))} | {slug(k) for k in todo}
     for key in todo:
-        src = "documents/23_대학원_고체물리/" + unicodedata.normalize("NFC", os.path.basename(have[key]))
+        src = "documents/03_대학원_고체물리/" + unicodedata.normalize("NFC", os.path.basename(have[key]))
         out = ugrad.convert(links(texts[key], existing), src)
         out = gqm.glue_numbers(gqm.mark_statements(out) if kind(key) != "body" else out)
         out = front_matter(out, key)
