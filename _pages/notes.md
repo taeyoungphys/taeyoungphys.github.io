@@ -7,6 +7,8 @@ author_profile: true
 
 연구하면서 공부한 내용을 정리합니다.
 
+- [개인 노트](https://private-physics.typhys.workers.dev/)
+
 ---
 
 {% assign notes_posts = site.posts | where_exp: "post", "post.categories contains 'notes'" %}
