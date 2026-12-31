@@ -10,6 +10,25 @@
   {% assign title = post.title %}
 {% endif %}
 
+{%- comment -%}
+  ===== 홈 최근 글에서만 시리즈 이름을 한 번만 쓴다 =====
+  연속한 같은 시리즈 글은 시리즈 이름을 묶음 머리에 한 번 쓰고 항목에는 장 제목만 쓴다.
+  글의 실제 제목(post.title)은 그대로라 글 화면, 검색, 공유 미리보기는 바뀌지 않는다.
+{%- endcomment -%}
+{%- if page.layout == "home" and post.series and post.title contains " — " -%}
+  {%- assign home_series_name = post.title | split: " — " | first -%}
+  {%- assign home_short = post.title | remove_first: home_series_name | remove_first: " — " -%}
+  {%- assign title = home_short | markdownify | remove: "<p>" | remove: "</p>" | strip -%}
+  {%- if post.series != home_prev_series -%}
+    {%- assign home_series_all = site.posts | where: "series", post.series -%}
+    {%- if post.categories contains "notes" -%}{%- assign home_series_url = "/notes/" -%}{%- else -%}{%- assign home_series_url = "/series/" -%}{%- endif -%}
+    <p class="archive__series-name"><span class="archive__series-title">{{ home_series_name }}</span> <a href="{{ home_series_url | relative_url }}">전체 {{ home_series_all.size }}편 →</a></p>
+  {%- endif -%}
+  {%- assign home_prev_series = post.series -%}
+{%- else -%}
+  {%- assign home_prev_series = nil -%}
+{%- endif -%}
+
 <div class="{{ include.type | default: 'list' }}__item">
   <article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
     {% if include.type == "grid" and teaser %}

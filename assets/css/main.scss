@@ -172,6 +172,22 @@ table th {
   }
 }
 
+/* 홈 최근 글: 연속한 같은 시리즈의 이름을 묶음 머리에 한 번만 (archive-single.html) */
+.archive__series-name {
+  margin: 1.5rem 0 -0.25rem;
+  font-size: 0.8em;
+  color: #9aa3b5;
+
+  .archive__series-title { font-weight: bold; }
+
+  a {
+    margin-left: 0.4em;
+    color: #9aa3b5;
+    text-decoration: underline;
+  }
+  a:hover { color: #6aa0ff; }
+}
+
 /* ============================================================
    언어 전환 — <details>/<summary> (폼 요소 X)
    ============================================================ */
